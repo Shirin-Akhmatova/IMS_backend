@@ -1,0 +1,13 @@
+package kg.nurtelecom.qa.ims;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class InternManagementSystemApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(InternManagementSystemApplication.class, args);
+	}
+
+}
