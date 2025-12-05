@@ -220,3 +220,161 @@ create table interns (
         on update cascade
 
 )
+
+create table intern_teams(
+    id bigserial primary key,
+    name char(50) not null,
+    is_deleted boolean default false,
+    created_at datetime default now(),
+    updated_at datetime default now()
+)
+
+create table intern_roles(
+    id bigserial primary key,
+    name char(50) not null,
+    is_deleted boolean default false,
+    created_at datetime default now(),
+    updated_at datetime default now()
+)
+
+create table intern_team_history(
+    id bigserial primary key,
+    start_time datetime,
+    end_time datetime,
+    is_deleted boolean default false,
+    created_at datetime default now(),
+    updated_at datetime default now(),
+    intern_id bigint,
+    team_id bigint,
+
+        constraint fk_intern_team_history_intern
+            foreign key intern_id
+            references interns(id)
+            on delete set null
+            on update cascade,
+
+
+        constraint fk_intern_team_history_team
+            foreign key team_id
+            references intern_teams(id)
+            on delete set null
+            on update cascade
+
+)
+
+create table intern_role_history(
+    id bigserial primary key,
+    start_time datetime,
+    end_time datetime,
+    is_deleted boolean default false,
+    created_at datetime default now(),
+    updated_at datetime default now(),
+    intern_id bigint,
+    intern_role_id bigint,
+
+        constraint fk_intern_role_history_intern
+            foreign key intern_id
+            references interns(id)
+            on delete set null
+            on update cascade,
+
+        constraint fk_intern_role_history_team
+            foreign key intern_role_id
+            references intern_roles(id)
+            on delete set null
+            on update cascade
+)
+
+create table type_of_lessons(
+    id bigserial primary key,
+    lesson_name char(50) not null,
+    is_deleted boolean default false,
+    created_at datetime default now(),
+    updated_at datetime default now(),
+)
+
+create table day_of_the_week(
+    id bigserial primary key,
+    day_week_name date not null,
+    is_deleted boolean default false,
+    created_at datetime default now(),
+    updated_at datetime default now(),
+)
+
+create table curriculum_department(
+    id bigserial primary key,
+    cd_name char(50) not null,
+    is_deleted boolean default false,
+    created_at datetime default now(),
+    updated_at datetime default now(),
+)
+
+create table topics(
+    id bigserial primary key,
+    topic_name char(50) not null,
+    is_deleted boolean default false,
+    created_at datetime default now(),
+    updated_at datetime default now(),
+)
+
+create table lessons(
+    id bigserial primary key,
+    lesson_name char(50) not null,
+    is_deleted boolean default false,
+    created_at datetime default now(),
+    updated_at datetime default now(),
+    topic_id bigint,
+
+        constraint fk_lessons_topic
+            foreign key topic_id
+            references topics(id)
+            on delete set null
+            on update cascade
+
+)
+
+create table curriculum(
+   id bigserial primary key,
+   date date not null,
+   note TEXT,
+   is_deleted boolean default false,
+   created_at datetime default now(),
+   updated_at datetime default now(),
+   type_of_lesson_id bigint,
+   day_of_the_week_id bigint,
+   department_id bigint,
+   lessons_topic_id bigint,
+   teacher_id bigint,
+
+       constraint fk_curriculum_type_of_lesson
+           foreign key type_of_lesson_id
+           references type_of_lessons(id)
+           on delete set null
+           on update cascade,
+
+
+       constraint fk_curriculum_day_of_the_week
+           foreign key day_of_the_week_id
+           references day_of_the_week(id)
+           on delete set null
+           on update cascade,
+
+       constraint fk_curriculum_department
+           foreign key department_id
+           references curriculum_department(id)
+           on delete set null
+           on update cascade,
+
+       constraint fk_curriculum_lesson_topic
+           foreign key lessons_topic_id
+           references lessons(id)
+           on delete set null
+           on update cascade,
+
+
+       constraint fk_curriculum_teacher
+           foreign key teacher_id
+           references users(id)
+           on delete set null
+           on update cascade
+)
