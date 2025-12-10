@@ -8,12 +8,9 @@ import java.util.Optional;
 public interface DepartmentDao {
 
     Department save(Department department);
-
     Optional<Department> findById(Long id);
     List<Department> findAll();
-
     Department update(Department department);
-
     void deleteById(Long id);
 
 }
