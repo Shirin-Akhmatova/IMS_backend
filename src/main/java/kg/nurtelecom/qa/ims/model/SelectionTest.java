@@ -8,7 +8,6 @@ public class SelectionTest {
     private Long id;
     private LocalDateTime startTest;
     private LocalDateTime endTest;
-    // INTERVAL можно упростить до строки, чтобы не париться с драйвером
     private String durationTest;
     private BigDecimal scores;
     private Boolean passedTest;
@@ -19,7 +18,7 @@ public class SelectionTest {
 
     public SelectionTest() {
     }
-    
+
 
     public Long getId() {
         return id;

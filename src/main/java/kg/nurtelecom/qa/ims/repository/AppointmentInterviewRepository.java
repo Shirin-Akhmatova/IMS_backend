@@ -92,7 +92,7 @@ public class AppointmentInterviewRepository {
                 UPDATE appointment_interview
                 SET is_deleted = TRUE,
                     updated_at = now()
-                WHERE id = :id  
+                WHERE id = :id
                 """;
 
         jdbcClient.sql(sql)
