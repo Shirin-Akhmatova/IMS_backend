@@ -1,13 +1,14 @@
 package kg.nurtelecom.qa.ims.controller;
 
 import kg.nurtelecom.qa.ims.dto.TypeOfLessonDto;
-import kg.nurtelecom.qa.ims.model.TypeOfLesson;
+import kg.nurtelecom.qa.ims.dto.request.TypeOfLessonCreateRequest;
+import kg.nurtelecom.qa.ims.dto.request.TypeOfLessonUpdateRequest;
+import kg.nurtelecom.qa.ims.dto.response.TypeOfLessonResponse;
 import kg.nurtelecom.qa.ims.service.TypeOfLessonService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/type-of-lessons")
@@ -20,31 +21,29 @@ public class TypeOfLessonController {
     }
 
     @GetMapping
-    public ResponseEntity<List<TypeOfLesson>> getAll() {
-        return ResponseEntity.ok(typeOfLessonService.findAll());
+    public ResponseEntity<List<TypeOfLessonResponse>> getAll() {
+        return ResponseEntity.ok(typeOfLessonService.getAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TypeOfLesson> getById(@PathVariable Long id) {
-        Optional<TypeOfLesson> type = typeOfLessonService.findById(id);
-        return type.map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<TypeOfLessonResponse> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(typeOfLessonService.getById(id));
     }
 
     @PostMapping
-    public ResponseEntity<TypeOfLesson> create(@RequestBody TypeOfLessonDto dto) {
-        TypeOfLesson saved = typeOfLessonService.create(dto);
-        return ResponseEntity.ok(saved);
+    public ResponseEntity<TypeOfLessonResponse> create(@RequestBody TypeOfLessonCreateRequest request) {
+        TypeOfLessonDto dto = new TypeOfLessonDto();
+        dto.setLessonName(request.getLessonName());
+        return ResponseEntity.ok(typeOfLessonService.create(dto));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TypeOfLesson> update(@PathVariable Long id, @RequestBody TypeOfLessonDto dto) {
-        try {
-            TypeOfLesson updated = typeOfLessonService.update(id, dto);
-            return ResponseEntity.ok(updated);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().build();
-        }
+    public ResponseEntity<TypeOfLessonResponse> update(
+            @PathVariable Long id,
+            @RequestBody TypeOfLessonUpdateRequest request) {
+        TypeOfLessonDto dto = new TypeOfLessonDto();
+        dto.setLessonName(request.getLessonName());
+        return ResponseEntity.ok(typeOfLessonService.update(id, dto));
     }
 
     @DeleteMapping("/{id}")
