@@ -3,6 +3,7 @@ package kg.nurtelecom.qa.ims.mapper;
 import kg.nurtelecom.qa.ims.dto.request.CreateUserRequest;
 import kg.nurtelecom.qa.ims.dto.response.UserResponse;
 import kg.nurtelecom.qa.ims.model.User;
+import kg.nurtelecom.qa.ims.dto.response.RoleResponse;
 
 import java.time.LocalDateTime;
 
