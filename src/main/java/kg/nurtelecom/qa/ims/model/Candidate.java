@@ -1,6 +1,7 @@
 package kg.nurtelecom.qa.ims.model;
 
 import java.time.LocalDateTime;
+import kg.nurtelecom.qa.ims.model.Department;
 
 public class Candidate {
     private Long id;
@@ -27,8 +28,9 @@ public class Candidate {
     private boolean isDeleted;
     private LocalDateTime createAt;
     private LocalDateTime updatedAt;
+    private Long departmentId;
 
-    public Candidate(Long id, String surname, String name, String patronymic, int age, String phone_number, String login_telegram, String email, String city, String citizenship, boolean isStudent, String university, String specialization, String itExperience, String placeOfWork, String internInformation, String reasonOfChoice, String findOutAbout, String knowledgeOfLanguages, String githubUrl, String itExpDepartment, boolean isDeleted, LocalDateTime createAt, LocalDateTime updatedAt) {
+    public Candidate(Long id, String surname, String name, String patronymic, int age, String phone_number, String login_telegram, String email, String city, String citizenship, boolean isStudent, String university, String specialization, String itExperience, String placeOfWork, String internInformation, String reasonOfChoice, String findOutAbout, String knowledgeOfLanguages, String githubUrl, String itExpDepartment, boolean isDeleted, LocalDateTime createAt, LocalDateTime updatedAt, Long departmentId) {
         this.id = id;
         this.surname = surname;
         this.name = name;
@@ -53,6 +55,7 @@ public class Candidate {
         this.isDeleted = isDeleted;
         this.createAt = createAt;
         this.updatedAt = updatedAt;
+        this.departmentId = departmentId;
     }
 
     public Candidate() {}
@@ -247,5 +250,13 @@ public class Candidate {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public Long getDepartmentId() {
+        return departmentId;
+    }
+
+    public void setDepartmentId(Long departmentId) {
+        this.departmentId = departmentId;
     }
 }
