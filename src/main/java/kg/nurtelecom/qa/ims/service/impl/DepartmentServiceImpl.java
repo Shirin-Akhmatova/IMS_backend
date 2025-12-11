@@ -6,9 +6,11 @@ import kg.nurtelecom.qa.ims.mapper.DepartmentMapper;
 import kg.nurtelecom.qa.ims.model.Department;
 import kg.nurtelecom.qa.ims.repository.DepartmentDao;
 import kg.nurtelecom.qa.ims.service.DepartmentService;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class DepartmentServiceImpl implements DepartmentService {
 
     private final DepartmentDao departmentDao;

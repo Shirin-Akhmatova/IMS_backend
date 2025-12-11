@@ -1,15 +1,18 @@
 package kg.nurtelecom.qa.ims.repository.impl;
 
+import kg.nurtelecom.qa.ims.mapper.DepartmentRowMapper;
 import kg.nurtelecom.qa.ims.model.Department;
 import kg.nurtelecom.qa.ims.repository.DepartmentDao;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
+import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class DepartmentDaoImpl implements DepartmentDao {
 
     private final JdbcClient jdbcClient;
@@ -30,11 +33,11 @@ public class DepartmentDaoImpl implements DepartmentDao {
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         jdbcClient.sql(sql)
-                .param("title", department.getDepartmentTitle())
-                .param("Deleted", false)
-                .params("createdAt", now)
-                .param("updateAt", now)
-                .update(keyHolder);
+                .param("department_title", department.getDepartmentTitle())
+                .param("is_deleted", false)
+                .param("created_at", now)
+                .param("updated_at", now)
+                .update(keyHolder, new String[]{"id"});
 
 
         Long generatedId = keyHolder.getKeyAs(Long.class);
@@ -54,7 +57,7 @@ public class DepartmentDaoImpl implements DepartmentDao {
                 """;
         return jdbcClient.sql(sql)
                 .param("id", id)
-                .query(Department.class)
+                .query(new DepartmentRowMapper())
                 .optional();
     }
 
@@ -67,7 +70,7 @@ public class DepartmentDaoImpl implements DepartmentDao {
                 """;
 
         return jdbcClient.sql(sql)
-                .query(Department.class)
+                .query(new DepartmentRowMapper())
                 .list();
     }
 
@@ -75,15 +78,15 @@ public class DepartmentDaoImpl implements DepartmentDao {
     public Department update(Department department) {
         String sql = """
                 UPDATE departments
-                SET department_title = :title, updated_at = :updatedAt
+                SET department_title = :department_title, updated_at = :updated_at
                 WHERE id = :id AND is_deleted = false
                 """;
 
         LocalDateTime now = LocalDateTime.now();
 
         int rowsAffected = jdbcClient.sql(sql)
-                .param("title", department.getDepartmentTitle())
-                .param("updatedAt", now)
+                .param("department_title", department.getDepartmentTitle())
+                .param("updated_at", now)
                 .param("id", department.getId())
                 .update();
 
@@ -99,13 +102,13 @@ public class DepartmentDaoImpl implements DepartmentDao {
     public void deleteById(Long id) {
         String sql = """
                 UPDATE departments
-                SET is_deleted = true, updated_at = :updatedAt
+                SET is_deleted = true, updated_at = :updated_at
                 WHERE id = :id AND is_deleted = false
                 """;
         LocalDateTime now = LocalDateTime.now();
 
         int rowsAffected = jdbcClient.sql(sql)
-                .param("updatedAt", now)
+                .param("updated_at", now)
                 .param("id", id)
                 .update();
 
