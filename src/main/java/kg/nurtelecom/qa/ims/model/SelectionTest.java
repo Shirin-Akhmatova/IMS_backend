@@ -8,7 +8,6 @@ public class SelectionTest {
     private Long id;
     private LocalDateTime startTest;
     private LocalDateTime endTest;
-    // INTERVAL можно упростить до строки, чтобы не париться с драйвером
     private String durationTest;
     private BigDecimal scores;
     private Boolean passedTest;
@@ -19,7 +18,22 @@ public class SelectionTest {
 
     public SelectionTest() {
     }
-    
+
+    public SelectionTest(
+            Long id, LocalDateTime startTest, LocalDateTime endTest, String durationTest,
+            BigDecimal scores, Boolean passedTest, Boolean deleted, LocalDateTime createdAt,
+            LocalDateTime updatedAt, Long candidateId) {
+        this.id = id;
+        this.startTest = startTest;
+        this.endTest = endTest;
+        this.durationTest = durationTest;
+        this.scores = scores;
+        this.passedTest = passedTest;
+        this.deleted = deleted;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.candidateId = candidateId;
+    }
 
     public Long getId() {
         return id;

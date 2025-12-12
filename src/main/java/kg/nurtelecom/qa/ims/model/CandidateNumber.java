@@ -14,8 +14,9 @@ public class CandidateNumber {
     public CandidateNumber() {
     }
 
-    public CandidateNumber(Long id, Integer number, LocalDateTime dateTime,
-                           Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public CandidateNumber(
+            Long id, Integer number, LocalDateTime dateTime,
+            Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.number = number;
         this.dateTime = dateTime;
