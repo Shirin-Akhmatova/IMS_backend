@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
         private Long id;
         private String note;
         private Boolean came;
-        private BigDecimal interviewScore;
+        private Integer interviewScore;
         private Boolean deleted;
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
         public Interview() {
         }
 
-        public Interview(Long id, String note, Boolean came, BigDecimal interviewScore, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt, Long candidateId, Long appointmentInterviewId) {
+        public Interview(Long id, String note, Boolean came, Integer interviewScore, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt, Long candidateId, Long appointmentInterviewId) {
             this.id = id;
             this.note = note;
             this.came = came;
@@ -44,7 +44,7 @@ import java.time.LocalDateTime;
             return came;
         }
 
-        public BigDecimal getInterviewScore() {
+        public Integer getInterviewScore() {
             return interviewScore;
         }
 
@@ -80,7 +80,7 @@ import java.time.LocalDateTime;
             this.came = came;
         }
 
-        public void setInterviewScore(BigDecimal interviewScore) {
+        public void setInterviewScore(Integer interviewScore) {
             this.interviewScore = interviewScore;
         }
 
