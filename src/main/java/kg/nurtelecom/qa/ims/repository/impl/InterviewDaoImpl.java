@@ -6,11 +6,13 @@ import kg.nurtelecom.qa.ims.repository.InterviewDao;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
+import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class InterviewDaoImpl implements InterviewDao {
 
     private final JdbcClient jdbcClient;
