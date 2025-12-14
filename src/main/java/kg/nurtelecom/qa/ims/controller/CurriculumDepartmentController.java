@@ -1,10 +1,8 @@
 package kg.nurtelecom.qa.ims.controller;
 
-import kg.nurtelecom.qa.ims.dto.CurriculumDepartmentDto;
-import kg.nurtelecom.qa.ims.dto.request.CurriculumDepartmentCreateRequest;
-import kg.nurtelecom.qa.ims.dto.response.CurriculumDepartmentResponse;
+import kg.nurtelecom.qa.ims.dto.request.CurriculumDepartmentRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.CurriculumDepartmentResponseDto;
 import kg.nurtelecom.qa.ims.service.CurriculumDepartmentService;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,36 +17,33 @@ public class CurriculumDepartmentController {
         this.curriculumDepartmentService = curriculumDepartmentService;
     }
 
-    @GetMapping
-    public ResponseEntity<List<CurriculumDepartmentResponse>> getAll() {
-        return ResponseEntity.ok(curriculumDepartmentService.getAll());
+    @PostMapping
+    public CurriculumDepartmentResponseDto create(@RequestBody CurriculumDepartmentRequestDto dto) {
+        return curriculumDepartmentService.save(dto);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CurriculumDepartmentResponse> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(curriculumDepartmentService.getById(id));
+    public CurriculumDepartmentResponseDto get(@PathVariable Long id) {
+        return curriculumDepartmentService.getById(id);
     }
 
-    @PostMapping
-    public ResponseEntity<CurriculumDepartmentResponse> create(
-            @RequestBody CurriculumDepartmentCreateRequest request) {
-        CurriculumDepartmentDto dto = new CurriculumDepartmentDto();
-        dto.setCdName(request.getCdName()); // ← cdName!
-        return ResponseEntity.ok(curriculumDepartmentService.create(dto));
+    @GetMapping
+    public List<CurriculumDepartmentResponseDto> getAll() {
+        return curriculumDepartmentService.findAll();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CurriculumDepartmentResponse> update(
-            @PathVariable Long id,
-            @RequestBody CurriculumDepartmentCreateRequest request) {
-        CurriculumDepartmentDto dto = new CurriculumDepartmentDto();
-        dto.setCdName(request.getCdName()); // ← cdName!
-        return ResponseEntity.ok(curriculumDepartmentService.update(id, dto));
+    public CurriculumDepartmentResponseDto update(@PathVariable Long id, @RequestBody CurriculumDepartmentRequestDto dto) {
+        return curriculumDepartmentService.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public void delete(@PathVariable Long id) {
         curriculumDepartmentService.delete(id);
-        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping
+    public void deleteAll() {
+        curriculumDepartmentService.deleteAll();
     }
 }
