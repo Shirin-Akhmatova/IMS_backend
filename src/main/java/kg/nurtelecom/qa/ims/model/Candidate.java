@@ -1,10 +1,10 @@
 package kg.nurtelecom.qa.ims.model;
 
 import java.time.LocalDateTime;
-import kg.nurtelecom.qa.ims.model.Department;
+import java.util.UUID;
 
 public class Candidate {
-    private Long id;
+    private UUID id;
     private String surname;
     private String name;
     private String patronymic;
@@ -28,9 +28,9 @@ public class Candidate {
     private boolean isDeleted;
     private LocalDateTime createAt;
     private LocalDateTime updatedAt;
-    private Long departmentId;
+    private UUID departmentId;
 
-    public Candidate(Long id, String surname, String name, String patronymic, int age, String phone_number, String login_telegram, String email, String city, String citizenship, boolean isStudent, String university, String specialization, String itExperience, String placeOfWork, String internInformation, String reasonOfChoice, String findOutAbout, String knowledgeOfLanguages, String githubUrl, String itExpDepartment, boolean isDeleted, LocalDateTime createAt, LocalDateTime updatedAt, Long departmentId) {
+    public Candidate(UUID id, String surname, String name, String patronymic, int age, String phone_number, String login_telegram, String email, String city, String citizenship, boolean isStudent, String university, String specialization, String itExperience, String placeOfWork, String internInformation, String reasonOfChoice, String findOutAbout, String knowledgeOfLanguages, String githubUrl, String itExpDepartment, boolean isDeleted, LocalDateTime createAt, LocalDateTime updatedAt, UUID departmentId) {
         this.id = id;
         this.surname = surname;
         this.name = name;
@@ -58,13 +58,14 @@ public class Candidate {
         this.departmentId = departmentId;
     }
 
-    public Candidate() {}
+    public Candidate() {
+    }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
@@ -252,11 +253,11 @@ public class Candidate {
         this.updatedAt = updatedAt;
     }
 
-    public Long getDepartmentId() {
+    public UUID getDepartmentId() {
         return departmentId;
     }
 
-    public void setDepartmentId(Long departmentId) {
+    public void setDepartmentId(UUID departmentId) {
         this.departmentId = departmentId;
     }
 }
