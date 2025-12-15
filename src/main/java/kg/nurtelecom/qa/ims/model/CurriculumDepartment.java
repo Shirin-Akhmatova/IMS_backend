@@ -3,7 +3,6 @@ package kg.nurtelecom.qa.ims.model;
 import java.time.LocalDateTime;
 
 public class CurriculumDepartment {
-
     private Long id;
     private String cdName;
     private Boolean deleted;
