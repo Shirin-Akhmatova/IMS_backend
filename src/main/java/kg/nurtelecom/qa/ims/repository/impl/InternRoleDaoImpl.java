@@ -25,7 +25,7 @@ public class InternRoleDaoImpl implements InternRoleDao {
     public InternRole save(InternRole internRole) {
         String sql = """
                 INSERT INTO intern_roles (name, is_deleted, created_at, updated_at)
-                VALUES (:name, :isDeleted, :createdAt, :updatedAt)
+                VALUES (:name, :is_deleted, :created_at, :updated_at)
                 """;
 
         LocalDateTime now = LocalDateTime.now();
@@ -36,7 +36,7 @@ public class InternRoleDaoImpl implements InternRoleDao {
                 .param("is_deleted", false)
                 .param("created_at", now)
                 .param("updated_at", now)
-                .update(keyHolder);
+                .update(keyHolder, new String[]{"id"});
 
 
         Long generatedId = keyHolder.getKeyAs(Long.class);
@@ -64,9 +64,9 @@ public class InternRoleDaoImpl implements InternRoleDao {
     @Override
     public List<InternRole> findAll() {
         String sql = """
-                SELECT * FROM departments
+                SELECT * FROM intern_roles
                 WHERE is_deleted = false
-                ORDER BY department_title
+                ORDER BY name
                 """;
 
         return jdbcClient.sql(sql)

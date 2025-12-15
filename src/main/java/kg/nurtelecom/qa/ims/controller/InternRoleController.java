@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/intern-role")
 public class InternRoleController {
@@ -36,7 +38,7 @@ public class InternRoleController {
     }
 
     @GetMapping
-    public InternRoleResponseDto getAllInternRoles(){
+    public List<InternRoleResponseDto> getAllInternRoles(){
         return internRoleService.getAllInternRoles();
     }
 
