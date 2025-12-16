@@ -12,12 +12,13 @@ public class CandidateServiceImpl implements CandidateService {
 
     private final CandidateDao candidateDao;
 
-    public CandidateServiceImpl( CandidateDao candidateDao) {
+    public CandidateServiceImpl(CandidateDao candidateDao) {
         this.candidateDao = candidateDao;
     }
 
     @Override
     public List<CandidateResponseDto> getAllCandidates() {
+        // В dev сейчас заглушка. Если в CandidateDao есть метод — замени на него.
         return List.of();
     }
 }
