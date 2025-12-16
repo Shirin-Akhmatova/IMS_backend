@@ -13,6 +13,8 @@ public interface CandidateDao {
 
     Candidate save(Candidate candidate);
 
+    Candidate update(Candidate candidate);
+
     void deleteAll();
 
     void deleteById(UUID id);
