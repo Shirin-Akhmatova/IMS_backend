@@ -19,19 +19,17 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     private static final String BASE_SELECT = """
             SELECT id,
-                   cd_name      AS cdName,
-                   is_deleted   AS deleted,
-                   created_at   AS createdAt,
-                   updated_at   AS updatedAt
+                   cd_name AS cdName,
+                   is_deleted AS deleted,
+                   created_at AS createdAt,
+                   updated_at AS updatedAt
             FROM curriculum_department
             WHERE is_deleted = FALSE
             """;
 
     @Override
     public List<CurriculumDepartment> findAll() {
-        return jdbcClient.sql(BASE_SELECT)
-                .query(CurriculumDepartment.class)
-                .list();
+        return jdbcClient.sql(BASE_SELECT).query(CurriculumDepartment.class).list();
     }
 
     @Override
@@ -44,15 +42,15 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
     }
 
     @Override
-    public CurriculumDepartment save(CurriculumDepartment curriculumDepartment) {
+    public CurriculumDepartment save(CurriculumDepartment department) {
         String sql = """
-                INSERT INTO curriculum_department (cd_name, is_deleted, created_at, updated_at)
-                VALUES (:cdName, COALESCE(:deleted, FALSE), now(), now())
+                INSERT INTO curriculum_department (cd_name, is_deleted)
+                VALUES (:cdName, COALESCE(:deleted, FALSE))
                 RETURNING id,
-                          cd_name      AS cdName,
-                          is_deleted   AS deleted,
-                          created_at   AS createdAt,
-                          updated_at   AS updatedAt
+                          cd_name AS cdName,
+                          is_deleted AS deleted,
+                          created_at AS createdAt,
+                          updated_at AS updatedAt
                 """;
 
         return jdbcClient.sql(sql)
@@ -63,50 +61,25 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
     }
 
     @Override
-    public CurriculumDepartment update(Long id, CurriculumDepartment curriculumDepartment) {
+    public void update(Long id, CurriculumDepartment department) {
         String sql = """
                 UPDATE curriculum_department
-                SET cd_name     = :cdName,
-                    updated_at  = now()
+                SET cd_name = :cdName,
+                    is_deleted = COALESCE(:deleted, FALSE),
+                    updated_at = now()
                 WHERE id = :id
-                RETURNING id,
-                          cd_name      AS cdName,
-                          is_deleted   AS deleted,
-                          created_at   AS createdAt,
-                          updated_at   AS updatedAt
                 """;
 
-        return jdbcClient.sql(sql)
+        jdbcClient.sql(sql)
                 .param("id", id)
-                .param("cdName", curriculumDepartment.getCdName())
-                .query(CurriculumDepartment.class)
-                .single();
+                .param("cdName", department.getCdName())
+                .param("deleted", department.getDeleted())
+                .update();
     }
 
     @Override
     public void delete(Long id) {
-        String sql = """
-                UPDATE curriculum_department
-                SET is_deleted = TRUE,
-                    updated_at = now()
-                WHERE id = :id
-                """;
-
-        jdbcClient.sql(sql)
-                .param("id", id)
-                .update();
-    }
-
-    @Override
-    public void deleteAll() {
-        String sql = """
-                UPDATE curriculum_department
-                SET is_deleted = TRUE,
-                    updated_at = now()
-                WHERE is_deleted = FALSE
-                """;
-
-        jdbcClient.sql(sql)
-                .update();
+        String sql = "UPDATE curriculum_department SET is_deleted = TRUE, updated_at = now() WHERE id = :id";
+        jdbcClient.sql(sql).param("id", id).update();
     }
 }

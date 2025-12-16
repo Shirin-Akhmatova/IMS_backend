@@ -1,10 +1,10 @@
 package kg.nurtelecom.qa.ims.service.impl;
 
+import kg.nurtelecom.qa.ims.repository.CurriculumDepartmentDao;
 import kg.nurtelecom.qa.ims.dto.request.CurriculumDepartmentRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.CurriculumDepartmentResponseDto;
 import kg.nurtelecom.qa.ims.mapper.CurriculumDepartmentMapper;
 import kg.nurtelecom.qa.ims.model.CurriculumDepartment;
-import kg.nurtelecom.qa.ims.repository.CurriculumDepartmentDao;
 import kg.nurtelecom.qa.ims.service.CurriculumDepartmentService;
 import org.springframework.stereotype.Service;
 
@@ -21,40 +21,46 @@ public class CurriculumDepartmentServiceImpl implements CurriculumDepartmentServ
     }
 
     @Override
-    public CurriculumDepartmentResponseDto getById(Long id) {
-        CurriculumDepartment entity = curriculumDepartmentDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("CurriculumDepartment not found"));
-        return CurriculumDepartmentMapper.toDto(entity);
-    }
-
-    @Override
-    public List<CurriculumDepartmentResponseDto> findAll() {
+    public List<CurriculumDepartmentResponseDto> getAll() {
         return curriculumDepartmentDao.findAll().stream()
-                .map(CurriculumDepartmentMapper::toDto)
+                .map(CurriculumDepartmentMapper::toResponseDto)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public CurriculumDepartmentResponseDto save(CurriculumDepartmentRequestDto dto) {
+    public CurriculumDepartmentResponseDto getById(Long id) {
+        CurriculumDepartment department = curriculumDepartmentDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Curriculum department not found: " + id));
+        return CurriculumDepartmentMapper.toResponseDto(department);
+    }
+
+    @Override
+    public CurriculumDepartmentResponseDto create(CurriculumDepartmentRequestDto dto) {
+        if (dto.getCdName() == null || dto.getCdName().trim().isEmpty()) {
+            throw new IllegalArgumentException("Department name is required");
+        }
+
         CurriculumDepartment entity = CurriculumDepartmentMapper.toEntity(dto);
         CurriculumDepartment saved = curriculumDepartmentDao.save(entity);
-        return CurriculumDepartmentMapper.toDto(saved);
+        return CurriculumDepartmentMapper.toResponseDto(saved);
     }
 
     @Override
     public CurriculumDepartmentResponseDto update(Long id, CurriculumDepartmentRequestDto dto) {
-        CurriculumDepartment entity = curriculumDepartmentDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("CurriculumDepartment not found"));
-        CurriculumDepartmentMapper.updateEntity(entity, dto);
-        CurriculumDepartment updated = curriculumDepartmentDao.update(id, entity);
-        return CurriculumDepartmentMapper.toDto(updated);
+        CurriculumDepartment current = curriculumDepartmentDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Curriculum department not found: " + id));
+
+        CurriculumDepartment entity = CurriculumDepartmentMapper.toEntity(dto);
+        entity.setId(id);
+        entity.setDeleted(current.getDeleted());
+        entity.setCreatedAt(current.getCreatedAt());
+
+        curriculumDepartmentDao.update(id, entity);
+        return getById(id);
     }
 
     @Override
     public void delete(Long id) {
-        if (curriculumDepartmentDao.findById(id).isEmpty()) {
-            throw new RuntimeException("CurriculumDepartment not found");
-        }
         curriculumDepartmentDao.delete(id);
     }
 
