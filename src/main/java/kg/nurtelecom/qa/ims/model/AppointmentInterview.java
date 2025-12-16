@@ -14,6 +14,17 @@ public class AppointmentInterview {
     public AppointmentInterview() {
     }
 
+    public AppointmentInterview(
+            Long id, Boolean deleted,
+            LocalDateTime createdAt, LocalDateTime updatedAt,
+            Long candidateId, Long numberId) {
+        this.id = id;
+        this.deleted = deleted;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.candidateId = candidateId;
+        this.numberId = numberId;
+    }
 
     public Long getId() {
         return id;

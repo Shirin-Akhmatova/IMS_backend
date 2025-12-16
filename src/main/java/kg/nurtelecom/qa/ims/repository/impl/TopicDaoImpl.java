@@ -1,6 +1,7 @@
-package kg.nurtelecom.qa.ims.repository;
+package kg.nurtelecom.qa.ims.repository.impl;
 
 import kg.nurtelecom.qa.ims.model.Topic;
+import kg.nurtelecom.qa.ims.repository.TopicDao;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -8,45 +9,47 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class TopicRepository {
+public class TopicDaoImpl implements TopicDao {
 
     private final JdbcClient jdbcClient;
 
-    public TopicRepository(JdbcClient jdbcClient) {
+    public TopicDaoImpl(JdbcClient jdbcClient) {
         this.jdbcClient = jdbcClient;
     }
 
     private static final String BASE_SELECT = """
             SELECT id,
-                   name,
+                   topic_name   AS name,
                    is_deleted   AS deleted,
                    created_at   AS createdAt,
                    updated_at   AS updatedAt
-            FROM topic
+            FROM topics
+            WHERE is_deleted = FALSE
             """;
 
+    @Override
     public List<Topic> findAll() {
         return jdbcClient.sql(BASE_SELECT)
                 .query(Topic.class)
                 .list();
     }
 
+    @Override
     public Optional<Topic> findById(Long id) {
-        String sql = BASE_SELECT + " WHERE id = :id";
+        String sql = BASE_SELECT + " AND id = :id";
         return jdbcClient.sql(sql)
                 .param("id", id)
                 .query(Topic.class)
                 .optional();
     }
 
-    public Topic insert(Topic topic) {
+    @Override
+    public Topic save(Topic topic) {
         String sql = """
-                INSERT INTO topic (
-                    name, is_deleted
-                )
-                VALUES (:name, COALESCE(:deleted, FALSE))
+                INSERT INTO topics (topic_name, is_deleted, created_at, updated_at)
+                VALUES (:name, COALESCE(:deleted, FALSE), now(), now())
                 RETURNING id,
-                          name,
+                          topic_name   AS name,
                           is_deleted   AS deleted,
                           created_at   AS createdAt,
                           updated_at   AS updatedAt
@@ -59,15 +62,15 @@ public class TopicRepository {
                 .single();
     }
 
+    @Override
     public Topic update(Long id, Topic topic) {
         String sql = """
-                UPDATE topic
-                SET name       = :name,
-                    is_deleted = COALESCE(:deleted, FALSE),
-                    updated_at = now()
+                UPDATE topics
+                SET topic_name  = :name,
+                    updated_at  = now()
                 WHERE id = :id
                 RETURNING id,
-                          name,
+                          topic_name   AS name,
                           is_deleted   AS deleted,
                           created_at   AS createdAt,
                           updated_at   AS updatedAt
@@ -76,21 +79,34 @@ public class TopicRepository {
         return jdbcClient.sql(sql)
                 .param("id", id)
                 .param("name", topic.getName())
-                .param("deleted", topic.getDeleted())
                 .query(Topic.class)
                 .single();
     }
 
-    public void softDelete(Long id) {
+    @Override
+    public void delete(Long id) {
         String sql = """
-                UPDATE topic
+                UPDATE topics
                 SET is_deleted = TRUE,
                     updated_at = now()
-                WHERE id = :id  
+                WHERE id = :id
                 """;
 
         jdbcClient.sql(sql)
                 .param("id", id)
+                .update();
+    }
+
+    @Override
+    public void deleteAll() {
+        String sql = """
+                UPDATE topics
+                SET is_deleted = TRUE,
+                    updated_at = now()
+                WHERE is_deleted = FALSE
+                """;
+
+        jdbcClient.sql(sql)
                 .update();
     }
 }
