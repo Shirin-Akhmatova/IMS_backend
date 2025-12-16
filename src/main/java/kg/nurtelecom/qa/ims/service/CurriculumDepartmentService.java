@@ -10,4 +10,5 @@ public interface CurriculumDepartmentService {
     CurriculumDepartmentResponseDto create(CurriculumDepartmentRequestDto dto);
     CurriculumDepartmentResponseDto update(Long id, CurriculumDepartmentRequestDto dto);
     void delete(Long id);
+    void deleteAll();
 }
