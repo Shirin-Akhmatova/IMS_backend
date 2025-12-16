@@ -3,7 +3,6 @@ package kg.nurtelecom.qa.ims.controller;
 import kg.nurtelecom.qa.ims.dto.request.CurriculumDepartmentRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.CurriculumDepartmentResponseDto;
 import kg.nurtelecom.qa.ims.service.CurriculumDepartmentService;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -41,8 +40,12 @@ public class CurriculumDepartmentController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public void delete(@PathVariable Long id) {
         curriculumDepartmentService.delete(id);
-        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping
+    public void deleteAll() {
+        curriculumDepartmentService.deleteAll();
     }
 }

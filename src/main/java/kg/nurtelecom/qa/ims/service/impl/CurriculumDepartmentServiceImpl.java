@@ -7,13 +7,11 @@ import kg.nurtelecom.qa.ims.mapper.CurriculumDepartmentMapper;
 import kg.nurtelecom.qa.ims.model.CurriculumDepartment;
 import kg.nurtelecom.qa.ims.service.CurriculumDepartmentService;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@Transactional
 public class CurriculumDepartmentServiceImpl implements CurriculumDepartmentService {
 
     private final CurriculumDepartmentDao curriculumDepartmentDao;
@@ -64,5 +62,10 @@ public class CurriculumDepartmentServiceImpl implements CurriculumDepartmentServ
     @Override
     public void delete(Long id) {
         curriculumDepartmentDao.delete(id);
+    }
+
+    @Override
+    public void deleteAll() {
+        curriculumDepartmentDao.deleteAll();
     }
 }

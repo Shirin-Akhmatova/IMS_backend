@@ -54,8 +54,8 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
                 """;
 
         return jdbcClient.sql(sql)
-                .param("cdName", department.getCdName())
-                .param("deleted", department.getDeleted())
+                .param("cdName", curriculumDepartment.getCdName())
+                .param("deleted", curriculumDepartment.getDeleted())
                 .query(CurriculumDepartment.class)
                 .single();
     }
