@@ -2,7 +2,7 @@ package kg.nurtelecom.qa.ims.dto.request;
 
 import java.time.LocalDate;
 
-public class CurriculumRequestDto {
+public class CurriculumUpdateRequest {
     private LocalDate date;
     private String note;
     private Long typeOfLessonId;

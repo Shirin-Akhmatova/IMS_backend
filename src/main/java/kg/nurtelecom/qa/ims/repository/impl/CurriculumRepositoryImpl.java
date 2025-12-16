@@ -1,19 +1,20 @@
 package kg.nurtelecom.qa.ims.repository.impl;
 
 import kg.nurtelecom.qa.ims.model.Curriculum;
-import kg.nurtelecom.qa.ims.repository.CurriculumDao;
+import kg.nurtelecom.qa.ims.repository.CurriculumRepository;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Repository
-public class CurriculumDaoImpl implements CurriculumDao {
+public class CurriculumRepositoryImpl implements CurriculumRepository {
 
     private final JdbcClient jdbcClient;
 
-    public CurriculumDaoImpl(JdbcClient jdbcClient) {
+    public CurriculumRepositoryImpl(JdbcClient jdbcClient) {
         this.jdbcClient = jdbcClient;
     }
 
@@ -48,7 +49,7 @@ public class CurriculumDaoImpl implements CurriculumDao {
     }
 
     @Override
-    public Curriculum save(Curriculum curriculum) {
+    public Curriculum insert(Curriculum curriculum) {
         String sql = """
                 INSERT INTO curriculum (
                     date, note, is_deleted,
@@ -87,7 +88,7 @@ public class CurriculumDaoImpl implements CurriculumDao {
     }
 
     @Override
-    public void update(Long id, Curriculum curriculum) {
+    public Curriculum update(Long id, Curriculum curriculum) {
         String sql = """
                 UPDATE curriculum
                 SET date                  = :date,
@@ -100,9 +101,20 @@ public class CurriculumDaoImpl implements CurriculumDao {
                     teacher_id            = :teacherId,
                     updated_at            = now()
                 WHERE id = :id AND is_deleted = FALSE
+                RETURNING id,
+                          date,
+                          note,
+                          is_deleted AS deleted,
+                          created_at AS createdAt,
+                          updated_at AS updatedAt,
+                          type_of_lesson_id AS typeOfLessonId,
+                          day_of_the_week_id AS dayOfTheWeekId,
+                          department_id AS departmentId,
+                          lessons_topic_id AS lessonsTopicId,
+                          teacher_id AS teacherId
                 """;
 
-        jdbcClient.sql(sql)
+        return jdbcClient.sql(sql)
                 .param("id", id)
                 .param("date", curriculum.getDate())
                 .param("note", curriculum.getNote())
@@ -112,11 +124,12 @@ public class CurriculumDaoImpl implements CurriculumDao {
                 .param("departmentId", curriculum.getDepartmentId())
                 .param("lessonsTopicId", curriculum.getLessonsTopicId())
                 .param("teacherId", curriculum.getTeacherId())
-                .update();
+                .query(Curriculum.class)
+                .single();
     }
 
     @Override
-    public void delete(Long id) {
+    public void softDelete(Long id) {
         String sql = """
                 UPDATE curriculum
                 SET is_deleted = TRUE,
@@ -133,5 +146,14 @@ public class CurriculumDaoImpl implements CurriculumDao {
                 .param("departmentId", departmentId)
                 .query(Curriculum.class)
                 .list();
+    }
+
+    @Override
+    public List<Curriculum> findBySql(String sql, Map<String, Object> params) {
+        var query = jdbcClient.sql(sql);
+        for (Map.Entry<String, Object> entry : params.entrySet()) {
+            query = query.param(entry.getKey(), entry.getValue());
+        }
+        return query.query(Curriculum.class).list();
     }
 }

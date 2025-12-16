@@ -19,17 +19,19 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     private static final String BASE_SELECT = """
             SELECT id,
-                   cd_name AS cdName,
-                   is_deleted AS deleted,
-                   created_at AS createdAt,
-                   updated_at AS updatedAt
+                   cd_name      AS cdName,
+                   is_deleted   AS deleted,
+                   created_at   AS createdAt,
+                   updated_at   AS updatedAt
             FROM curriculum_department
             WHERE is_deleted = FALSE
             """;
 
     @Override
     public List<CurriculumDepartment> findAll() {
-        return jdbcClient.sql(BASE_SELECT).query(CurriculumDepartment.class).list();
+        return jdbcClient.sql(BASE_SELECT)
+                .query(CurriculumDepartment.class)
+                .list();
     }
 
     @Override
@@ -42,15 +44,15 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
     }
 
     @Override
-    public CurriculumDepartment save(CurriculumDepartment department) {
+    public CurriculumDepartment save(CurriculumDepartment curriculumDepartment) {
         String sql = """
-                INSERT INTO curriculum_department (cd_name, is_deleted)
-                VALUES (:cdName, COALESCE(:deleted, FALSE))
+                INSERT INTO curriculum_department (cd_name, is_deleted, created_at, updated_at)
+                VALUES (:cdName, COALESCE(:deleted, FALSE), now(), now())
                 RETURNING id,
-                          cd_name AS cdName,
-                          is_deleted AS deleted,
-                          created_at AS createdAt,
-                          updated_at AS updatedAt
+                          cd_name      AS cdName,
+                          is_deleted   AS deleted,
+                          created_at   AS createdAt,
+                          updated_at   AS updatedAt
                 """;
 
         return jdbcClient.sql(sql)
@@ -61,25 +63,50 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
     }
 
     @Override
-    public void update(Long id, CurriculumDepartment department) {
+    public CurriculumDepartment update(Long id, CurriculumDepartment curriculumDepartment) {
         String sql = """
                 UPDATE curriculum_department
-                SET cd_name = :cdName,
-                    is_deleted = COALESCE(:deleted, FALSE),
+                SET cd_name     = :cdName,
+                    updated_at  = now()
+                WHERE id = :id
+                RETURNING id,
+                          cd_name      AS cdName,
+                          is_deleted   AS deleted,
+                          created_at   AS createdAt,
+                          updated_at   AS updatedAt
+                """;
+
+        return jdbcClient.sql(sql)
+                .param("id", id)
+                .param("cdName", curriculumDepartment.getCdName())
+                .query(CurriculumDepartment.class)
+                .single();
+    }
+
+    @Override
+    public void delete(Long id) {
+        String sql = """
+                UPDATE curriculum_department
+                SET is_deleted = TRUE,
                     updated_at = now()
                 WHERE id = :id
                 """;
 
         jdbcClient.sql(sql)
                 .param("id", id)
-                .param("cdName", department.getCdName())
-                .param("deleted", department.getDeleted())
                 .update();
     }
 
     @Override
-    public void delete(Long id) {
-        String sql = "UPDATE curriculum_department SET is_deleted = TRUE, updated_at = now() WHERE id = :id";
-        jdbcClient.sql(sql).param("id", id).update();
+    public void deleteAll() {
+        String sql = """
+                UPDATE curriculum_department
+                SET is_deleted = TRUE,
+                    updated_at = now()
+                WHERE is_deleted = FALSE
+                """;
+
+        jdbcClient.sql(sql)
+                .update();
     }
 }

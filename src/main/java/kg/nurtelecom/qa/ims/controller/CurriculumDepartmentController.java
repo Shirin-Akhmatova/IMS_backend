@@ -17,26 +17,24 @@ public class CurriculumDepartmentController {
         this.curriculumDepartmentService = curriculumDepartmentService;
     }
 
-    @GetMapping
-    public ResponseEntity<List<CurriculumDepartmentResponseDto>> getAll() {
-        return ResponseEntity.ok(curriculumDepartmentService.getAll());
+    @PostMapping
+    public CurriculumDepartmentResponseDto create(@RequestBody CurriculumDepartmentRequestDto dto) {
+        return curriculumDepartmentService.save(dto);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CurriculumDepartmentResponseDto> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(curriculumDepartmentService.getById(id));
+    public CurriculumDepartmentResponseDto get(@PathVariable Long id) {
+        return curriculumDepartmentService.getById(id);
     }
 
-    @PostMapping
-    public ResponseEntity<CurriculumDepartmentResponseDto> create(@RequestBody CurriculumDepartmentRequestDto request) {
-        return ResponseEntity.ok(curriculumDepartmentService.create(request));
+    @GetMapping
+    public List<CurriculumDepartmentResponseDto> getAll() {
+        return curriculumDepartmentService.findAll();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CurriculumDepartmentResponseDto> update(
-            @PathVariable Long id,
-            @RequestBody CurriculumDepartmentRequestDto request) {
-        return ResponseEntity.ok(curriculumDepartmentService.update(id, request));
+    public CurriculumDepartmentResponseDto update(@PathVariable Long id, @RequestBody CurriculumDepartmentRequestDto dto) {
+        return curriculumDepartmentService.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
