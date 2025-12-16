@@ -9,8 +9,8 @@ public record CandidateResponseDto(
         String name,
         String patronymic,
         Integer age,
-        String phone_number,
-        String login_telegram,
+        String phoneNumber,
+        String loginTelegram,
         String email,
         String city,
         String citizenship,
@@ -25,7 +25,7 @@ public record CandidateResponseDto(
         String knowledgeOfLanguages,
         String githubUrl,
         String itExpDepartment,
-        LocalDateTime createAt,
+        LocalDateTime createdAt,
         LocalDateTime updatedAt,
         UUID departmentId
 ) {
