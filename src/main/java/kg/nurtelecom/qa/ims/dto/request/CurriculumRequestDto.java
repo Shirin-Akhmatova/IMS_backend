@@ -26,6 +26,7 @@ public class CurriculumRequestDto {
     public Long getDepartmentId() { return departmentId; }
     public void setDepartmentId(Long departmentId) { this.departmentId = departmentId; }
 
+
     public Long getLessonsTopicId() { return lessonsTopicId; }
     public void setLessonsTopicId(Long lessonsTopicId) { this.lessonsTopicId = lessonsTopicId; }
 

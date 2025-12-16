@@ -66,7 +66,6 @@ public class CurriculumServiceImpl implements CurriculumService {
         curriculumDao.update(id, entity);
         return getById(id);
     }
-
     @Override
     public void delete(Long id) {
         curriculumDao.delete(id);
