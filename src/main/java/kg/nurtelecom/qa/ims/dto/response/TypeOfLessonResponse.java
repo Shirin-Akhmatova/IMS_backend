@@ -1,31 +1,27 @@
 package kg.nurtelecom.qa.ims.dto.response;
 
+import kg.nurtelecom.qa.ims.model.TypeOfLesson;
+
 import java.time.LocalDateTime;
 
-public class TypeOfLessonResponseDto {
+public class TypeOfLessonResponse {
     private Long id;
     private String lessonName;
+    private Boolean deleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public TypeOfLessonResponseDto() {}
-
-    public TypeOfLessonResponseDto(kg.nurtelecom.qa.ims.model.TypeOfLesson type) {
+    public TypeOfLessonResponse(TypeOfLesson type) {
         this.id = type.getId();
         this.lessonName = type.getLessonName();
+        this.deleted = type.getDeleted();
         this.createdAt = type.getCreatedAt();
         this.updatedAt = type.getUpdatedAt();
     }
 
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
     public String getLessonName() { return lessonName; }
-    public void setLessonName(String lessonName) { this.lessonName = lessonName; }
-
+    public Boolean getDeleted() { return deleted; }
     public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-
     public LocalDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 }

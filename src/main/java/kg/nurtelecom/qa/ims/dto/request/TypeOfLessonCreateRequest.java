@@ -1,6 +1,6 @@
 package kg.nurtelecom.qa.ims.dto.request;
 
-public class TypeOfLessonRequestDto {
+public class TypeOfLessonCreateRequest {
     private String lessonName;
 
     public String getLessonName() { return lessonName; }
