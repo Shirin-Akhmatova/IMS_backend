@@ -65,7 +65,6 @@ public class CurriculumServiceImpl implements CurriculumService {
         Curriculum updated = curriculumRepository.update(id, entity);
         return new CurriculumResponse(updated);
     }
-
     @Override
     public void delete(Long id) {
         curriculumRepository.softDelete(id);
