@@ -37,7 +37,7 @@ public class UserMapper {
         user.setLastName(userDto.lastName());
         user.setUsername(userDto.username());
         user.setPassword(userDto.password());
-        user.setActive(userDto.active());
+        user.setActive(userDto.active() != null ? userDto.active() : true);
         user.setRoleId(userDto.roleId());
         user.setCreatedAt(LocalDateTime.now());
         user.setUpdatedAt(LocalDateTime.now());
@@ -53,9 +53,11 @@ public class UserMapper {
             existingUser.setPassword(userDto.password());
         }
 
-        existingUser.setActive(userDto.active());
+        existingUser.setActive(userDto.active() != null ? userDto.active() : existingUser.isActive());
+
         existingUser.setRoleId(userDto.roleId());
         existingUser.setUpdatedAt(LocalDateTime.now());
         return existingUser;
     }
+
 }

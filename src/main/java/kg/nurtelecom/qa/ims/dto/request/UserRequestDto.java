@@ -7,6 +7,6 @@ public record UserRequestDto(
         String lastName,
         String username,
         String password,
-        boolean active,
+        Boolean active,
         UUID roleId
 ) {}
