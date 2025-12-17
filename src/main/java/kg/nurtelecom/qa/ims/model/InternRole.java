@@ -1,9 +1,10 @@
 package kg.nurtelecom.qa.ims.model;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class InternRole {
-    private Long id;
+    private UUID id;
     private String name;
     private Boolean deleted;
     private LocalDateTime createdAt;
@@ -12,7 +13,7 @@ public class InternRole {
     public InternRole() {
     }
 
-    public InternRole(Long id, String name, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public InternRole(UUID id, String name, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.name = name;
         this.deleted = deleted;
@@ -20,7 +21,7 @@ public class InternRole {
         this.updatedAt = updatedAt;
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -40,7 +41,7 @@ public class InternRole {
         return updatedAt;
     }
 
-    public void setId(Long id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 

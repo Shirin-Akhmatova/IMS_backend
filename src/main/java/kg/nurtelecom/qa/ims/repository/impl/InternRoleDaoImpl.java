@@ -3,6 +3,7 @@ package kg.nurtelecom.qa.ims.repository.impl;
 import kg.nurtelecom.qa.ims.mapper.InternRoleRowMapper;
 import kg.nurtelecom.qa.ims.model.InternRole;
 import kg.nurtelecom.qa.ims.repository.InternRoleDao;
+import kg.nurtelecom.qa.ims.util.SqlLoader;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
@@ -11,36 +12,58 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class InternRoleDaoImpl implements InternRoleDao {
 
     private final JdbcClient jdbcClient;
+    private final SqlLoader sqlLoader;
 
-    public InternRoleDaoImpl(JdbcClient jdbcClient) {
+    public InternRoleDaoImpl(JdbcClient jdbcClient, SqlLoader sqlLoader) {
         this.jdbcClient = jdbcClient;
+        this.sqlLoader = sqlLoader;
     }
+
+
+    @Override
+    public List<InternRole> findAll() {
+        String sql = sqlLoader.load("sql/intern_role/find_all.sql");
+
+        return jdbcClient.sql(sql)
+                .query(new InternRoleRowMapper())
+                .list();
+    }
+
+
+    @Override
+    public Optional<InternRole> findById(UUID id) {
+        String sql = sqlLoader.load("sql/intern_role/find_by_id.sql");
+
+        return jdbcClient.sql(sql)
+                .param("id", id)
+                .query(new InternRoleRowMapper())
+                .optional();
+    }
+
 
     @Override
     public InternRole save(InternRole internRole) {
-        String sql = """
-                INSERT INTO intern_roles (name, is_deleted, created_at, updated_at)
-                VALUES (:name, :is_deleted, :created_at, :updated_at)
-                """;
+        String sql = sqlLoader.load("sql/intern_role/save.sql");
 
         LocalDateTime now = LocalDateTime.now();
-        KeyHolder keyHolder = new GeneratedKeyHolder();
+        UUID id = UUID.randomUUID();
 
         jdbcClient.sql(sql)
+                .param("id", id)
                 .param("name", internRole.getName())
                 .param("is_deleted", false)
                 .param("created_at", now)
                 .param("updated_at", now)
-                .update(keyHolder, new String[]{"id"});
+                .update();
 
 
-        Long generatedId = keyHolder.getKeyAs(Long.class);
-        internRole.setId(generatedId);
+        internRole.setId(id);
         internRole.setCreatedAt(now);
         internRole.setUpdatedAt(now);
         internRole.setDeleted(false);
@@ -48,39 +71,10 @@ public class InternRoleDaoImpl implements InternRoleDao {
         return internRole;
     }
 
-    @Override
-    public Optional<InternRole> findById(Long id) {
-        String sql = """
-                SELECT id, name, is_deleted, created_at, updated_at
-                FROM intern_roles
-                WHERE id = :id AND is_deleted = false
-                """;
-        return jdbcClient.sql(sql)
-                .param("id", id)
-                .query(new InternRoleRowMapper())
-                .optional();
-    }
-
-    @Override
-    public List<InternRole> findAll() {
-        String sql = """
-                SELECT * FROM intern_roles
-                WHERE is_deleted = false
-                ORDER BY name
-                """;
-
-        return jdbcClient.sql(sql)
-                .query(new InternRoleRowMapper())
-                .list();
-    }
 
     @Override
     public InternRole update(InternRole internRole) {
-        String sql = """
-                UPDATE intern_roles
-                SET name = :name, updated_at = :updatedAt
-                WHERE id = :id AND is_deleted = false
-                """;
+        String sql = sqlLoader.load("sql/intern_role/update.sql");
 
         LocalDateTime now = LocalDateTime.now();
 
@@ -89,6 +83,7 @@ public class InternRoleDaoImpl implements InternRoleDao {
                 .param("updatedAt", now)
                 .param("id", internRole.getId())
                 .update();
+
         if (rowsAffected == 0) {
             throw new RuntimeException("Intern role not found or already deleted: " + internRole.getId());
         }
@@ -98,13 +93,10 @@ public class InternRoleDaoImpl implements InternRoleDao {
 
     }
 
+
     @Override
-    public void deleteById(Long id) {
-        String sql = """
-                UPDATE intern_roles
-                SET is_deleted = true, updated_at = :updatedAt
-                WHERE id = :id AND is_deleted = false
-                """;
+    public void deleteById(UUID id) {
+        String sql = sqlLoader.load("sql/intern_role/delete_by_id.sql");
 
         int rowsAffected = jdbcClient.sql(sql)
                 .param("updatedAt", LocalDateTime.now())
