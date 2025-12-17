@@ -32,3 +32,22 @@ build/
 ### VS Code ###
 .vscode/
 .env
+
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Env
+.env
+
+# Maven Wrapper
+mvnw
+mvnw.cmd
+.mvn/
+
