@@ -6,6 +6,7 @@ import kg.nurtelecom.qa.ims.service.LessonService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/lesson")
@@ -17,33 +18,33 @@ public class LessonController {
         this.lessonService = lessonService;
     }
 
-    @PostMapping
-    public LessonResponseDto create(@RequestBody LessonRequestDto dto) {
-        return lessonService.save(dto);
+    @GetMapping
+    public List<LessonResponseDto> getAll() {
+        return lessonService.getAllLessons();
     }
 
     @GetMapping("/{id}")
-    public LessonResponseDto get(@PathVariable Long id) {
-        return lessonService.getById(id);
+    public LessonResponseDto get(@PathVariable UUID id) {
+        return lessonService.getLessonById(id);
     }
 
-    @GetMapping
-    public List<LessonResponseDto> getAll() {
-        return lessonService.findAll();
+    @PostMapping
+    public LessonResponseDto create(@RequestBody LessonRequestDto dto) {
+        return lessonService.createLesson(dto);
     }
 
     @PutMapping("/{id}")
-    public LessonResponseDto update(@PathVariable Long id, @RequestBody LessonRequestDto dto) {
-        return lessonService.update(id, dto);
-    }
-
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        lessonService.delete(id);
+    public LessonResponseDto update(@PathVariable UUID id, @RequestBody LessonRequestDto dto) {
+        return lessonService.updateLesson(id, dto);
     }
 
     @DeleteMapping
     public void deleteAll() {
-        lessonService.deleteAll();
+        lessonService.deleteAllLessons();
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable UUID id) {
+        lessonService.deleteLesson(id);
     }
 }

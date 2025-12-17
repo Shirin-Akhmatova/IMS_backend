@@ -10,7 +10,7 @@ public class LessonMapper {
 
     public static Lesson toEntity(LessonRequestDto dto) {
         Lesson lesson = new Lesson();
-        lesson.setName(dto.getName());
+        lesson.setName(dto.lessonName());
         lesson.setDeleted(false);
         lesson.setCreatedAt(LocalDateTime.now());
         lesson.setUpdatedAt(LocalDateTime.now());
@@ -18,17 +18,17 @@ public class LessonMapper {
     }
 
     public static LessonResponseDto toDto(Lesson lesson) {
-        LessonResponseDto dto = new LessonResponseDto();
-        dto.setId(lesson.getId());
-        dto.setName(lesson.getName());
-        dto.setDeleted(lesson.getDeleted());
-        dto.setCreatedAt(lesson.getCreatedAt());
-        dto.setUpdatedAt(lesson.getUpdatedAt());
-        return dto;
+        return new LessonResponseDto(
+                lesson.getId(),
+                lesson.getName(),
+                lesson.getDeleted(),
+                lesson.getCreatedAt(),
+                lesson.getUpdatedAt()
+        );
     }
 
     public static void updateEntity(Lesson lesson, LessonRequestDto dto) {
-        lesson.setName(dto.getName());
+        lesson.setName(dto.lessonName());
         lesson.setUpdatedAt(LocalDateTime.now());
     }
 }
