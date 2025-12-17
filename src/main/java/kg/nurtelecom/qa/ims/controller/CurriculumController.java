@@ -1,14 +1,13 @@
 package kg.nurtelecom.qa.ims.controller;
 
-import kg.nurtelecom.qa.ims.dto.CurriculumDto;
-import kg.nurtelecom.qa.ims.dto.request.CurriculumCreateRequest;
-import kg.nurtelecom.qa.ims.dto.request.CurriculumUpdateRequest;
-import kg.nurtelecom.qa.ims.dto.response.CurriculumResponse;
+import kg.nurtelecom.qa.ims.dto.request.CurriculumRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.CurriculumResponseDto;
 import kg.nurtelecom.qa.ims.service.CurriculumService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/curriculum")
@@ -21,8 +20,8 @@ public class CurriculumController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CurriculumResponse>> getAll(
-            @RequestParam(required = false) Long departmentId) {
+    public ResponseEntity<List<CurriculumResponseDto>> getAll(
+            @RequestParam(required = false) UUID departmentId) {
         if (departmentId != null) {
             return ResponseEntity.ok(curriculumService.getByDepartmentId(departmentId));
         }
@@ -30,56 +29,25 @@ public class CurriculumController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CurriculumResponse> getById(@PathVariable Long id) {
+    public ResponseEntity<CurriculumResponseDto> getById(@PathVariable UUID id) {
         return ResponseEntity.ok(curriculumService.getById(id));
     }
 
     @PostMapping
-    public ResponseEntity<CurriculumResponse> create(@RequestBody CurriculumCreateRequest request) {
-        if (request.getDate() == null) {
-            throw new IllegalArgumentException("Date is required");
-        }
-
-        CurriculumDto dto = toDto(request);
-        return ResponseEntity.ok(curriculumService.create(dto));
+    public ResponseEntity<CurriculumResponseDto> create(@RequestBody CurriculumRequestDto request) {
+        return ResponseEntity.ok(curriculumService.create(request));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CurriculumResponse> update(
-            @PathVariable Long id,
-            @RequestBody CurriculumUpdateRequest request) {
-
-        CurriculumDto dto = toDto(request);
-        return ResponseEntity.ok(curriculumService.update(id, dto));
+    public ResponseEntity<CurriculumResponseDto> update(
+            @PathVariable UUID id,
+            @RequestBody CurriculumRequestDto request) {
+        return ResponseEntity.ok(curriculumService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         curriculumService.delete(id);
         return ResponseEntity.noContent().build();
-    }
-
-    private CurriculumDto toDto(CurriculumCreateRequest request) {
-        CurriculumDto dto = new CurriculumDto();
-        dto.setDate(request.getDate());
-        dto.setNote(request.getNote());
-        dto.setTypeOfLessonId(request.getTypeOfLessonId());
-        dto.setDayOfTheWeekId(request.getDayOfTheWeekId());
-        dto.setDepartmentId(request.getDepartmentId());
-        dto.setLessonsTopicId(request.getLessonsTopicId());
-        dto.setTeacherId(request.getTeacherId());
-        return dto;
-    }
-
-    private CurriculumDto toDto(CurriculumUpdateRequest request) {
-        CurriculumDto dto = new CurriculumDto();
-        dto.setDate(request.getDate());
-        dto.setNote(request.getNote());
-        dto.setTypeOfLessonId(request.getTypeOfLessonId());
-        dto.setDayOfTheWeekId(request.getDayOfTheWeekId());
-        dto.setDepartmentId(request.getDepartmentId());
-        dto.setLessonsTopicId(request.getLessonsTopicId());
-        dto.setTeacherId(request.getTeacherId());
-        return dto;
     }
 }
