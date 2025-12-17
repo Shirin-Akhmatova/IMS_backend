@@ -5,6 +5,7 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.UUID;
 
 public class InterviewRowMapper implements RowMapper<Interview> {
 
@@ -12,7 +13,7 @@ public class InterviewRowMapper implements RowMapper<Interview> {
     public Interview mapRow(ResultSet resultSet, int rowNum) throws SQLException {
         Interview interview = new Interview();
 
-        interview.setId(resultSet.getLong("id"));
+        interview.setId(resultSet.getObject("id", UUID.class));
         interview.setNote(resultSet.getString("note"));
         interview.setCame(resultSet.getBoolean("came"));
         interview.setInterviewScore(resultSet.getInt("interview_score"));

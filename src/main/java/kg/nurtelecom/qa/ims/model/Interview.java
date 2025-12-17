@@ -1,11 +1,11 @@
 package kg.nurtelecom.qa.ims.model;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
-    public class Interview {
+public class Interview {
 
-        private Long id;
+        private UUID id;
         private String note;
         private Boolean came;
         private Integer interviewScore;
@@ -13,14 +13,14 @@ import java.time.LocalDateTime;
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
 
-        private Long candidateId;
-        private Long appointmentInterviewId;
+        private Candidate candidateId;
+        private AppointmentInterview appointmentInterviewId;
 
 
         public Interview() {
         }
 
-        public Interview(Long id, String note, Boolean came, Integer interviewScore, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt, Long candidateId, Long appointmentInterviewId) {
+        public Interview(UUID id, String note, Boolean came, Integer interviewScore, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt, Candidate candidateId, AppointmentInterview appointmentInterviewId) {
             this.id = id;
             this.note = note;
             this.came = came;
@@ -32,7 +32,7 @@ import java.time.LocalDateTime;
             this.appointmentInterviewId = appointmentInterviewId;
         }
 
-        public Long getId() {
+        public UUID getId() {
             return id;
         }
 
@@ -60,15 +60,15 @@ import java.time.LocalDateTime;
             return updatedAt;
         }
 
-        public Long getCandidateId() {
+        public Candidate getCandidateId() {
             return candidateId;
         }
 
-        public Long getAppointmentInterviewId() {
+        public AppointmentInterview getAppointmentInterviewId() {
             return appointmentInterviewId;
         }
 
-        public void setId(Long id) {
+        public void setId(UUID id) {
             this.id = id;
         }
 
@@ -96,11 +96,11 @@ import java.time.LocalDateTime;
             this.updatedAt = updatedAt;
         }
 
-        public void setCandidateId(Long candidateId) {
+        public void setCandidateId(Candidate candidateId) {
             this.candidateId = candidateId;
         }
 
-        public void setAppointmentInterviewId(Long appointmentInterviewId) {
+        public void setAppointmentInterviewId(AppointmentInterview appointmentInterviewId) {
             this.appointmentInterviewId = appointmentInterviewId;
         }
     }
