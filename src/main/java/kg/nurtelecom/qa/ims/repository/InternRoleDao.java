@@ -4,12 +4,14 @@ import kg.nurtelecom.qa.ims.model.InternRole;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface InternRoleDao {
 
-    InternRole save(InternRole internRole);
-    Optional<InternRole> findById(Long id);
+
     List<InternRole> findAll();
+    Optional<InternRole> findById(UUID id);
+    InternRole save(InternRole internRole);
     InternRole update(InternRole internRole);
-    void deleteById(Long id);
+    void deleteById(UUID id);
 }
