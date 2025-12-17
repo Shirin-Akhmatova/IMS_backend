@@ -9,6 +9,7 @@ import kg.nurtelecom.qa.ims.service.TopicService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -21,45 +22,45 @@ public class TopicServiceImpl implements TopicService {
     }
 
     @Override
-    public TopicResponseDto getById(Long id) {
+    public TopicResponseDto getTopicById(UUID id) {
         Topic topic = topicDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Topic not found"));
         return TopicMapper.toDto(topic);
     }
 
     @Override
-    public List<TopicResponseDto> findAll() {
+    public List<TopicResponseDto> getAllTopics() {
         return topicDao.findAll().stream()
                 .map(TopicMapper::toDto)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public TopicResponseDto save(TopicRequestDto dto) {
+    public TopicResponseDto createTopic(TopicRequestDto dto) {
         Topic topic = TopicMapper.toEntity(dto);
-        Topic saved = topicDao.save(topic);
-        return TopicMapper.toDto(saved);
+        Topic savedTopic = topicDao.save(topic);
+        return TopicMapper.toDto(savedTopic);
     }
 
     @Override
-    public TopicResponseDto update(Long id, TopicRequestDto dto) {
+    public TopicResponseDto updateTopic(UUID id, TopicRequestDto dto) {
         Topic topic = topicDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Topic not found"));
         TopicMapper.updateEntity(topic, dto);
-        Topic updated = topicDao.update(id, topic);
-        return TopicMapper.toDto(updated);
+        Topic updatedTopic = topicDao.update(id, topic);
+        return TopicMapper.toDto(updatedTopic);
     }
 
     @Override
-    public void delete(Long id) {
+    public void deleteTopic(UUID id) {
         if (topicDao.findById(id).isEmpty()) {
             throw new RuntimeException("Topic not found");
         }
-        topicDao.delete(id);
+        topicDao.deleteById(id);
     }
 
     @Override
-    public void deleteAll() {
+    public void deleteAllTopics() {
         topicDao.deleteAll();
     }
 }

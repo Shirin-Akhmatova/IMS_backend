@@ -4,13 +4,19 @@ import kg.nurtelecom.qa.ims.model.Topic;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface TopicDao {
 
-    Optional<Topic> findById(Long id);
     List<Topic> findAll();
+
+    Optional<Topic> findById(UUID id);
+
     Topic save(Topic topic);
-    Topic update(Long id, Topic topic);
-    void delete(Long id);
+
+    Topic update(UUID id, Topic topic);
+
     void deleteAll();
+
+    void deleteById(UUID id);
 }

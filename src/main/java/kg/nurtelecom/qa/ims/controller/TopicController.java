@@ -6,6 +6,7 @@ import kg.nurtelecom.qa.ims.service.TopicService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/topic")
@@ -17,33 +18,33 @@ public class TopicController {
         this.topicService = topicService;
     }
 
-    @PostMapping
-    public TopicResponseDto create(@RequestBody TopicRequestDto dto) {
-        return topicService.save(dto);
+    @GetMapping
+    public List<TopicResponseDto> getAll() {
+        return topicService.getAllTopics();
     }
 
     @GetMapping("/{id}")
-    public TopicResponseDto get(@PathVariable Long id) {
-        return topicService.getById(id);
+    public TopicResponseDto get(@PathVariable UUID id) {
+        return topicService.getTopicById(id);
     }
 
-    @GetMapping
-    public List<TopicResponseDto> getAll() {
-        return topicService.findAll();
+    @PostMapping
+    public TopicResponseDto create(@RequestBody TopicRequestDto dto) {
+        return topicService.createTopic(dto);
     }
 
     @PutMapping("/{id}")
-    public TopicResponseDto update(@PathVariable Long id, @RequestBody TopicRequestDto dto) {
-        return topicService.update(id, dto);
-    }
-
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        topicService.delete(id);
+    public TopicResponseDto update(@PathVariable UUID id, @RequestBody TopicRequestDto dto) {
+        return topicService.updateTopic(id, dto);
     }
 
     @DeleteMapping
     public void deleteAll() {
-        topicService.deleteAll();
+        topicService.deleteAllTopics();
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable UUID id) {
+        topicService.deleteTopic(id);
     }
 }
