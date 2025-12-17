@@ -38,17 +38,17 @@ public class DepartmentController {
 
     }
 
-    @GetMapping("/all")
+    @GetMapping
     List<DepartmentResponseDto> getAll(){
         return departmentService.getAll();
     }
 
-    @PutMapping("/update/{id}")
+    @PutMapping("/{id}")
     public DepartmentResponseDto update(@PathVariable UUID id, @RequestBody DepartmentRequestDto dto){
         return departmentService.update(id, dto);
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public void delete(@PathVariable UUID id){
         departmentService.delete(id);
     }
