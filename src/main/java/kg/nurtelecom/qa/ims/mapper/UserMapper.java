@@ -1,39 +1,63 @@
 package kg.nurtelecom.qa.ims.mapper;
 
-import kg.nurtelecom.qa.ims.dto.request.CreateUserRequest;
-import kg.nurtelecom.qa.ims.dto.response.UserResponse;
+import kg.nurtelecom.qa.ims.dto.request.UserRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.UserResponseDto;
 import kg.nurtelecom.qa.ims.model.User;
-import kg.nurtelecom.qa.ims.dto.response.RoleResponse;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserMapper {
 
-    private UserMapper() {
+    public static List<UserResponseDto> toDtoList(List<User> users) {
+        List<UserResponseDto> dtoList = new ArrayList<>();
+        for (User user : users) {
+            dtoList.add(toDto(user));
+        }
+        return dtoList;
     }
 
-    public static User toModel(CreateUserRequest request) {
+    public static UserResponseDto toDto(User user) {
+        return new UserResponseDto(
+                user.getId(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getUsername(),
+                user.isActive(),
+                user.getCreatedAt(),
+                user.getUpdatedAt(),
+                user.getRoleId()
+        );
+    }
+
+    public static User toEntity(UserRequestDto userDto) {
         User user = new User();
-        user.setFirstName(request.getFirstName());
-        user.setLastName(request.getLastName());
-        user.setUsername(request.getUsername());
-        user.setPassword(request.getPassword());
-        user.setRoleId(request.getRoleId());
-        user.setActive(true);
-        user.setDeleted(false);
+        user.setFirstName(userDto.firstName());
+        user.setLastName(userDto.lastName());
+        user.setUsername(userDto.username());
+        user.setPassword(userDto.password());
+        user.setActive(userDto.active() != null ? userDto.active() : true);
+        user.setRoleId(userDto.roleId());
         user.setCreatedAt(LocalDateTime.now());
         user.setUpdatedAt(LocalDateTime.now());
         return user;
     }
 
-    public static UserResponse toResponse(User user, RoleResponse roleResponse) {
-        return new UserResponse(
-                user.getId(),
-                user.getFirstName(),
-                user.getLastName(),
-                user.getUsername(),
-                user.getActive(),
-                roleResponse
-        );
+    public static User updateEntity(User existingUser, UserRequestDto userDto) {
+        existingUser.setFirstName(userDto.firstName());
+        existingUser.setLastName(userDto.lastName());
+        existingUser.setUsername(userDto.username());
+
+        if (userDto.password() != null && !userDto.password().isEmpty()) {
+            existingUser.setPassword(userDto.password());
+        }
+
+        existingUser.setActive(userDto.active() != null ? userDto.active() : existingUser.isActive());
+
+        existingUser.setRoleId(userDto.roleId());
+        existingUser.setUpdatedAt(LocalDateTime.now());
+        return existingUser;
     }
+
 }

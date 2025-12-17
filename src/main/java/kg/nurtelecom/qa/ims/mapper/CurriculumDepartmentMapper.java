@@ -4,31 +4,43 @@ import kg.nurtelecom.qa.ims.dto.request.CurriculumDepartmentRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.CurriculumDepartmentResponseDto;
 import kg.nurtelecom.qa.ims.model.CurriculumDepartment;
 
-import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CurriculumDepartmentMapper {
 
+    public static List<CurriculumDepartmentResponseDto> toDtoList(List<CurriculumDepartment> departments) {
+        List<CurriculumDepartmentResponseDto> dtoList = new ArrayList<>();
+
+        for (CurriculumDepartment department : departments) {
+            dtoList.add(toResponseDto(department));
+        }
+        return dtoList;
+    }
+
+    public static CurriculumDepartmentResponseDto toResponseDto(CurriculumDepartment department) {
+        return new CurriculumDepartmentResponseDto(
+                department.getId(),
+                department.getCdName(),
+                department.getCreatedAt(),
+                department.getUpdatedAt()
+        );
+    }
+
     public static CurriculumDepartment toEntity(CurriculumDepartmentRequestDto dto) {
         CurriculumDepartment entity = new CurriculumDepartment();
-        entity.setCdName(dto.getCdName());
+        entity.setCdName(dto.cdName());
         entity.setDeleted(false);
-        entity.setCreatedAt(LocalDateTime.now());
-        entity.setUpdatedAt(LocalDateTime.now());
         return entity;
     }
 
-    public static CurriculumDepartmentResponseDto toDto(CurriculumDepartment entity) {
-        CurriculumDepartmentResponseDto dto = new CurriculumDepartmentResponseDto();
-        dto.setId(entity.getId());
-        dto.setCdName(entity.getCdName());
-        dto.setDeleted(entity.getDeleted());
-        dto.setCreatedAt(entity.getCreatedAt());
-        dto.setUpdatedAt(entity.getUpdatedAt());
-        return dto;
-    }
-
-    public static void updateEntity(CurriculumDepartment entity, CurriculumDepartmentRequestDto dto) {
-        entity.setCdName(dto.getCdName());
-        entity.setUpdatedAt(LocalDateTime.now());
+    public static CurriculumDepartment toEntity(CurriculumDepartmentResponseDto dto) {
+        CurriculumDepartment entity = new CurriculumDepartment();
+        entity.setId(dto.id());
+        entity.setCdName(dto.cdName());
+        entity.setCreatedAt(dto.createdAt());
+        entity.setUpdatedAt(dto.updatedAt());
+        entity.setDeleted(false);
+        return entity;
     }
 }

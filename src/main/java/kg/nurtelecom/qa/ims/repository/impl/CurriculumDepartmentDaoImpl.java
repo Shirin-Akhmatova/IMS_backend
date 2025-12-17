@@ -2,41 +2,36 @@ package kg.nurtelecom.qa.ims.repository.impl;
 
 import kg.nurtelecom.qa.ims.model.CurriculumDepartment;
 import kg.nurtelecom.qa.ims.repository.CurriculumDepartmentDao;
+import kg.nurtelecom.qa.ims.util.SqlLoader;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     private final JdbcClient jdbcClient;
+    private final SqlLoader sqlLoader;
 
-    public CurriculumDepartmentDaoImpl(JdbcClient jdbcClient) {
+    public CurriculumDepartmentDaoImpl(JdbcClient jdbcClient, SqlLoader sqlLoader) {
         this.jdbcClient = jdbcClient;
+        this.sqlLoader = sqlLoader;
     }
-
-    private static final String BASE_SELECT = """
-            SELECT id,
-                   cd_name      AS cdName,
-                   is_deleted   AS deleted,
-                   created_at   AS createdAt,
-                   updated_at   AS updatedAt
-            FROM curriculum_department
-            WHERE is_deleted = FALSE
-            """;
 
     @Override
     public List<CurriculumDepartment> findAll() {
-        return jdbcClient.sql(BASE_SELECT)
+        String sql = sqlLoader.load("sql.curriculum_department/find_all.sql");
+        return jdbcClient.sql(sql)
                 .query(CurriculumDepartment.class)
                 .list();
     }
 
     @Override
-    public Optional<CurriculumDepartment> findById(Long id) {
-        String sql = BASE_SELECT + " AND id = :id";
+    public Optional<CurriculumDepartment> findById(UUID id) {  // UUID вместо Long
+        String sql = sqlLoader.load("sql.curriculum_department/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
                 .query(CurriculumDepartment.class)
@@ -44,69 +39,41 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
     }
 
     @Override
-    public CurriculumDepartment save(CurriculumDepartment curriculumDepartment) {
-        String sql = """
-                INSERT INTO curriculum_department (cd_name, is_deleted, created_at, updated_at)
-                VALUES (:cdName, COALESCE(:deleted, FALSE), now(), now())
-                RETURNING id,
-                          cd_name      AS cdName,
-                          is_deleted   AS deleted,
-                          created_at   AS createdAt,
-                          updated_at   AS updatedAt
-                """;
-
+    public CurriculumDepartment save(CurriculumDepartment department) {
+        String sql = sqlLoader.load("sql.curriculum_department/save.sql");
         return jdbcClient.sql(sql)
-                .param("cdName", curriculumDepartment.getCdName())
-                .param("deleted", curriculumDepartment.getDeleted())
+                .param("cdName", department.getCdName())
                 .query(CurriculumDepartment.class)
                 .single();
     }
 
     @Override
-    public CurriculumDepartment update(Long id, CurriculumDepartment curriculumDepartment) {
-        String sql = """
-                UPDATE curriculum_department
-                SET cd_name     = :cdName,
-                    updated_at  = now()
-                WHERE id = :id
-                RETURNING id,
-                          cd_name      AS cdName,
-                          is_deleted   AS deleted,
-                          created_at   AS createdAt,
-                          updated_at   AS updatedAt
-                """;
-
-        return jdbcClient.sql(sql)
+    public void update(UUID id, CurriculumDepartment department) {  // UUID вместо Long
+        String sql = sqlLoader.load("sql.curriculum_department/update.sql");
+        int updated = jdbcClient.sql(sql)
                 .param("id", id)
-                .param("cdName", curriculumDepartment.getCdName())
-                .query(CurriculumDepartment.class)
-                .single();
+                .param("cdName", department.getCdName())
+                .param("isDeleted", department.getDeleted())
+                .update();
+        if (updated == 0) {
+            throw new RuntimeException("Curriculum department not found with id: " + id);
+        }
     }
 
     @Override
-    public void delete(Long id) {
-        String sql = """
-                UPDATE curriculum_department
-                SET is_deleted = TRUE,
-                    updated_at = now()
-                WHERE id = :id
-                """;
-
-        jdbcClient.sql(sql)
+    public void delete(UUID id) {  // UUID вместо Long
+        String sql = sqlLoader.load("sql.curriculum_department/delete_by_id.sql");
+        int deleted = jdbcClient.sql(sql)
                 .param("id", id)
                 .update();
+        if (deleted == 0) {
+            throw new RuntimeException("Curriculum department not found with id: " + id);
+        }
     }
 
     @Override
     public void deleteAll() {
-        String sql = """
-                UPDATE curriculum_department
-                SET is_deleted = TRUE,
-                    updated_at = now()
-                WHERE is_deleted = FALSE
-                """;
-
-        jdbcClient.sql(sql)
-                .update();
+        String sql = sqlLoader.load("sql.curriculum_department/delete_all.sql");
+        jdbcClient.sql(sql).update();
     }
 }

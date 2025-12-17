@@ -2,27 +2,27 @@ package kg.nurtelecom.qa.ims.model;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class Curriculum {
-    private Long id;
+    private UUID id;
     private LocalDate date;
     private String note;
     private Boolean deleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-
-    private Long typeOfLessonId;
-    private Long dayOfTheWeekId;
-    private Long departmentId;
-    private Long lessonsTopicId;
-    private Long teacherId;
+    private UUID typeOfLessonId;
+    private UUID dayOfTheWeekId;
+    private UUID departmentId;
+    private UUID lessonsTopicId;
+    private UUID teacherId;
 
     public Curriculum() {}
 
-    public Curriculum(Long id, LocalDate date, String note, Boolean deleted,
+    public Curriculum(UUID id, LocalDate date, String note, Boolean deleted,
                       LocalDateTime createdAt, LocalDateTime updatedAt,
-                      Long typeOfLessonId, Long dayOfTheWeekId, Long departmentId,
-                      Long lessonsTopicId, Long teacherId) {
+                      UUID typeOfLessonId, UUID dayOfTheWeekId, UUID departmentId,
+                      UUID lessonsTopicId, UUID teacherId) {
         this.id = id;
         this.date = date;
         this.note = note;
@@ -36,8 +36,8 @@ public class Curriculum {
         this.teacherId = teacherId;
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id; }
 
     public LocalDate getDate() { return date; }
     public void setDate(LocalDate date) { this.date = date; }
@@ -54,18 +54,18 @@ public class Curriculum {
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 
-    public Long getTypeOfLessonId() { return typeOfLessonId; }
-    public void setTypeOfLessonId(Long typeOfLessonId) { this.typeOfLessonId = typeOfLessonId; }
+    public UUID getTypeOfLessonId() { return typeOfLessonId; }
+    public void setTypeOfLessonId(UUID typeOfLessonId) { this.typeOfLessonId = typeOfLessonId; }
 
-    public Long getDayOfTheWeekId() { return dayOfTheWeekId; }
-    public void setDayOfTheWeekId(Long dayOfTheWeekId) { this.dayOfTheWeekId = dayOfTheWeekId; }
+    public UUID getDayOfTheWeekId() { return dayOfTheWeekId; }
+    public void setDayOfTheWeekId(UUID dayOfTheWeekId) { this.dayOfTheWeekId = dayOfTheWeekId; }
 
-    public Long getDepartmentId() { return departmentId; }
-    public void setDepartmentId(Long departmentId) { this.departmentId = departmentId; }
+    public UUID getDepartmentId() { return departmentId; }
+    public void setDepartmentId(UUID departmentId) { this.departmentId = departmentId; }
 
-    public Long getLessonsTopicId() { return lessonsTopicId; }
-    public void setLessonsTopicId(Long lessonsTopicId) { this.lessonsTopicId = lessonsTopicId; }
+    public UUID getLessonsTopicId() { return lessonsTopicId; }
+    public void setLessonsTopicId(UUID lessonsTopicId) { this.lessonsTopicId = lessonsTopicId; }
 
-    public Long getTeacherId() { return teacherId; }
-    public void setTeacherId(Long teacherId) { this.teacherId = teacherId; }
+    public UUID getTeacherId() { return teacherId; }
+    public void setTeacherId(UUID teacherId) { this.teacherId = teacherId; }
 }

@@ -3,9 +3,11 @@ package kg.nurtelecom.qa.ims.controller;
 import kg.nurtelecom.qa.ims.dto.request.CurriculumDepartmentRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.CurriculumDepartmentResponseDto;
 import kg.nurtelecom.qa.ims.service.CurriculumDepartmentService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/curriculum-departments")
@@ -17,33 +19,37 @@ public class CurriculumDepartmentController {
         this.curriculumDepartmentService = curriculumDepartmentService;
     }
 
-    @PostMapping
-    public CurriculumDepartmentResponseDto create(@RequestBody CurriculumDepartmentRequestDto dto) {
-        return curriculumDepartmentService.save(dto);
+    @GetMapping
+    public ResponseEntity<List<CurriculumDepartmentResponseDto>> getAll() {
+        return ResponseEntity.ok(curriculumDepartmentService.getAll());
     }
 
     @GetMapping("/{id}")
-    public CurriculumDepartmentResponseDto get(@PathVariable Long id) {
-        return curriculumDepartmentService.getById(id);
+    public ResponseEntity<CurriculumDepartmentResponseDto> getById(@PathVariable UUID id) {
+        return ResponseEntity.ok(curriculumDepartmentService.getById(id));
     }
 
-    @GetMapping
-    public List<CurriculumDepartmentResponseDto> getAll() {
-        return curriculumDepartmentService.findAll();
+    @PostMapping
+    public ResponseEntity<CurriculumDepartmentResponseDto> create(@RequestBody CurriculumDepartmentRequestDto request) {
+        return ResponseEntity.ok(curriculumDepartmentService.create(request));
     }
 
     @PutMapping("/{id}")
-    public CurriculumDepartmentResponseDto update(@PathVariable Long id, @RequestBody CurriculumDepartmentRequestDto dto) {
-        return curriculumDepartmentService.update(id, dto);
+    public ResponseEntity<CurriculumDepartmentResponseDto> update(
+            @PathVariable UUID id,
+            @RequestBody CurriculumDepartmentRequestDto request) {
+        return ResponseEntity.ok(curriculumDepartmentService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         curriculumDepartmentService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping
-    public void deleteAll() {
+    public ResponseEntity<Void> deleteAll() {
         curriculumDepartmentService.deleteAll();
+        return ResponseEntity.noContent().build();
     }
 }

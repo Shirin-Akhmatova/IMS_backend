@@ -1,15 +1,16 @@
 package kg.nurtelecom.qa.ims.service;
 
-import kg.nurtelecom.qa.ims.dto.CurriculumDto;
-import kg.nurtelecom.qa.ims.dto.response.CurriculumResponse;
+import kg.nurtelecom.qa.ims.dto.request.CurriculumRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.CurriculumResponseDto;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface CurriculumService {
-    List<CurriculumResponse> getAll();
-    List<CurriculumResponse> getByDepartmentId(Long departmentId);
-    CurriculumResponse getById(Long id);
-    CurriculumResponse create(CurriculumDto dto);
-    CurriculumResponse update(Long id, CurriculumDto dto);
-    void delete(Long id);
+    List<CurriculumResponseDto> getAll();
+    List<CurriculumResponseDto> getByDepartmentId(UUID departmentId);
+    CurriculumResponseDto getById(UUID id);
+    CurriculumResponseDto create(CurriculumRequestDto dto);
+    CurriculumResponseDto update(UUID id, CurriculumRequestDto dto);
+    void delete(UUID id);
 }
