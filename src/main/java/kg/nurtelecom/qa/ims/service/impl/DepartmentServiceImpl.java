@@ -9,6 +9,7 @@ import kg.nurtelecom.qa.ims.service.DepartmentService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class DepartmentServiceImpl implements DepartmentService {
@@ -20,25 +21,27 @@ public class DepartmentServiceImpl implements DepartmentService {
     }
 
     @Override
-    public DepartmentResponseDto createDepartment(DepartmentRequestDto dto) {
-        Department department = departmentDao.save(DepartmentMapper.toEntity(dto));
-        return DepartmentMapper.toDto(department);
+    public List<DepartmentResponseDto> getAll() {
+        return DepartmentMapper.toDtoList(departmentDao.findAll());
     }
 
+
     @Override
-    public DepartmentResponseDto getDepartmentById(Long id) {
+    public DepartmentResponseDto getById(UUID id) {
         Department department = departmentDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Department not found with id: " + id));
         return DepartmentMapper.toDto(department);
     }
 
     @Override
-    public List<DepartmentResponseDto> getAllDepartments() {
-        return DepartmentMapper.toDtoList(departmentDao.findAll());
+    public DepartmentResponseDto create(DepartmentRequestDto dto) {
+        Department department = departmentDao.save(DepartmentMapper.toEntity(dto));
+        return DepartmentMapper.toDto(department);
     }
 
+
     @Override
-    public DepartmentResponseDto updateDepartment(Long id, DepartmentRequestDto dto) {
+    public DepartmentResponseDto update(UUID id, DepartmentRequestDto dto) {
 
         Department department = departmentDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Department not found with id: " + id));
@@ -47,8 +50,9 @@ public class DepartmentServiceImpl implements DepartmentService {
         return DepartmentMapper.toDto(departmentDao.update(department));
     }
 
+
     @Override
-    public void deleteDepartment(Long id) {
+    public void delete(UUID id) {
 
         Department department = departmentDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Department not found with id: " + id));

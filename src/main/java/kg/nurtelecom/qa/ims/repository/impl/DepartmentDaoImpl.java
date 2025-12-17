@@ -3,6 +3,7 @@ package kg.nurtelecom.qa.ims.repository.impl;
 import kg.nurtelecom.qa.ims.mapper.DepartmentRowMapper;
 import kg.nurtelecom.qa.ims.model.Department;
 import kg.nurtelecom.qa.ims.repository.DepartmentDao;
+import kg.nurtelecom.qa.ims.util.SqlLoader;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
@@ -11,37 +12,56 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class DepartmentDaoImpl implements DepartmentDao {
 
     private final JdbcClient jdbcClient;
+    private final SqlLoader sqlLoader;
 
-    public DepartmentDaoImpl(JdbcClient jdbcClient){
+    public DepartmentDaoImpl(JdbcClient jdbcClient, SqlLoader sqlLoader){
         this.jdbcClient = jdbcClient;
+        this.sqlLoader = sqlLoader;
+    }
+
+    @Override
+    public List<Department> findAll() {
+        String sql = sqlLoader.load("sql/department/find_all.sql");
+
+        return jdbcClient.sql(sql)
+                .query(new DepartmentRowMapper())
+                .list();
+    }
+
+
+    @Override
+    public Optional<Department> findById(UUID id) {
+        String sql = sqlLoader.load("sql/department/find_by_id.sql");
+
+        return jdbcClient.sql(sql)
+                .param("id", id)
+                .query(new DepartmentRowMapper())
+                .optional();
     }
 
 
     @Override
     public Department save(Department department) {
-        String sql = """
-                INSERT INTO departments(department_title, is_deleted, created_at, updated_at)
-                VALUES(:department_title, :is_deleted, :created_at, :updated_at)
-      
-                """;
+        String sql = sqlLoader.load("sql/department/save.sql");
+
         LocalDateTime now = LocalDateTime.now();
-        KeyHolder keyHolder = new GeneratedKeyHolder();
+        UUID id = UUID.randomUUID();
 
         jdbcClient.sql(sql)
+                .param("id", id)
                 .param("department_title", department.getDepartmentTitle())
                 .param("is_deleted", false)
                 .param("created_at", now)
                 .param("updated_at", now)
-                .update(keyHolder, new String[]{"id"});
+                .update();
 
-
-        Long generatedId = keyHolder.getKeyAs(Long.class);
-        department.setId(generatedId);
+        department.setId(id);
         department.setCreatedAt(now);
         department.setUpdatedAt(now);
         department.setDeleted(false);
@@ -49,38 +69,10 @@ public class DepartmentDaoImpl implements DepartmentDao {
         return department;
     }
 
-    @Override
-    public Optional<Department> findById(Long id) {
-        String sql = """
-                 SELECT * FROM departments
-                 WHERE id = :id AND is_deleted = false
-                """;
-        return jdbcClient.sql(sql)
-                .param("id", id)
-                .query(new DepartmentRowMapper())
-                .optional();
-    }
-
-    @Override
-    public List<Department> findAll() {
-        String sql = """
-                SELECT * FROM departments
-                WHERE is_deleted = false
-                ORDER BY department_title
-                """;
-
-        return jdbcClient.sql(sql)
-                .query(new DepartmentRowMapper())
-                .list();
-    }
 
     @Override
     public Department update(Department department) {
-        String sql = """
-                UPDATE departments
-                SET department_title = :department_title, updated_at = :updated_at
-                WHERE id = :id AND is_deleted = false
-                """;
+        String sql = sqlLoader.load("sql/department/update.sql");
 
         LocalDateTime now = LocalDateTime.now();
 
@@ -98,13 +90,10 @@ public class DepartmentDaoImpl implements DepartmentDao {
         return department;
     }
 
+
     @Override
-    public void deleteById(Long id) {
-        String sql = """
-                UPDATE departments
-                SET is_deleted = true, updated_at = :updated_at
-                WHERE id = :id AND is_deleted = false
-                """;
+    public void deleteById(UUID id) {
+        String sql = sqlLoader.load("sql/department/delete_by_id.sql");
         LocalDateTime now = LocalDateTime.now();
 
         int rowsAffected = jdbcClient.sql(sql)

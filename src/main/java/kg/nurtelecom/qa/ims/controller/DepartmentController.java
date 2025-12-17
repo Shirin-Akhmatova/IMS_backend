@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.DepartmentRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.DepartmentResponseDto;
 import kg.nurtelecom.qa.ims.service.DepartmentService;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/department")
@@ -25,29 +27,29 @@ public class DepartmentController {
     }
 
 
-    @PostMapping("/create")
-    public DepartmentResponseDto createDepartment(@RequestBody DepartmentRequestDto dto){
-        return departmentService.createDepartment(dto);
+    @PostMapping
+    public DepartmentResponseDto create(@Valid @RequestBody DepartmentRequestDto dto){
+        return departmentService.create(dto);
     }
 
     @GetMapping("/{id}")
-    public DepartmentResponseDto getDepartmentById(@PathVariable Long id){
-        return departmentService.getDepartmentById(id);
+    public DepartmentResponseDto getById(@PathVariable UUID id){
+        return departmentService.getById(id);
 
     }
 
     @GetMapping("/all")
-    List<DepartmentResponseDto> getAllDepartments(){
-        return departmentService.getAllDepartments();
+    List<DepartmentResponseDto> getAll(){
+        return departmentService.getAll();
     }
 
     @PutMapping("/update/{id}")
-    public DepartmentResponseDto updateDepartment(@PathVariable Long id, @RequestBody DepartmentRequestDto dto){
-        return departmentService.updateDepartment(id, dto);
+    public DepartmentResponseDto update(@PathVariable UUID id, @RequestBody DepartmentRequestDto dto){
+        return departmentService.update(id, dto);
     }
 
     @DeleteMapping("/delete/{id}")
-    public void deleteDepartment(@PathVariable Long id){
-        departmentService.deleteDepartment(id);
+    public void delete(@PathVariable UUID id){
+        departmentService.delete(id);
     }
 }

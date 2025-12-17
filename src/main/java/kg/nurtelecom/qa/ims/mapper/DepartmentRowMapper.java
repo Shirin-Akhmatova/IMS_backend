@@ -5,6 +5,7 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.UUID;
 
 public class DepartmentRowMapper implements RowMapper<Department> {
 
@@ -14,7 +15,7 @@ public class DepartmentRowMapper implements RowMapper<Department> {
         Department department =new Department();
 
 
-        department.setId(resultSet.getLong("id"));
+        department.setId(resultSet.getObject("id", UUID.class));
         department.setDepartmentTitle(resultSet.getString("department_title"));
         department.setDeleted(resultSet.getBoolean("is_deleted"));
         department.setCreatedAt(resultSet.getTimestamp("created_at").toLocalDateTime());
