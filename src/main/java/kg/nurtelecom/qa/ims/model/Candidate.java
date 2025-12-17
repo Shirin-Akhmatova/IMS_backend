@@ -9,8 +9,8 @@ public class Candidate {
     private String name;
     private String patronymic;
     private int age;
-    private String phone_number;
-    private String login_telegram;
+    private String phoneNumber;
+    private String loginTelegram;
     private String email;
     private String city;
     private String citizenship;
@@ -26,18 +26,18 @@ public class Candidate {
     private String githubUrl;
     private String itExpDepartment;
     private boolean isDeleted;
-    private LocalDateTime createAt;
+    private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private UUID departmentId;
 
-    public Candidate(UUID id, String surname, String name, String patronymic, int age, String phone_number, String login_telegram, String email, String city, String citizenship, boolean isStudent, String university, String specialization, String itExperience, String placeOfWork, String internInformation, String reasonOfChoice, String findOutAbout, String knowledgeOfLanguages, String githubUrl, String itExpDepartment, boolean isDeleted, LocalDateTime createAt, LocalDateTime updatedAt, UUID departmentId) {
+    public Candidate(UUID id, String surname, String name, String patronymic, int age, String phoneNumber, String loginTelegram, String email, String city, String citizenship, boolean isStudent, String university, String specialization, String itExperience, String placeOfWork, String internInformation, String reasonOfChoice, String findOutAbout, String knowledgeOfLanguages, String githubUrl, String itExpDepartment, boolean isDeleted, LocalDateTime createAt, LocalDateTime updatedAt, UUID departmentId) {
         this.id = id;
         this.surname = surname;
         this.name = name;
         this.patronymic = patronymic;
         this.age = age;
-        this.phone_number = phone_number;
-        this.login_telegram = login_telegram;
+        this.phoneNumber = phoneNumber;
+        this.loginTelegram = loginTelegram;
         this.email = email;
         this.city = city;
         this.citizenship = citizenship;
@@ -53,7 +53,7 @@ public class Candidate {
         this.githubUrl = githubUrl;
         this.itExpDepartment = itExpDepartment;
         this.isDeleted = isDeleted;
-        this.createAt = createAt;
+        this.createdAt = createAt;
         this.updatedAt = updatedAt;
         this.departmentId = departmentId;
     }
@@ -101,20 +101,20 @@ public class Candidate {
         this.age = age;
     }
 
-    public String getPhone_number() {
-        return phone_number;
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 
-    public void setPhone_number(String phone_number) {
-        this.phone_number = phone_number;
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
-    public String getLogin_telegram() {
-        return login_telegram;
+    public String getLoginTelegram() {
+        return loginTelegram;
     }
 
-    public void setLogin_telegram(String login_telegram) {
-        this.login_telegram = login_telegram;
+    public void setLoginTelegram(String loginTelegram) {
+        this.loginTelegram = loginTelegram;
     }
 
     public String getEmail() {
@@ -237,12 +237,12 @@ public class Candidate {
         isDeleted = deleted;
     }
 
-    public LocalDateTime getCreateAt() {
-        return createAt;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public void setCreateAt(LocalDateTime createAt) {
-        this.createAt = createAt;
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 
     public LocalDateTime getUpdatedAt() {
