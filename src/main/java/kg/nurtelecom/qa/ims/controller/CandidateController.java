@@ -27,8 +27,31 @@ public class CandidateController {
         return candidateService.getAllCandidates();
     }
 
+    @GetMapping("/{id}")
+    public CandidateResponseDto getById(@PathVariable UUID id) {
+        return candidateService.getById(id);
+    }
+
     @PostMapping
     public CandidateResponseDto create(@RequestBody CandidateRequestDto requestDto) {
         return candidateService.createCandidate(requestDto);
+    }
+
+    @PutMapping("/{id}")
+    public CandidateResponseDto update(
+            @PathVariable UUID id,
+            @RequestBody CandidateRequestDto requestDto
+    ) {
+        return candidateService.update(id, requestDto);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable UUID id) {
+        candidateService.deleteById(id);
+    }
+
+    @DeleteMapping
+    public void deleteAll() {
+        candidateService.deleteAll();
     }
 }

@@ -28,11 +28,18 @@ public class CandidateDaoImpl implements CandidateDao {
                 .sql(sql)
                 .query(Candidate.class)
                 .list();
-        }
+    }
 
     @Override
     public Optional<Candidate> findById(UUID id) {
-        return null;
+
+        String sql = sqlLoader.load("sql/candidate/find_by_id.sql");
+
+        return jdbcCLient
+                .sql(sql)
+                .param("id", id)
+                .query(Candidate.class)
+                .optional();
     }
 
     @Override
@@ -66,17 +73,53 @@ public class CandidateDaoImpl implements CandidateDao {
 
     @Override
     public Candidate update(Candidate candidate) {
-        return null;
+
+        String sql = sqlLoader.load("sql/candidate/update.sql");
+
+        jdbcCLient.sql(sql)
+                .param("id", candidate.getId())
+                .param("surname", candidate.getSurname())
+                .param("name", candidate.getName())
+                .param("patronymic", candidate.getPatronymic())
+                .param("age", candidate.getAge())
+                .param("phone_number", candidate.getPhoneNumber())
+                .param("login_telegram", candidate.getLoginTelegram())
+                .param("email", candidate.getEmail())
+                .param("city", candidate.getCity())
+                .param("citizenship", candidate.getCitizenship())
+                .param("is_student", candidate.isStudent())
+                .param("university", candidate.getUniversity())
+                .param("specialization", candidate.getSpecialization())
+                .param("it_experience", candidate.getItExperience())
+                .param("place_of_work", candidate.getPlaceOfWork())
+                .param("intern_information", candidate.getInternInformation())
+                .param("reason_of_choice", candidate.getReasonOfChoice())
+                .param("find_out_about", candidate.getFindOutAbout())
+                .param("knowledge_of_languages", candidate.getKnowledgeOfLanguages())
+                .param("github_url", candidate.getGithubUrl())
+                .param("it_exp_department", candidate.getItExpDepartment())
+                .param("department_id", candidate.getDepartmentId())
+                .update();
+
+        return candidate;
     }
 
     @Override
     public void deleteAll() {
-        return;
+
+        String sql = sqlLoader.load("sql/candidate/delete_all.sql");
+
+        jdbcCLient.sql(sql).update();
     }
 
     @Override
     public void deleteById(UUID id) {
-        return;
+
+        String sql = sqlLoader.load("sql/candidate/delete_by_id.sql");
+
+        jdbcCLient.sql(sql)
+                .param("id", id)
+                .update();
     }
 
 }
