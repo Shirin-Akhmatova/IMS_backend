@@ -18,11 +18,11 @@ import java.util.UUID;
 public class InterviewServiceImpl implements InterviewService {
 
     final private InterviewDao interviewDao;
-    private final AppointmentInterviewDao appointmentInterviewRepository;
+    private final AppointmentInterviewDao appointmentInterviewDao;
 
-    public InterviewServiceImpl(InterviewDao interviewDao, AppointmentInterviewDao appointmentInterviewRepository) {
+    public InterviewServiceImpl(InterviewDao interviewDao, AppointmentInterviewDao appointmentInterviewDao) {
         this.interviewDao = interviewDao;
-        this.appointmentInterviewRepository = appointmentInterviewRepository;
+        this.appointmentInterviewDao = appointmentInterviewDao;
     }
 
     @Override
@@ -51,7 +51,7 @@ public class InterviewServiceImpl implements InterviewService {
 
     @Override
     public InterviewResponseDto create(InterviewCreateRequestDto dto) {
-        AppointmentInterview appointmentInterview = appointmentInterviewRepository
+        AppointmentInterview appointmentInterview = appointmentInterviewDao
                 .findById(dto.appointmentInterviewId())
                 .orElseThrow(() -> new RuntimeException("Appointment interview with id " + dto.appointmentInterviewId() + " not found"));
 
