@@ -22,14 +22,24 @@ public class CandidateServiceImpl implements CandidateService {
     }
 
     @Override
-    public List<CandidateResponseDto> getAllCandidates() {
+    public List<CandidateResponseDto> getAll() {
         List<Candidate> candidates = candidateDao.findAll();
         return CandidateMapper.toDtoList(candidates);
 
     }
 
     @Override
-    public CandidateResponseDto createCandidate(CandidateRequestDto requestDto) {
+    public CandidateResponseDto getById(UUID id) {
+        Candidate candidate = candidateDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Candidate not found"));
+
+        return CandidateMapper.toDto(candidate);
+    }
+
+
+
+    @Override
+    public CandidateResponseDto create(CandidateRequestDto requestDto) {
 
         Candidate candidate = CandidateMapper.fromRequestDto(requestDto);
 
@@ -41,5 +51,29 @@ public class CandidateServiceImpl implements CandidateService {
         Candidate saved = candidateDao.save(candidate);
 
         return CandidateMapper.toDto(saved);
+    }
+
+    @Override
+    public CandidateResponseDto update(UUID id, CandidateRequestDto requestDto) {
+
+        Candidate candidate = candidateDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Candidate not found"));
+
+        CandidateMapper.fromRequestDto(requestDto, candidate);
+        candidate.setUpdatedAt(LocalDateTime.now());
+
+        Candidate updated = candidateDao.update(candidate);
+
+        return CandidateMapper.toDto(updated);
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+        candidateDao.deleteById(id);
+    }
+
+    @Override
+    public void deleteAll() {
+        candidateDao.deleteAll();
     }
 }
