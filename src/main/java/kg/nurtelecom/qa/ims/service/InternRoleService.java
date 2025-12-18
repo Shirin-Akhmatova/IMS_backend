@@ -4,12 +4,13 @@ import kg.nurtelecom.qa.ims.dto.request.InternRoleRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.InternRoleResponseDto;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface InternRoleService {
 
-    InternRoleResponseDto createInternRole(InternRoleRequestDto dto);
-    InternRoleResponseDto getById(Long id);
-    List<InternRoleResponseDto> getAllInternRoles();
-    InternRoleResponseDto updateInternRole(Long id, InternRoleRequestDto dto);
-    void deleteInternRole(Long id);
+    List<InternRoleResponseDto> getAll();
+    InternRoleResponseDto getById(UUID id);
+    InternRoleResponseDto create(InternRoleRequestDto dto);
+    InternRoleResponseDto update(UUID id, InternRoleRequestDto dto);
+    void delete(UUID id);
 }

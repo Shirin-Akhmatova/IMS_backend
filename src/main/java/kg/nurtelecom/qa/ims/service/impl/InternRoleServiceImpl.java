@@ -9,6 +9,7 @@ import kg.nurtelecom.qa.ims.service.InternRoleService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class InternRoleServiceImpl implements InternRoleService {
@@ -19,26 +20,29 @@ public class InternRoleServiceImpl implements InternRoleService {
         this.internRoleDao = internRoleDao;
     }
 
-    @Override
-    public InternRoleResponseDto createInternRole(InternRoleRequestDto dto) {
-        InternRole internRole = internRoleDao.save(InternRoleMapper.toEntity(dto));
-        return InternRoleMapper.toDto(internRole);
-    }
 
     @Override
-    public InternRoleResponseDto getById(Long id) {
+    public List<InternRoleResponseDto> getAll() {
+        return InternRoleMapper.toDtoList(internRoleDao.findAll());
+    }
+
+
+    @Override
+    public InternRoleResponseDto getById(UUID id) {
         InternRole internRole = internRoleDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("InternRole not found with id: " + id));
         return InternRoleMapper.toDto(internRole);
     }
 
+
     @Override
-    public List<InternRoleResponseDto> getAllInternRoles() {
-        return InternRoleMapper.toDtoList(internRoleDao.findAll());
+    public InternRoleResponseDto create(InternRoleRequestDto dto) {
+        InternRole internRole = internRoleDao.save(InternRoleMapper.toEntity(dto));
+        return InternRoleMapper.toDto(internRole);
     }
 
     @Override
-    public InternRoleResponseDto updateInternRole(Long id, InternRoleRequestDto dto) {
+    public InternRoleResponseDto update(UUID id, InternRoleRequestDto dto) {
         InternRole internRole = internRoleDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("InternRole not found with id: " + id));
 
@@ -47,7 +51,7 @@ public class InternRoleServiceImpl implements InternRoleService {
     }
 
     @Override
-    public void deleteInternRole(Long id) {
+    public void delete(UUID id) {
         InternRole internRole = internRoleDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("InternRole not found with id: " + id));
 
