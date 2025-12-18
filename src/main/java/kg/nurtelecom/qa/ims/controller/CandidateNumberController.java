@@ -8,10 +8,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/candidate-numbers")
-public class CandidateNumberController {
+public class    CandidateNumberController {
 
     private final CandidateNumberService candidateNumberService;
 
@@ -25,7 +26,7 @@ public class CandidateNumberController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CandidateNumberResponseDto> getById(@PathVariable Long id) {
+    public ResponseEntity<CandidateNumberResponseDto> getById(@PathVariable UUID id) {
         return ResponseEntity.ok(candidateNumberService.getById(id));
     }
 
@@ -37,14 +38,14 @@ public class CandidateNumberController {
 
     @PutMapping("/{id}")
     public ResponseEntity<CandidateNumberResponseDto> update(
-            @PathVariable Long id,
+            @PathVariable UUID id,
             @RequestBody CandidateNumberRequestDto dto
     ) {
         return ResponseEntity.ok(candidateNumberService.update(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         candidateNumberService.delete(id);
         return ResponseEntity.noContent().build();
     }

@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/appointment-interviews")
@@ -25,7 +26,7 @@ public class AppointmentInterviewController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AppointmentInterviewResponseDto> getById(@PathVariable Long id) {
+    public ResponseEntity<AppointmentInterviewResponseDto> getById(@PathVariable UUID id) {
         return ResponseEntity.ok(appointmentInterviewService.getById(id));
     }
 
@@ -37,14 +38,14 @@ public class AppointmentInterviewController {
 
     @PutMapping("/{id}")
     public ResponseEntity<AppointmentInterviewResponseDto> update(
-            @PathVariable Long id,
+            @PathVariable UUID id,
             @RequestBody AppointmentInterviewRequestDto dto
     ) {
         return ResponseEntity.ok(appointmentInterviewService.update(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         appointmentInterviewService.delete(id);
         return ResponseEntity.noContent().build();
     }

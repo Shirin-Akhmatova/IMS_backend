@@ -2,6 +2,7 @@ package kg.nurtelecom.qa.ims.dto.request;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public record SelectionTestRequestDto(
         LocalDateTime startTest,
@@ -10,6 +11,6 @@ public record SelectionTestRequestDto(
         BigDecimal scores,
         Boolean passedTest,
         Boolean deleted,
-        Long candidateId
+        UUID candidateId
 ) {
 }

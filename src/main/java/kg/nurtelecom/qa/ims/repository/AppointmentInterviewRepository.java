@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class AppointmentInterviewRepository {
@@ -32,7 +33,7 @@ public class AppointmentInterviewRepository {
                 .list();
     }
 
-    public Optional<AppointmentInterview> findById(Long id) {
+    public Optional<AppointmentInterview> findById(UUID id) {
         String sql = BASE_SELECT + " WHERE id = :id";
         return jdbcClient.sql(sql)
                 .param("id", id)
@@ -62,7 +63,7 @@ public class AppointmentInterviewRepository {
                 .single();
     }
 
-    public AppointmentInterview update(Long id, AppointmentInterview app) {
+    public AppointmentInterview update(UUID id, AppointmentInterview app) {
         String sql = """
                 UPDATE appointment_interview
                 SET is_deleted   = COALESCE(:deleted, FALSE),
@@ -87,7 +88,7 @@ public class AppointmentInterviewRepository {
                 .single();
     }
 
-    public void softDelete(Long id) {
+    public void softDelete(UUID id) {
         String sql = """
                 UPDATE appointment_interview
                 SET is_deleted = TRUE,
