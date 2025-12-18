@@ -1,6 +1,7 @@
 package kg.nurtelecom.qa.ims.mapper;
 
 import kg.nurtelecom.qa.ims.dto.response.CandidateResponseDto;
+import kg.nurtelecom.qa.ims.dto.request.CandidateRequestDto;
 import kg.nurtelecom.qa.ims.model.Candidate;
 
 import java.util.ArrayList;
@@ -45,5 +46,31 @@ public class CandidateMapper {
                 candidate.getDepartmentId()
 
         );
+    }
+
+    public static Candidate fromRequestDto(CandidateRequestDto dto) {
+        Candidate candidate = new Candidate();
+        candidate.setSurname(dto.surname());
+        candidate.setName(dto.name());
+        candidate.setPatronymic(dto.patronymic());
+        candidate.setAge(dto.age());
+        candidate.setPhoneNumber(dto.phoneNumber());
+        candidate.setLoginTelegram(dto.loginTelegram());
+        candidate.setEmail(dto.email());
+        candidate.setCity(dto.city());
+        candidate.setCitizenship(dto.citizenship());
+        candidate.setStudent(dto.isStudent());
+        candidate.setUniversity(dto.university());
+        candidate.setSpecialization(dto.specialization());
+        candidate.setItExperience(dto.itExperience());
+        candidate.setPlaceOfWork(dto.placeOfWork());
+        candidate.setInternInformation(dto.internInformation());
+        candidate.setReasonOfChoice(dto.reasonOfChoice());
+        candidate.setFindOutAbout(dto.findOutAbout());
+        candidate.setKnowledgeOfLanguages(dto.knowledgeOfLanguages());
+        candidate.setGithubUrl(dto.githubUrl());
+        candidate.setItExpDepartment(dto.itExpDepartment());
+        candidate.setDepartmentId(dto.departmentId());
+        return candidate;
     }
 }
