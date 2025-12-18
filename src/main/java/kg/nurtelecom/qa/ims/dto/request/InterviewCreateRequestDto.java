@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public record InterviewCreateRequestDto (
         @NotNull(message = "Appointment Interview ID is required")
-        Long appointmentInterviewId,
+        UUID appointmentInterviewId,
 
         @NotNull(message = "Came status is required")
         Boolean came,
