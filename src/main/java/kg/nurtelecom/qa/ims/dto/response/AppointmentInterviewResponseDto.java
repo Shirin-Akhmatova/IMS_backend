@@ -1,13 +1,14 @@
 package kg.nurtelecom.qa.ims.dto.response;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public record AppointmentInterviewResponseDto(
-        Long id,
+        UUID id,
         Boolean deleted,
         LocalDateTime createdAt,
         LocalDateTime updatedAt,
-        Long candidateId,
-        Long numberId
+        UUID candidateId,
+        UUID numberId
 ) {
 }

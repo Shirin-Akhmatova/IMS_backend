@@ -2,9 +2,10 @@ package kg.nurtelecom.qa.ims.dto.response;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public record SelectionTestResponseDto(
-        Long id,
+        UUID id,
         LocalDateTime startTest,
         LocalDateTime endTest,
         String durationTest,
@@ -13,6 +14,6 @@ public record SelectionTestResponseDto(
         Boolean deleted,
         LocalDateTime createdAt,
         LocalDateTime updatedAt,
-        Long candidateId
+        UUID candidateId
 ) {
 }

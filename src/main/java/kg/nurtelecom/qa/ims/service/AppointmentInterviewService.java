@@ -4,16 +4,17 @@ import kg.nurtelecom.qa.ims.dto.request.AppointmentInterviewRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.AppointmentInterviewResponseDto;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface AppointmentInterviewService {
 
     List<AppointmentInterviewResponseDto> getAll();
 
-    AppointmentInterviewResponseDto getById(Long id);
+    AppointmentInterviewResponseDto getById(UUID id);
 
     AppointmentInterviewResponseDto create(AppointmentInterviewRequestDto dto);
 
-    AppointmentInterviewResponseDto update(Long id, AppointmentInterviewRequestDto dto);
+    AppointmentInterviewResponseDto update(UUID id, AppointmentInterviewRequestDto dto);
 
-    void delete(Long id);
+    void delete(UUID id);
 }

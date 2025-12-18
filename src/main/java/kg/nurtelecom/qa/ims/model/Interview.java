@@ -1,11 +1,11 @@
 package kg.nurtelecom.qa.ims.model;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
-    public class Interview {
+public class Interview {
 
-        private Long id;
+        private UUID id;
         private String note;
         private Boolean came;
         private Integer interviewScore;
@@ -13,14 +13,14 @@ import java.time.LocalDateTime;
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
 
-        private Long candidateId;
-        private Long appointmentInterviewId;
+        private Candidate candidate;
+        private AppointmentInterview appointmentInterview;
 
 
         public Interview() {
         }
 
-        public Interview(Long id, String note, Boolean came, Integer interviewScore, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt, Long candidateId, Long appointmentInterviewId) {
+        public Interview(UUID id, String note, Boolean came, Integer interviewScore, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt, Candidate candidate, AppointmentInterview appointmentInterview) {
             this.id = id;
             this.note = note;
             this.came = came;
@@ -28,11 +28,11 @@ import java.time.LocalDateTime;
             this.deleted = deleted;
             this.createdAt = createdAt;
             this.updatedAt = updatedAt;
-            this.candidateId = candidateId;
-            this.appointmentInterviewId = appointmentInterviewId;
+            this.candidate = candidate;
+            this.appointmentInterview = appointmentInterview;
         }
 
-        public Long getId() {
+        public UUID getId() {
             return id;
         }
 
@@ -60,15 +60,15 @@ import java.time.LocalDateTime;
             return updatedAt;
         }
 
-        public Long getCandidateId() {
-            return candidateId;
+        public Candidate getCandidate() {
+            return candidate;
         }
 
-        public Long getAppointmentInterviewId() {
-            return appointmentInterviewId;
+        public AppointmentInterview getAppointmentInterview() {
+            return appointmentInterview;
         }
 
-        public void setId(Long id) {
+        public void setId(UUID id) {
             this.id = id;
         }
 
@@ -96,12 +96,12 @@ import java.time.LocalDateTime;
             this.updatedAt = updatedAt;
         }
 
-        public void setCandidateId(Long candidateId) {
-            this.candidateId = candidateId;
+        public void setCandidate(Candidate candidate) {
+            this.candidate = candidate;
         }
 
-        public void setAppointmentInterviewId(Long appointmentInterviewId) {
-            this.appointmentInterviewId = appointmentInterviewId;
+        public void setAppointmentInterview(AppointmentInterview appointmentInterview) {
+            this.appointmentInterview = appointmentInterview;
         }
     }
 

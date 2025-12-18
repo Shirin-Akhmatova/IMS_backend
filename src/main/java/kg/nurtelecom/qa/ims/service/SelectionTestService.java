@@ -4,16 +4,17 @@ import kg.nurtelecom.qa.ims.dto.request.SelectionTestRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.SelectionTestResponseDto;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface SelectionTestService {
 
     List<SelectionTestResponseDto> getAll();
 
-    SelectionTestResponseDto getById(Long id);
+    SelectionTestResponseDto getById(UUID id);
 
     SelectionTestResponseDto create(SelectionTestRequestDto dto);
 
-    SelectionTestResponseDto update(Long id, SelectionTestRequestDto dto);
+    SelectionTestResponseDto update(UUID id, SelectionTestRequestDto dto);
 
-    void delete(Long id);
+    void delete(UUID id);
 }

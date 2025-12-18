@@ -1,10 +1,11 @@
 package kg.nurtelecom.qa.ims.model;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class CandidateNumber {
 
-    private Long id;
+    private UUID id;
     private Integer number;
     private LocalDateTime dateTime;
     private Boolean deleted;
@@ -15,7 +16,7 @@ public class CandidateNumber {
     }
 
     public CandidateNumber(
-            Long id, Integer number, LocalDateTime dateTime,
+            UUID id, Integer number, LocalDateTime dateTime,
             Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.number = number;
@@ -26,7 +27,7 @@ public class CandidateNumber {
     }
 
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -50,7 +51,7 @@ public class CandidateNumber {
         return updatedAt;
     }
 
-    public void setId(Long id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class SelectionTestRepository {
@@ -36,7 +37,7 @@ public class SelectionTestRepository {
                 .list();
     }
 
-    public Optional<SelectionTest> findById(Long id) {
+    public Optional<SelectionTest> findById(UUID id) {
         String sql = BASE_SELECT + " WHERE id = :id";
         return jdbcClient.sql(sql)
                 .param("id", id)
@@ -78,7 +79,7 @@ public class SelectionTestRepository {
                 .single();
     }
 
-    public SelectionTest update(Long id, SelectionTest test) {
+    public SelectionTest update(UUID id, SelectionTest test) {
         String sql = """
                 UPDATE selection_test
                 SET start_test    = :startTest,
@@ -115,7 +116,7 @@ public class SelectionTestRepository {
                 .single();
     }
 
-    public void softDelete(Long id) {
+    public void softDelete(UUID id) {
         String sql = """
                 UPDATE selection_test
                 SET is_deleted = TRUE,

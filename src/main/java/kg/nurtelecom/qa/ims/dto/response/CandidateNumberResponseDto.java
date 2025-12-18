@@ -1,9 +1,10 @@
 package kg.nurtelecom.qa.ims.dto.response;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public record CandidateNumberResponseDto(
-        Long id,
+        UUID id,
         Integer number,
         LocalDateTime dateTime,
         Boolean deleted,

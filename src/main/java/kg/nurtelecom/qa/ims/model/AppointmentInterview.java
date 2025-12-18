@@ -1,23 +1,24 @@
 package kg.nurtelecom.qa.ims.model;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class AppointmentInterview {
 
-    private Long id;
+    private UUID id;
     private Boolean deleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private Long candidateId;
-    private Long numberId;
+    private UUID candidateId;
+    private UUID numberId;
 
     public AppointmentInterview() {
     }
 
     public AppointmentInterview(
-            Long id, Boolean deleted,
+            UUID id, Boolean deleted,
             LocalDateTime createdAt, LocalDateTime updatedAt,
-            Long candidateId, Long numberId) {
+            UUID candidateId, UUID numberId) {
         this.id = id;
         this.deleted = deleted;
         this.createdAt = createdAt;
@@ -26,7 +27,7 @@ public class AppointmentInterview {
         this.numberId = numberId;
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -42,15 +43,15 @@ public class AppointmentInterview {
         return updatedAt;
     }
 
-    public Long getCandidateId() {
+    public UUID getCandidateId() {
         return candidateId;
     }
 
-    public Long getNumberId() {
+    public UUID getNumberId() {
         return numberId;
     }
 
-    public void setId(Long id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
@@ -66,11 +67,11 @@ public class AppointmentInterview {
         this.updatedAt = updatedAt;
     }
 
-    public void setCandidateId(Long candidateId) {
+    public void setCandidateId(UUID candidateId) {
         this.candidateId = candidateId;
     }
 
-    public void setNumberId(Long numberId) {
+    public void setNumberId(UUID numberId) {
         this.numberId = numberId;
     }
 }
