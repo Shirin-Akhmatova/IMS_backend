@@ -23,7 +23,7 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     @Override
     public List<CurriculumDepartment> findAll() {
-        String sql = sqlLoader.load("sql.curriculum_department/find_all.sql");
+        String sql = sqlLoader.load("sql/curriculum_department/find_all.sql");
         return jdbcClient.sql(sql)
                 .query(CurriculumDepartment.class)
                 .list();
@@ -31,7 +31,7 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     @Override
     public Optional<CurriculumDepartment> findById(UUID id) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.curriculum_department/find_by_id.sql");
+        String sql = sqlLoader.load("sql/curriculum_department/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
                 .query(CurriculumDepartment.class)
@@ -40,7 +40,7 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     @Override
     public CurriculumDepartment save(CurriculumDepartment department) {
-        String sql = sqlLoader.load("sql.curriculum_department/save.sql");
+        String sql = sqlLoader.load("sql/curriculum_department/save.sql");
         return jdbcClient.sql(sql)
                 .param("cdName", department.getCdName())
                 .query(CurriculumDepartment.class)
@@ -49,7 +49,7 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     @Override
     public void update(UUID id, CurriculumDepartment department) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.curriculum_department/update.sql");
+        String sql = sqlLoader.load("sql/curriculum_department/update.sql");
         int updated = jdbcClient.sql(sql)
                 .param("id", id)
                 .param("cdName", department.getCdName())
@@ -61,8 +61,8 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
     }
 
     @Override
-    public void delete(UUID id) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.curriculum_department/delete_by_id.sql");
+    public void delete(UUID id) {
+        String sql = sqlLoader.load("sql/curriculum_department/delete_by_id.sql");
         int deleted = jdbcClient.sql(sql)
                 .param("id", id)
                 .update();
@@ -73,7 +73,7 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     @Override
     public void deleteAll() {
-        String sql = sqlLoader.load("sql.curriculum_department/delete_all.sql");
+        String sql = sqlLoader.load("sql/curriculum_department/delete_all.sql");
         jdbcClient.sql(sql).update();
     }
 }
