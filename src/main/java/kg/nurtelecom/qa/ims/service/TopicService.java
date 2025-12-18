@@ -4,13 +4,19 @@ import kg.nurtelecom.qa.ims.dto.request.TopicRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.TopicResponseDto;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface TopicService {
 
-    TopicResponseDto getById(Long id);
-    List<TopicResponseDto> findAll();
-    TopicResponseDto save(TopicRequestDto dto);
-    TopicResponseDto update(Long id, TopicRequestDto dto);
-    void delete(Long id);
-    void deleteAll();
+    TopicResponseDto getTopicById(UUID id);
+
+    List<TopicResponseDto> getAllTopics();
+
+    TopicResponseDto createTopic(TopicRequestDto dto);
+
+    TopicResponseDto updateTopic(UUID id, TopicRequestDto dto);
+
+    void deleteTopic(UUID id);
+
+    void deleteAllTopics();
 }

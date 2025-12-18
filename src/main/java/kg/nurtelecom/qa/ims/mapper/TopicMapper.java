@@ -10,7 +10,7 @@ public class TopicMapper {
 
     public static Topic toEntity(TopicRequestDto dto) {
         Topic topic = new Topic();
-        topic.setName(dto.getName());
+        topic.setName(dto.topicName());
         topic.setDeleted(false);
         topic.setCreatedAt(LocalDateTime.now());
         topic.setUpdatedAt(LocalDateTime.now());
@@ -18,17 +18,17 @@ public class TopicMapper {
     }
 
     public static TopicResponseDto toDto(Topic topic) {
-        TopicResponseDto dto = new TopicResponseDto();
-        dto.setId(topic.getId());
-        dto.setName(topic.getName());
-        dto.setDeleted(topic.getDeleted());
-        dto.setCreatedAt(topic.getCreatedAt());
-        dto.setUpdatedAt(topic.getUpdatedAt());
-        return dto;
+        return new TopicResponseDto(
+                topic.getId(),
+                topic.getName(),
+                topic.getDeleted(),
+                topic.getCreatedAt(),
+                topic.getUpdatedAt()
+        );
     }
 
     public static void updateEntity(Topic topic, TopicRequestDto dto) {
-        topic.setName(dto.getName());
+        topic.setName(dto.topicName());
         topic.setUpdatedAt(LocalDateTime.now());
     }
 }

@@ -4,14 +4,15 @@ import kg.nurtelecom.qa.ims.dto.request.DepartmentRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.DepartmentResponseDto;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface DepartmentService {
 
-    DepartmentResponseDto createDepartment(DepartmentRequestDto dto);
-    DepartmentResponseDto getDepartmentById(Long id);
-    List<DepartmentResponseDto> getAllDepartments();
-    DepartmentResponseDto updateDepartment(Long id, DepartmentRequestDto dto);
-    void deleteDepartment(Long id);
+    List<DepartmentResponseDto> getAll();
+    DepartmentResponseDto getById(UUID id);
+    DepartmentResponseDto create(DepartmentRequestDto dto);
+    DepartmentResponseDto update(UUID id, DepartmentRequestDto dto);
+    void delete(UUID id);
 
 
 

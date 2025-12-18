@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.InternRoleRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.InternRoleResponseDto;
 import kg.nurtelecom.qa.ims.model.InternRole;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/intern-role")
@@ -27,30 +29,34 @@ public class InternRoleController {
         this.internRoleService = internRoleService;
     }
 
-    @PostMapping
-    public InternRoleResponseDto createInternRole(@RequestBody InternRoleRequestDto dto){
-        return internRoleService.createInternRole(dto);
+    @GetMapping
+    public List<InternRoleResponseDto> getAll(){
+        return internRoleService.getAll();
     }
 
+
     @GetMapping("/{id}")
-    public  InternRoleResponseDto getById(@PathVariable Long id){
+    public  InternRoleResponseDto getById(@PathVariable UUID id){
         return  internRoleService.getById(id);
     }
 
-    @GetMapping
-    public List<InternRoleResponseDto> getAllInternRoles(){
-        return internRoleService.getAllInternRoles();
+
+    @PostMapping
+    public InternRoleResponseDto create(@Valid @RequestBody InternRoleRequestDto dto){
+        return internRoleService.create(dto);
     }
+
 
     @PutMapping("/{id}")
-    public InternRoleResponseDto updateInternRole(
-            @PathVariable Long id,
-            @RequestBody InternRoleRequestDto dto){
-        return internRoleService.updateInternRole(id, dto);
+    public InternRoleResponseDto update(
+            @PathVariable UUID id,
+            @Valid @RequestBody InternRoleRequestDto dto){
+        return internRoleService.update(id, dto);
     }
 
+
     @DeleteMapping("/{id}")
-    public void deleteInternRole(@PathVariable Long id){
-        internRoleService.deleteInternRole(id);
+    public void delete(@PathVariable UUID id){
+        internRoleService.delete(id);
     }
 }

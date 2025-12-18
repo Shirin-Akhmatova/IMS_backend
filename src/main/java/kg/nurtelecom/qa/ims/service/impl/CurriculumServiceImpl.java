@@ -1,72 +1,76 @@
 package kg.nurtelecom.qa.ims.service.impl;
 
-import kg.nurtelecom.qa.ims.dto.CurriculumDto;
-import kg.nurtelecom.qa.ims.dto.response.CurriculumResponse;
+import kg.nurtelecom.qa.ims.repository.CurriculumDao;
+import kg.nurtelecom.qa.ims.dto.request.CurriculumRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.CurriculumResponseDto;
+import kg.nurtelecom.qa.ims.mapper.CurriculumMapper;
 import kg.nurtelecom.qa.ims.model.Curriculum;
-import kg.nurtelecom.qa.ims.repository.CurriculumRepository;
 import kg.nurtelecom.qa.ims.service.CurriculumService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
 @Transactional
 public class CurriculumServiceImpl implements CurriculumService {
 
-    private final CurriculumRepository curriculumRepository;
+    private final CurriculumDao curriculumDao;
 
-    public CurriculumServiceImpl(CurriculumRepository curriculumRepository) {
-        this.curriculumRepository = curriculumRepository;
+    public CurriculumServiceImpl(CurriculumDao curriculumDao) {
+        this.curriculumDao = curriculumDao;
     }
 
     @Override
-    public List<CurriculumResponse> getAll() {
-        return curriculumRepository.findAll().stream()
-                .map(CurriculumResponse::new)
+    public List<CurriculumResponseDto> getAll() {
+        return curriculumDao.findAll().stream()
+                .map(CurriculumMapper::toResponseDto)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public List<CurriculumResponse> getByDepartmentId(Long departmentId) {
-        return curriculumRepository.findByDepartmentId(departmentId).stream()
-                .map(CurriculumResponse::new)
+    public List<CurriculumResponseDto> getByDepartmentId(UUID departmentId) {
+        return curriculumDao.findByDepartmentId(departmentId).stream()
+                .map(CurriculumMapper::toResponseDto)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public CurriculumResponse getById(Long id) {
-        return curriculumRepository.findById(id)
-                .map(CurriculumResponse::new)
+    public CurriculumResponseDto getById(UUID id) {
+        Curriculum curriculum = curriculumDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Curriculum not found: " + id));
+        return CurriculumMapper.toResponseDto(curriculum);
     }
 
     @Override
-    public CurriculumResponse create(CurriculumDto dto) {
-        if (dto.getDate() == null) {
+    public CurriculumResponseDto create(CurriculumRequestDto dto) {
+        // ИСПРАВЛЕНО: dto.date() вместо dto.getDate()
+        if (dto.date() == null) {
             throw new IllegalArgumentException("Date is required");
         }
 
-        Curriculum entity = dto.toEntity();
-        Curriculum saved = curriculumRepository.insert(entity);
-        return new CurriculumResponse(saved);
+        Curriculum entity = CurriculumMapper.toEntity(dto);
+        Curriculum saved = curriculumDao.save(entity);
+        return CurriculumMapper.toResponseDto(saved);
     }
 
     @Override
-    public CurriculumResponse update(Long id, CurriculumDto dto) {
-        Curriculum current = curriculumRepository.findById(id)
+    public CurriculumResponseDto update(UUID id, CurriculumRequestDto dto) {
+        Curriculum current = curriculumDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Curriculum not found: " + id));
 
-        Curriculum entity = dto.toEntity();
+        Curriculum entity = CurriculumMapper.toEntity(dto);
         entity.setId(id);
         entity.setDeleted(current.getDeleted());
 
-        Curriculum updated = curriculumRepository.update(id, entity);
-        return new CurriculumResponse(updated);
+        curriculumDao.update(id, entity);
+        return getById(id);
     }
+
     @Override
-    public void delete(Long id) {
-        curriculumRepository.softDelete(id);
+    public void delete(UUID id) {
+        curriculumDao.delete(id);
     }
 }

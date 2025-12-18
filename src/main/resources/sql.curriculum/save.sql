@@ -1,0 +1,16 @@
+INSERT INTO curriculum (date,
+                       note,
+                       type_of_lesson_id,
+                       day_of_the_week_id,
+                       department_id,
+                       lessons_topic_id,
+                       teacher_id,
+                       is_deleted)
+VALUES (:date,
+        :note,
+        :type_of_lesson_id,
+        :day_of_the_week_id,
+        :department_id,
+        :lessons_topic_id,
+        :teacher_id,
+        FALSE);

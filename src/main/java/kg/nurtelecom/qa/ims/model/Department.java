@@ -1,9 +1,10 @@
 package kg.nurtelecom.qa.ims.model;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class Department {
-    private Long id;
+    private UUID id;
     private String departmentTitle;
     private Boolean deleted;
     private LocalDateTime createdAt;
@@ -12,7 +13,7 @@ public class Department {
     public Department() {
     }
 
-    public Department(Long id, String departmentTitle, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public Department(UUID id, String departmentTitle, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.departmentTitle = departmentTitle;
         this.deleted = deleted;
@@ -20,7 +21,7 @@ public class Department {
         this.updatedAt = updatedAt;
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -40,7 +41,7 @@ public class Department {
         return updatedAt;
     }
 
-    public void setId(Long id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
