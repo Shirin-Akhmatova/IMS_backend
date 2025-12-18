@@ -5,14 +5,12 @@ import kg.nurtelecom.qa.ims.dto.request.InterviewUpdateRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.InterviewResponseDto;
 import kg.nurtelecom.qa.ims.mapper.InterviewMapper;
 import kg.nurtelecom.qa.ims.model.AppointmentInterview;
-import kg.nurtelecom.qa.ims.model.Department;
 import kg.nurtelecom.qa.ims.model.Interview;
-import kg.nurtelecom.qa.ims.repository.AppointmentInterviewRepository;
+import kg.nurtelecom.qa.ims.repository.AppointmentInterviewDao;
 import kg.nurtelecom.qa.ims.repository.InterviewDao;
 import kg.nurtelecom.qa.ims.service.InterviewService;
 import org.springframework.stereotype.Service;
 
-import javax.swing.*;
 import java.util.List;
 import java.util.UUID;
 
@@ -20,11 +18,11 @@ import java.util.UUID;
 public class InterviewServiceImpl implements InterviewService {
 
     final private InterviewDao interviewDao;
-    private final AppointmentInterviewRepository appointmentInterviewRepository;
+    private final AppointmentInterviewDao appointmentInterviewDao;
 
-    public InterviewServiceImpl(InterviewDao interviewDao, AppointmentInterviewRepository appointmentInterviewRepository) {
+    public InterviewServiceImpl(InterviewDao interviewDao, AppointmentInterviewDao appointmentInterviewDao) {
         this.interviewDao = interviewDao;
-        this.appointmentInterviewRepository = appointmentInterviewRepository;
+        this.appointmentInterviewDao = appointmentInterviewDao;
     }
 
     @Override
@@ -53,7 +51,7 @@ public class InterviewServiceImpl implements InterviewService {
 
     @Override
     public InterviewResponseDto create(InterviewCreateRequestDto dto) {
-        AppointmentInterview appointmentInterview = appointmentInterviewRepository
+        AppointmentInterview appointmentInterview = appointmentInterviewDao
                 .findById(dto.appointmentInterviewId())
                 .orElseThrow(() -> new RuntimeException("Appointment interview with id " + dto.appointmentInterviewId() + " not found"));
 
