@@ -2,10 +2,11 @@ package kg.nurtelecom.qa.ims.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class SelectionTest {
 
-    private Long id;
+    private UUID id;
     private LocalDateTime startTest;
     private LocalDateTime endTest;
     private String durationTest;
@@ -14,15 +15,15 @@ public class SelectionTest {
     private Boolean deleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private Long candidateId;
+    private UUID candidateId;
 
     public SelectionTest() {
     }
 
     public SelectionTest(
-            Long id, LocalDateTime startTest, LocalDateTime endTest, String durationTest,
+            UUID id, LocalDateTime startTest, LocalDateTime endTest, String durationTest,
             BigDecimal scores, Boolean passedTest, Boolean deleted, LocalDateTime createdAt,
-            LocalDateTime updatedAt, Long candidateId) {
+            LocalDateTime updatedAt, UUID candidateId) {
         this.id = id;
         this.startTest = startTest;
         this.endTest = endTest;
@@ -35,7 +36,7 @@ public class SelectionTest {
         this.candidateId = candidateId;
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -71,11 +72,11 @@ public class SelectionTest {
         return updatedAt;
     }
 
-    public Long getCandidateId() {
+    public UUID getCandidateId() {
         return candidateId;
     }
 
-    public void setId(Long id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
@@ -111,7 +112,7 @@ public class SelectionTest {
         this.updatedAt = updatedAt;
     }
 
-    public void setCandidateId(Long candidateId) {
+    public void setCandidateId(UUID candidateId) {
         this.candidateId = candidateId;
     }
 }

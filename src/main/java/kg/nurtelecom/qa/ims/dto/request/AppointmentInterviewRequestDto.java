@@ -1,8 +1,10 @@
 package kg.nurtelecom.qa.ims.dto.request;
 
+import java.util.UUID;
+
 public record AppointmentInterviewRequestDto(
-        Long candidateId,
-        Long numberId,
+        UUID candidateId,
+        UUID numberId,
         Boolean deleted
 ) {
 }

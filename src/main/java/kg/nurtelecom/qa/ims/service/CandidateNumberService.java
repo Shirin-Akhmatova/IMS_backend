@@ -4,16 +4,17 @@ import kg.nurtelecom.qa.ims.dto.request.CandidateNumberRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.CandidateNumberResponseDto;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface CandidateNumberService {
 
     List<CandidateNumberResponseDto> getAll();
 
-    CandidateNumberResponseDto getById(Long id);
+    CandidateNumberResponseDto getById(UUID id);
 
     CandidateNumberResponseDto create(CandidateNumberRequestDto dto);
 
-    CandidateNumberResponseDto update(Long id, CandidateNumberRequestDto dto);
+    CandidateNumberResponseDto update(UUID id, CandidateNumberRequestDto dto);
 
-    void delete(Long id);
+    void delete(UUID id);
 }

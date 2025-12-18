@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/selection-tests")
@@ -25,7 +26,7 @@ public class SelectionTestController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<SelectionTestResponseDto> getById(@PathVariable Long id) {
+    public ResponseEntity<SelectionTestResponseDto> getById(@PathVariable UUID id) {
         return ResponseEntity.ok(selectionTestService.getById(id));
     }
 
@@ -37,14 +38,14 @@ public class SelectionTestController {
 
     @PutMapping("/{id}")
     public ResponseEntity<SelectionTestResponseDto> update(
-            @PathVariable Long id,
+            @PathVariable UUID id,
             @RequestBody SelectionTestRequestDto dto
     ) {
         return ResponseEntity.ok(selectionTestService.update(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         selectionTestService.delete(id);
         return ResponseEntity.noContent().build();
     }

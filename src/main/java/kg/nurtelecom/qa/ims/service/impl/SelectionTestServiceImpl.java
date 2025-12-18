@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @Transactional
@@ -27,7 +28,7 @@ public class SelectionTestServiceImpl implements SelectionTestService {
     }
 
     @Override
-    public SelectionTestResponseDto getById(Long id) {
+    public SelectionTestResponseDto getById(UUID id) {
         SelectionTest entity = selectionTestRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("SelectionTest not found: " + id));
         return SelectionTestMapper.toDto(entity);
@@ -43,7 +44,7 @@ public class SelectionTestServiceImpl implements SelectionTestService {
     }
 
     @Override
-    public SelectionTestResponseDto update(Long id, SelectionTestRequestDto dto) {
+    public SelectionTestResponseDto update(UUID id, SelectionTestRequestDto dto) {
         SelectionTest current = selectionTestRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("SelectionTest not found: " + id));
 
@@ -53,7 +54,7 @@ public class SelectionTestServiceImpl implements SelectionTestService {
     }
 
     @Override
-    public void delete(Long id) {
+    public void delete(UUID id) {
         selectionTestRepository.softDelete(id);
     }
 }

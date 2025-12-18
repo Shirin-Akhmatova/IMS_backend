@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @Transactional
@@ -27,7 +28,7 @@ public class AppointmentInterviewServiceImpl implements AppointmentInterviewServ
     }
 
     @Override
-    public AppointmentInterviewResponseDto getById(Long id) {
+    public AppointmentInterviewResponseDto getById(UUID id) {
         AppointmentInterview entity = appointmentInterviewRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("AppointmentInterview not found: " + id));
         return AppointmentInterviewMapper.toDto(entity);
@@ -49,7 +50,7 @@ public class AppointmentInterviewServiceImpl implements AppointmentInterviewServ
     }
 
     @Override
-    public AppointmentInterviewResponseDto update(Long id, AppointmentInterviewRequestDto dto) {
+    public AppointmentInterviewResponseDto update(UUID id, AppointmentInterviewRequestDto dto) {
         AppointmentInterview current = appointmentInterviewRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("AppointmentInterview not found: " + id));
 
@@ -59,7 +60,7 @@ public class AppointmentInterviewServiceImpl implements AppointmentInterviewServ
     }
 
     @Override
-    public void delete(Long id) {
+    public void delete(UUID id) {
         appointmentInterviewRepository.softDelete(id);
     }
 }
