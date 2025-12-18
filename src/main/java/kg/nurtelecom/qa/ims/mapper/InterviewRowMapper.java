@@ -1,5 +1,7 @@
 package kg.nurtelecom.qa.ims.mapper;
 
+import kg.nurtelecom.qa.ims.model.AppointmentInterview;
+import kg.nurtelecom.qa.ims.model.Candidate;
 import kg.nurtelecom.qa.ims.model.Interview;
 import org.springframework.jdbc.core.RowMapper;
 
@@ -21,8 +23,20 @@ public class InterviewRowMapper implements RowMapper<Interview> {
         interview.setCreatedAt(resultSet.getTimestamp("created_at").toLocalDateTime());
         interview.setUpdatedAt(resultSet.getTimestamp("updated_at").toLocalDateTime());
 
-        interview.setCandidateId(resultSet.getLong("candidate_id"));
-        interview.setAppointmentInterviewId(resultSet.getLong("appointment_interview_id"));
+        if(resultSet.getObject("candidate_id") != null){
+            Candidate candidate = new Candidate();
+            candidate.setId(resultSet.getObject("id", UUID.class));
+            candidate.setName(resultSet.getString("candidate_name"));
+            //другие поля Candidate если нужно
+            interview.setCandidate(candidate);
+        }
+
+        if(resultSet.getObject("appointment_interview_id") != null){
+            AppointmentInterview appointmentInterview = new AppointmentInterview();
+            appointmentInterview.setId(resultSet.getLong("id"));
+            //другие поля Candidate если нужно
+            interview.setAppointmentInterview(appointmentInterview);
+        }
 
         return interview;
     }

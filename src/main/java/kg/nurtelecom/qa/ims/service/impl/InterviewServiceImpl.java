@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import javax.swing.*;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class InterviewServiceImpl implements InterviewService {
@@ -27,18 +28,13 @@ public class InterviewServiceImpl implements InterviewService {
     }
 
     @Override
-    public InterviewResponseDto createInterview(InterviewCreateRequestDto dto) {
-        AppointmentInterview appointmentInterview = appointmentInterviewRepository
-                .findById(dto.appointmentInterviewId())
-                .orElseThrow(() -> new RuntimeException("Appointment interview with id " + dto.appointmentInterviewId() + " not found"));
-
-        Long candidateId = appointmentInterview.getCandidateId();
-        Interview interview = interviewDao.save(InterviewMapper.toEntity(dto, candidateId));
-        return InterviewMapper.toDto(interview);
+    public List<InterviewResponseDto> getAll() {
+        return InterviewMapper.toDtoList(interviewDao.findAll());
     }
 
+
     @Override
-    public InterviewResponseDto getById(Long id) {
+    public InterviewResponseDto getById(UUID id) {
         Interview interview = interviewDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Interview not found with id: " + id));
 
@@ -46,24 +42,28 @@ public class InterviewServiceImpl implements InterviewService {
     }
 
     @Override
-    public List<InterviewResponseDto> getByCandidateId(Long candidateId) {
+    public List<InterviewResponseDto> getByCandidateId(UUID candidateId) {
         return  InterviewMapper.toDtoList(interviewDao.findByCandidateId(candidateId));
     }
 
     @Override
-    public List<InterviewResponseDto> getByAppointmentInterviewId(Long appointmentInterviewId) {
+    public List<InterviewResponseDto> getByAppointmentInterviewId(UUID appointmentInterviewId) {
           return InterviewMapper.toDtoList(interviewDao.findByAppointmentInterviewId(appointmentInterviewId));
-
-
     }
 
     @Override
-    public List<InterviewResponseDto> getAllInterviews() {
-        return InterviewMapper.toDtoList(interviewDao.findAll());
+    public InterviewResponseDto create(InterviewCreateRequestDto dto) {
+        AppointmentInterview appointmentInterview = appointmentInterviewRepository
+                .findById(dto.appointmentInterviewId())
+                .orElseThrow(() -> new RuntimeException("Appointment interview with id " + dto.appointmentInterviewId() + " not found"));
+
+        Interview interview = interviewDao.save(InterviewMapper.toEntity(dto, appointmentInterview));
+        return InterviewMapper.toDto(interview);
     }
 
+
     @Override
-    public InterviewResponseDto updateInterview(Long id, InterviewUpdateRequestDto dto) {
+    public InterviewResponseDto update(UUID id, InterviewUpdateRequestDto dto) {
         Interview interview = interviewDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Interview with id " + id + " not found"));
 
@@ -73,7 +73,7 @@ public class InterviewServiceImpl implements InterviewService {
     }
 
     @Override
-    public void deleteInterview(Long id) {
+    public void delete(UUID id) {
         Interview interview = interviewDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Department not found with id: " + id));
 
