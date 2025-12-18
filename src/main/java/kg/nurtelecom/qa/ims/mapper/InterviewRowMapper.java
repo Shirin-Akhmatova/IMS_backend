@@ -33,7 +33,7 @@ public class InterviewRowMapper implements RowMapper<Interview> {
 
         if(resultSet.getObject("appointment_interview_id") != null){
             AppointmentInterview appointmentInterview = new AppointmentInterview();
-            appointmentInterview.setId(resultSet.getLong("id"));
+            appointmentInterview.setId(resultSet.getObject("id", UUID.class));
             //другие поля Candidate если нужно
             interview.setAppointmentInterview(appointmentInterview);
         }
