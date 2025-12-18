@@ -4,7 +4,7 @@ import kg.nurtelecom.qa.ims.dto.request.SelectionTestRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.SelectionTestResponseDto;
 import kg.nurtelecom.qa.ims.mapper.SelectionTestMapper;
 import kg.nurtelecom.qa.ims.model.SelectionTest;
-import kg.nurtelecom.qa.ims.repository.SelectionTestRepository;
+import kg.nurtelecom.qa.ims.repository.SelectionTestDao;
 import kg.nurtelecom.qa.ims.service.SelectionTestService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,20 +16,20 @@ import java.util.UUID;
 @Transactional
 public class SelectionTestServiceImpl implements SelectionTestService {
 
-    private final SelectionTestRepository selectionTestRepository;
+    private final SelectionTestDao selectionTestDao;
 
-    public SelectionTestServiceImpl(SelectionTestRepository selectionTestRepository) {
-        this.selectionTestRepository = selectionTestRepository;
+    public SelectionTestServiceImpl(SelectionTestDao selectionTestDao) {
+        this.selectionTestDao = selectionTestDao;
     }
 
     @Override
     public List<SelectionTestResponseDto> getAll() {
-        return SelectionTestMapper.toDtoList(selectionTestRepository.findAll());
+        return SelectionTestMapper.toDtoList(selectionTestDao.findAll());
     }
 
     @Override
     public SelectionTestResponseDto getById(UUID id) {
-        SelectionTest entity = selectionTestRepository.findById(id)
+        SelectionTest entity = selectionTestDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("SelectionTest not found: " + id));
         return SelectionTestMapper.toDto(entity);
     }
@@ -39,22 +39,22 @@ public class SelectionTestServiceImpl implements SelectionTestService {
         if (dto.candidateId() == null) {
             throw new IllegalArgumentException("candidateId is required");
         }
-        SelectionTest saved = selectionTestRepository.insert(SelectionTestMapper.toEntity(dto));
+        SelectionTest saved = selectionTestDao.insert(SelectionTestMapper.toEntity(dto));
         return SelectionTestMapper.toDto(saved);
     }
 
     @Override
     public SelectionTestResponseDto update(UUID id, SelectionTestRequestDto dto) {
-        SelectionTest current = selectionTestRepository.findById(id)
+        SelectionTest current = selectionTestDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("SelectionTest not found: " + id));
 
         SelectionTestMapper.updateEntityFromRequest(current, dto);
-        SelectionTest updated = selectionTestRepository.update(id, current);
+        SelectionTest updated = selectionTestDao.update(id, current);
         return SelectionTestMapper.toDto(updated);
     }
 
     @Override
     public void delete(UUID id) {
-        selectionTestRepository.softDelete(id);
+        selectionTestDao.delete(id);
     }
 }
