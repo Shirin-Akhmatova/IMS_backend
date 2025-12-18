@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.InterviewCreateRequestDto;
 import kg.nurtelecom.qa.ims.dto.request.InterviewUpdateRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.InterviewResponseDto;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/interview")
@@ -27,39 +29,40 @@ public class InterviewController {
     }
 
 
-    @PostMapping
-    public InterviewResponseDto createInterview(@RequestBody InterviewCreateRequestDto dto){
-        return interviewService.createInterview(dto);
+
+    @GetMapping
+    public List<InterviewResponseDto> getAll(){
+        return interviewService.getAll();
     }
 
     @GetMapping("/{id}")
-    public InterviewResponseDto getById(@PathVariable Long id){
+    public InterviewResponseDto getById(@PathVariable UUID id){
         return interviewService.getById(id);
     }
 
     @GetMapping("/candidate/{candidateId}")
-    public List<InterviewResponseDto> getByCandidateId(@PathVariable Long candidateId){
+    public List<InterviewResponseDto> getByCandidateId(@PathVariable UUID candidateId){
         return interviewService.getByCandidateId(candidateId);
     }
 
     @GetMapping("/appointment/{appointmentId}")
-    public List<InterviewResponseDto> getByAppointmentId(@PathVariable Long appointmentId){
+    public List<InterviewResponseDto> getByAppointmentId(@PathVariable UUID appointmentId){
         return interviewService.getByAppointmentInterviewId(appointmentId);
     }
 
-    @GetMapping
-    public List<InterviewResponseDto> getAllInterviews(){
-        return interviewService.getAllInterviews();
+    @PostMapping
+    public InterviewResponseDto create(@Valid @RequestBody InterviewCreateRequestDto dto){
+        return interviewService.create(dto);
     }
 
     @PutMapping("/{id}")
-    public InterviewResponseDto updateInterview(@PathVariable Long id, InterviewUpdateRequestDto dto){
-        return interviewService.updateInterview(id, dto);
+    public InterviewResponseDto update(@PathVariable UUID id, InterviewUpdateRequestDto dto){
+        return interviewService.update(id, dto);
     }
 
-    @DeleteMapping("/id")
-    public void deleteInterview(@PathVariable Long id){
-        interviewService.deleteInterview(id);
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable UUID id){
+        interviewService.delete(id);
     }
 
 
