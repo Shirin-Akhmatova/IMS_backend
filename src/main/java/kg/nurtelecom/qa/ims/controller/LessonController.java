@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.LessonRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.LessonResponseDto;
 import kg.nurtelecom.qa.ims.service.LessonService;
@@ -29,7 +30,7 @@ public class LessonController {
     }
 
     @PostMapping
-    public LessonResponseDto create(@RequestBody LessonRequestDto dto) {
+    public LessonResponseDto create(@Valid @RequestBody LessonRequestDto dto) {
         return lessonService.createLesson(dto);
     }
 
