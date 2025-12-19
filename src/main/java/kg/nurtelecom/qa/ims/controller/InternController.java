@@ -1,24 +1,36 @@
 package kg.nurtelecom.qa.ims.controller;
 
-import kg.nurtelecom.qa.ims.dto.response.InternHistoryResponse;
-import kg.nurtelecom.qa.ims.service.InternTeamService;
+import kg.nurtelecom.qa.ims.dto.request.InternUpdateTeamRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.InternResponseDto;
+import kg.nurtelecom.qa.ims.service.InternService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/interns")
 public class InternController {
 
-    private final InternTeamService service;
+    private final InternService internService;
 
-    public InternController(InternTeamService service) {
-        this.service = service;
+    public InternController(InternService internService) {
+        this.internService = internService;
     }
 
-    @GetMapping("/{internId}/history")
-    public List<InternHistoryResponse> getInternHistory(@PathVariable Long internId) {
-        return service.getInternHistory(internId);
+    @GetMapping
+    public List<InternResponseDto> get() {
+        return internService.getAll();
+    }
+
+    @PutMapping("/{id}/team")
+    public void update(
+            @PathVariable UUID id,
+            @RequestBody @Valid InternUpdateTeamRequestDto request
+    ) {
+        internService.update(id, request.teamId());
     }
 }
+
 

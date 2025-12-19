@@ -1,21 +1,21 @@
 package kg.nurtelecom.qa.ims.service;
 
-import kg.nurtelecom.qa.ims.dto.response.InternResponse;
-import kg.nurtelecom.qa.ims.dto.response.InternHistoryResponse;
-import kg.nurtelecom.qa.ims.dto.response.TeamResponse;
+import kg.nurtelecom.qa.ims.dto.request.InternTeamRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.InternTeamResponseDto;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface InternTeamService {
 
-    List<TeamResponse> getAllTeams();
+    List<InternTeamResponseDto> get();
 
-    List<InternResponse> getInternsByTeam(Long teamId);
+    InternTeamResponseDto getById(UUID id);
 
-    void assignInternToTeam(Long internId, Long teamId);
+    InternTeamResponseDto create(InternTeamRequestDto dto);
 
-    List<InternHistoryResponse> getInternHistory(Long internId);
+    InternTeamResponseDto update(UUID id, InternTeamRequestDto dto);
+
+    void delete(UUID id);
 }
-
-
 
