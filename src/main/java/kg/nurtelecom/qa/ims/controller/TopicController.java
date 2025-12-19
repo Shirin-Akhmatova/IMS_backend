@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.TopicRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.TopicResponseDto;
 import kg.nurtelecom.qa.ims.service.TopicService;
@@ -29,7 +30,7 @@ public class TopicController {
     }
 
     @PostMapping
-    public TopicResponseDto create(@RequestBody TopicRequestDto dto) {
+    public TopicResponseDto create(@Valid @RequestBody TopicRequestDto dto) {
         return topicService.createTopic(dto);
     }
 
