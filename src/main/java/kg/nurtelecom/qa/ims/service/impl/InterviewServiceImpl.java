@@ -55,7 +55,9 @@ public class InterviewServiceImpl implements InterviewService {
                 .findById(dto.appointmentInterviewId())
                 .orElseThrow(() -> new RuntimeException("Appointment interview with id " + dto.appointmentInterviewId() + " not found"));
 
-        Interview interview = interviewDao.save(InterviewMapper.toEntity(dto, appointmentInterview));
+        UUID candidateId = appointmentInterview.getCandidateId();
+
+        Interview interview = interviewDao.save(InterviewMapper.toEntity(dto, candidateId));
         return InterviewMapper.toDto(interview);
     }
 

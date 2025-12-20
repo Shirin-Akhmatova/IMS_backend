@@ -56,7 +56,7 @@ public class InterviewController {
     }
 
     @PutMapping("/{id}")
-    public InterviewResponseDto update(@PathVariable UUID id, InterviewUpdateRequestDto dto){
+    public InterviewResponseDto update(@PathVariable UUID id, @RequestBody InterviewUpdateRequestDto dto){
         return interviewService.update(id, dto);
     }
 
@@ -64,6 +64,5 @@ public class InterviewController {
     public void delete(@PathVariable UUID id){
         interviewService.delete(id);
     }
-
 
 }
