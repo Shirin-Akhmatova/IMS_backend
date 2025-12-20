@@ -2,6 +2,7 @@ package kg.nurtelecom.qa.ims.service.impl;
 
 import kg.nurtelecom.qa.ims.dto.request.LessonRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.LessonResponseDto;
+import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.LessonMapper;
 import kg.nurtelecom.qa.ims.model.Lesson;
 import kg.nurtelecom.qa.ims.repository.LessonDao;
@@ -24,7 +25,7 @@ public class LessonServiceImpl implements LessonService {
     @Override
     public LessonResponseDto getLessonById(UUID id) {
         Lesson lesson = lessonDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Lesson not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Lesson not found",id));
         return LessonMapper.toDto(lesson);
     }
 
@@ -45,7 +46,7 @@ public class LessonServiceImpl implements LessonService {
     @Override
     public LessonResponseDto updateLesson(UUID id, LessonRequestDto dto) {
         Lesson lesson = lessonDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Lesson not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Lesson not found",id));
         LessonMapper.updateEntity(lesson, dto);
         Lesson updatedLesson = lessonDao.update(id, lesson);
         return LessonMapper.toDto(updatedLesson);

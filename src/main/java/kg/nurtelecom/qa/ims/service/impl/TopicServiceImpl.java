@@ -2,6 +2,7 @@ package kg.nurtelecom.qa.ims.service.impl;
 
 import kg.nurtelecom.qa.ims.dto.request.TopicRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.TopicResponseDto;
+import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.TopicMapper;
 import kg.nurtelecom.qa.ims.model.Topic;
 import kg.nurtelecom.qa.ims.repository.TopicDao;
@@ -24,7 +25,7 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public TopicResponseDto getTopicById(UUID id) {
         Topic topic = topicDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Topic not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Topic not found",id));
         return TopicMapper.toDto(topic);
     }
 
@@ -45,7 +46,7 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public TopicResponseDto updateTopic(UUID id, TopicRequestDto dto) {
         Topic topic = topicDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Topic not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Topic not found",id));
         TopicMapper.updateEntity(topic, dto);
         Topic updatedTopic = topicDao.update(id, topic);
         return TopicMapper.toDto(updatedTopic);

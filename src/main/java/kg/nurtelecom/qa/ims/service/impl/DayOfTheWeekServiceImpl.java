@@ -2,6 +2,7 @@ package kg.nurtelecom.qa.ims.service.impl;
 
 import kg.nurtelecom.qa.ims.dto.request.DayOfTheWeekRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.DayOfTheWeekResponseDto;
+import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.DayOfTheWeekMapper;
 import kg.nurtelecom.qa.ims.model.DayOfTheWeek;
 import kg.nurtelecom.qa.ims.repository.DayOfTheWeekDao;
@@ -24,7 +25,7 @@ public class DayOfTheWeekServiceImpl implements DayOfTheWeekService {
     @Override
     public DayOfTheWeekResponseDto getDayOfTheWeekById(UUID id) {
         DayOfTheWeek entity = dayOfTheWeekDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("DayOfTheWeek not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Day Of The Week not found",id));
         return DayOfTheWeekMapper.toDto(entity);
     }
 
@@ -45,7 +46,7 @@ public class DayOfTheWeekServiceImpl implements DayOfTheWeekService {
     @Override
     public DayOfTheWeekResponseDto updateDayOfTheWeek(UUID id, DayOfTheWeekRequestDto dto) {
         DayOfTheWeek entity = dayOfTheWeekDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("DayOfTheWeek not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Day Of The Week not found",id));
         DayOfTheWeekMapper.updateEntity(entity, dto);
         DayOfTheWeek updated = dayOfTheWeekDao.update(id, entity);
         return DayOfTheWeekMapper.toDto(updated);
