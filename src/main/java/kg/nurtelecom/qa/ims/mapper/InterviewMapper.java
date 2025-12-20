@@ -1,27 +1,25 @@
 package kg.nurtelecom.qa.ims.mapper;
 
-import kg.nurtelecom.qa.ims.dto.request.DepartmentRequestDto;
 import kg.nurtelecom.qa.ims.dto.request.InterviewCreateRequestDto;
 import kg.nurtelecom.qa.ims.dto.request.InterviewUpdateRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.AppointmentInterviewResponseDto;
 import kg.nurtelecom.qa.ims.dto.response.CandidateResponseDto;
-import kg.nurtelecom.qa.ims.dto.response.DepartmentResponseDto;
 import kg.nurtelecom.qa.ims.dto.response.InterviewResponseDto;
 import kg.nurtelecom.qa.ims.model.AppointmentInterview;
 import kg.nurtelecom.qa.ims.model.Candidate;
-import kg.nurtelecom.qa.ims.model.Department;
 import kg.nurtelecom.qa.ims.model.Interview;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class InterviewMapper {
 
-    public static Interview toEntity(InterviewCreateRequestDto request, AppointmentInterview appointmentInterview){
+    public static Interview toEntity(InterviewCreateRequestDto request, UUID candidateId){
 
         Interview interview = new Interview();
-        interview.setAppointmentInterview(appointmentInterview);
-//        interview.setCandidate(appointmentInterview.getCandidate());
+        interview.setAppointmentInterviewId(request.appointmentInterviewId());
+        interview.setCandidateId(candidateId);
         interview.setCame(request.came());
         interview.setNote(request.note());
         interview.setInterviewScore((request.interviewScore()));
@@ -32,59 +30,13 @@ public class InterviewMapper {
 
     public static InterviewResponseDto toDto(Interview interview){
 
-
-        CandidateResponseDto candidateResponseDto = null;
-        if(interview.getCandidate() != null) {
-
-            Candidate candidate = interview.getCandidate();
-            candidateResponseDto = new CandidateResponseDto(
-                    candidate.getId(),
-                    candidate.getSurname(),
-                    candidate.getName(),
-                    candidate.getPatronymic(),
-                    candidate.getAge(),
-                    candidate.getPhoneNumber(),
-                    candidate.getLoginTelegram(),
-                    candidate.getEmail(),
-                    candidate.getCity(),
-                    candidate.getCitizenship(),
-                    candidate.isStudent(),
-                    candidate.getUniversity(),
-                    candidate.getSpecialization(),
-                    candidate.getItExperience(),
-                    candidate.getPlaceOfWork(),
-                    candidate.getInternInformation(),
-                    candidate.getReasonOfChoice(),
-                    candidate.getFindOutAbout(),
-                    candidate.getKnowledgeOfLanguages(),
-                    candidate.getGithubUrl(),
-                    candidate.getItExpDepartment(),
-                    candidate.getCreatedAt(),
-                    candidate.getUpdatedAt(),
-                    candidate.getDepartmentId()
-            );
-        }
-
-        AppointmentInterviewResponseDto appointmentInterviewResponseDto = null;
-        if(interview.getAppointmentInterview() != null){
-            AppointmentInterview appointmentInterview = interview.getAppointmentInterview();
-            appointmentInterviewResponseDto = new AppointmentInterviewResponseDto(
-                    appointmentInterview.getId(),
-                    appointmentInterview.getDeleted(),
-                    appointmentInterview.getCreatedAt(),
-                    appointmentInterview.getUpdatedAt(),
-                    appointmentInterview.getCandidateId(),
-                    appointmentInterview.getNumberId()
-            );
-        }
-
         return new InterviewResponseDto(
                 interview.getId(),
                 interview.getNote(),
                 interview.getCame(),
                 interview.getInterviewScore(),
-                candidateResponseDto,
-                appointmentInterviewResponseDto,
+                interview.getCandidateId(),
+                interview.getAppointmentInterviewId(),
                 interview.getCreatedAt(),
                 interview.getUpdatedAt()
         );
