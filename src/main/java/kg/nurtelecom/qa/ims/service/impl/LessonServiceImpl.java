@@ -1,6 +1,7 @@
 package kg.nurtelecom.qa.ims.service.impl;
 
 import kg.nurtelecom.qa.ims.dto.request.LessonRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.LessonResponseDto;
 import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.LessonMapper;
@@ -23,45 +24,48 @@ public class LessonServiceImpl implements LessonService {
     }
 
     @Override
-    public LessonResponseDto getLessonById(UUID id) {
+    public ApiResponse<LessonResponseDto> getLessonById(UUID id) {
         Lesson lesson = lessonDao.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Lesson not found",id));
-        return LessonMapper.toDto(lesson);
+        return new ApiResponse<>("Lesson retrieved successfully", LessonMapper.toDto(lesson));
     }
 
     @Override
-    public List<LessonResponseDto> getAllLessons() {
-        return lessonDao.findAll().stream()
+    public ApiResponse<List<LessonResponseDto>> getAllLessons() {
+        List<LessonResponseDto> lessons = lessonDao.findAll().stream()
                 .map(LessonMapper::toDto)
                 .collect(Collectors.toList());
+        return new ApiResponse<>("All lessons retrieved successfully", lessons);
     }
 
     @Override
-    public LessonResponseDto createLesson(LessonRequestDto dto) {
+    public ApiResponse<LessonResponseDto> createLesson(LessonRequestDto dto) {
         Lesson lesson = LessonMapper.toEntity(dto);
         Lesson savedLesson = lessonDao.save(lesson);
-        return LessonMapper.toDto(savedLesson);
+        return new ApiResponse<>("Lesson created successfully", LessonMapper.toDto(savedLesson));
     }
 
     @Override
-    public LessonResponseDto updateLesson(UUID id, LessonRequestDto dto) {
+    public ApiResponse<LessonResponseDto> updateLesson(UUID id, LessonRequestDto dto) {
         Lesson lesson = lessonDao.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Lesson not found",id));
         LessonMapper.updateEntity(lesson, dto);
         Lesson updatedLesson = lessonDao.update(id, lesson);
-        return LessonMapper.toDto(updatedLesson);
+        return new ApiResponse<>("Lesson updated successfully", LessonMapper.toDto(updatedLesson));
     }
 
     @Override
-    public void deleteLesson(UUID id) {
+    public ApiResponse<Void> deleteLesson(UUID id) {
         if (lessonDao.findById(id).isEmpty()) {
             throw new RuntimeException("Lesson not found");
         }
         lessonDao.deleteById(id);
+        return new ApiResponse<>("Lesson deleted successfully", null);
     }
 
     @Override
-    public void deleteAllLessons() {
+    public ApiResponse<Void> deleteAllLessons() {
         lessonDao.deleteAll();
+        return new ApiResponse<>("All lessons deleted successfully", null);
     }
 }

@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.exception;
 
+import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -11,13 +12,18 @@ import java.time.LocalDateTime;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNotFound(EntityNotFoundException ex) {
-        ErrorResponse error = new ErrorResponse(
-                ex.getMessage(),
+    public ResponseEntity<ApiResponse<ErrorResponse>> handleNotFound(EntityNotFoundException ex) {
+        ErrorResponse errorDetails = new ErrorResponse(
+                ex.getMessage() + (ex.getId() != null ? " " + ex.getId() : ""),
                 LocalDateTime.now()
         );
-        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+        ApiResponse<ErrorResponse> response = new ApiResponse<>(
+                "Resource not found",
+                errorDetails
+        );
+        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
     }
+
 
     @ExceptionHandler(AlreadyExistsException.class)
     public ResponseEntity<ErrorResponse> handleConflict(AlreadyExistsException ex) {
@@ -26,14 +32,5 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now()
         );
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
-    }
-
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleGeneralException(Exception ex) {
-        ErrorResponse error = new ErrorResponse(
-                "An unexpected error occurred: " + ex.getMessage(),
-                LocalDateTime.now()
-        );
-        return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }
