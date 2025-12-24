@@ -2,8 +2,11 @@ package kg.nurtelecom.qa.ims.controller;
 
 import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.TopicRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.TopicResponseDto;
 import kg.nurtelecom.qa.ims.service.TopicService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,32 +23,32 @@ public class TopicController {
     }
 
     @GetMapping
-    public List<TopicResponseDto> getAll() {
-        return topicService.getAllTopics();
+    public ResponseEntity<ApiResponse<List<TopicResponseDto>>> getAll() {
+        return ResponseEntity.ok(topicService.getAllTopics());
     }
 
     @GetMapping("/{id}")
-    public TopicResponseDto get(@PathVariable UUID id) {
-        return topicService.getTopicById(id);
+    public ResponseEntity<ApiResponse<TopicResponseDto>> getById(@PathVariable UUID id) {
+        return ResponseEntity.ok(topicService.getTopicById(id));
     }
 
     @PostMapping
-    public TopicResponseDto create(@Valid @RequestBody TopicRequestDto dto) {
-        return topicService.createTopic(dto);
+    public ResponseEntity<ApiResponse<TopicResponseDto>> create(@Valid @RequestBody TopicRequestDto dto) {
+        return new ResponseEntity<>(topicService.createTopic(dto), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public TopicResponseDto update(@PathVariable UUID id, @RequestBody TopicRequestDto dto) {
-        return topicService.updateTopic(id, dto);
+    public ResponseEntity<ApiResponse<TopicResponseDto>> update(@PathVariable UUID id, @RequestBody TopicRequestDto dto) {
+        return ResponseEntity.ok(topicService.updateTopic(id, dto));
     }
 
     @DeleteMapping
-    public void deleteAll() {
-        topicService.deleteAllTopics();
+    public ResponseEntity<ApiResponse<Void>> deleteAll() {
+        return ResponseEntity.ok(topicService.deleteAllTopics());
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable UUID id) {
-        topicService.deleteTopic(id);
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID id) {
+        return ResponseEntity.ok(topicService.deleteTopic(id));
     }
 }
