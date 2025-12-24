@@ -26,21 +26,34 @@ public class SelectionTestDaoImpl implements SelectionTestDao {
 
     private final RowMapper<SelectionTest> rowMapper = (rs, rowNum) -> {
         SelectionTest st = new SelectionTest();
-        st.setId(rs.getObject("id", UUID.class));
-        st.setStartTest(rs.getTimestamp("start_test") != null ? rs.getTimestamp("start_test").toLocalDateTime() : null);
-        st.setEndTest(rs.getTimestamp("end_test") != null ? rs.getTimestamp("end_test").toLocalDateTime() : null);
 
-        // interval -> String (самый простой вариант)
+        st.setId(rs.getObject("id", UUID.class));
+
+        Timestamp startTs = rs.getTimestamp("start_test");
+        st.setStartTest(startTs != null ? startTs.toLocalDateTime() : null);
+
+        Timestamp endTs = rs.getTimestamp("end_test");
+        st.setEndTest(endTs != null ? endTs.toLocalDateTime() : null);
+
         st.setDurationTest(rs.getString("duration_test"));
 
-        st.setScores(rs.getBigDecimal("scores") != null ? rs.getBigDecimal("scores") : BigDecimal.ZERO);
-        st.setPassedTest(rs.getBoolean("passed_test"));
-        st.setDeleted(rs.getBoolean("is_deleted"));
-        st.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
-        st.setUpdatedAt(rs.getTimestamp("updated_at").toLocalDateTime());
+        BigDecimal scores = rs.getBigDecimal("scores");
+        st.setScores(scores != null ? scores : BigDecimal.ZERO);
+
+        st.setPassedTest(rs.getObject("passed_test", Boolean.class));
+        st.setDeleted(rs.getObject("is_deleted", Boolean.class));
+
+        Timestamp createdTs = rs.getTimestamp("created_at");
+        st.setCreatedAt(createdTs != null ? createdTs.toLocalDateTime() : null);
+
+        Timestamp updatedTs = rs.getTimestamp("updated_at");
+        st.setUpdatedAt(updatedTs != null ? updatedTs.toLocalDateTime() : null);
+
         st.setCandidateId(rs.getObject("candidate_id", UUID.class));
+
         return st;
     };
+
 
     @Override
     public List<SelectionTest> findAll() {

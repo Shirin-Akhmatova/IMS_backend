@@ -25,14 +25,25 @@ public class CandidateNumberDaoImpl implements CandidateNumberDao {
 
     private final RowMapper<CandidateNumber> rowMapper = (rs, rowNum) -> {
         CandidateNumber cn = new CandidateNumber();
+
         cn.setId(rs.getObject("id", UUID.class));
         cn.setNumber(rs.getInt("number"));
-        cn.setDateTime(rs.getTimestamp("date_time") != null ? rs.getTimestamp("date_time").toLocalDateTime() : null);
-        cn.setDeleted(rs.getBoolean("is_deleted"));
-        cn.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
-        cn.setUpdatedAt(rs.getTimestamp("updated_at").toLocalDateTime());
+
+        Timestamp dt = rs.getTimestamp("date_time");
+        cn.setDateTime(dt != null ? dt.toLocalDateTime() : null);
+
+        cn.setDeleted(rs.getObject("is_deleted", Boolean.class));
+
+        Timestamp createdTs = rs.getTimestamp("created_at");
+        cn.setCreatedAt(createdTs != null ? createdTs.toLocalDateTime() : null);
+
+        Timestamp updatedTs = rs.getTimestamp("updated_at");
+        cn.setUpdatedAt(updatedTs != null ? updatedTs.toLocalDateTime() : null);
+
         return cn;
     };
+
+
 
     @Override
     public List<CandidateNumber> findAll() {

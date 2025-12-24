@@ -24,14 +24,22 @@ public class AppointmentInterviewDaoImpl implements AppointmentInterviewDao {
 
     private final RowMapper<AppointmentInterview> rowMapper = (rs, rowNum) -> {
         AppointmentInterview ai = new AppointmentInterview();
+
         ai.setId(rs.getObject("id", UUID.class));
-        ai.setDeleted(rs.getBoolean("is_deleted"));
-        ai.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
-        ai.setUpdatedAt(rs.getTimestamp("updated_at").toLocalDateTime());
+        ai.setDeleted(rs.getObject("is_deleted", Boolean.class));
+
+        var createdTs = rs.getTimestamp("created_at");
+        ai.setCreatedAt(createdTs != null ? createdTs.toLocalDateTime() : null);
+
+        var updatedTs = rs.getTimestamp("updated_at");
+        ai.setUpdatedAt(updatedTs != null ? updatedTs.toLocalDateTime() : null);
+
         ai.setCandidateId(rs.getObject("candidate_id", UUID.class));
         ai.setNumberId(rs.getObject("number_id", UUID.class));
+
         return ai;
     };
+
 
     @Override
     public List<AppointmentInterview> findAll() {
