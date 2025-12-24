@@ -8,18 +8,18 @@ import java.time.LocalDateTime;
 public record ApiResponse<T>(
         String message,
         T data,
-        @JsonFormat(pattern = "yyyy-MM-dd")
+        @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
         LocalDateTime timestamp
 ) {
     public ApiResponse(String message, T data) {
         this(message, data, LocalDateTime.now());
     }
 
-    public ApiResponse(String message) {
-        this(message, null, LocalDateTime.now());
+    public ApiResponse() {
+        this("Success", null, LocalDateTime.now());
     }
 
-    public ApiResponse() {
-        this(null, null, LocalDateTime.now());
+    public ApiResponse(String message) {
+        this(message, null, LocalDateTime.now());
     }
 }
