@@ -3,9 +3,13 @@ package kg.nurtelecom.qa.ims.controller;
 import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.InterviewCreateRequestDto;
 import kg.nurtelecom.qa.ims.dto.request.InterviewUpdateRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.InterviewResponseDto;
 import kg.nurtelecom.qa.ims.model.AppointmentInterview;
 import kg.nurtelecom.qa.ims.service.InterviewService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,41 +32,47 @@ public class InterviewController {
         this.interviewService = interviewService;
     }
 
-
-
     @GetMapping
-    public List<InterviewResponseDto> getAll(){
-        return interviewService.getAll();
+    public ResponseEntity<ApiResponse<List<InterviewResponseDto>>> getAll(){
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse<>("Interviews retrieved successfully", interviewService.getAll()));
     }
 
     @GetMapping("/{id}")
-    public InterviewResponseDto getById(@PathVariable UUID id){
-        return interviewService.getById(id);
+    public ResponseEntity<ApiResponse<InterviewResponseDto>> getById(@PathVariable UUID id){
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse<>("Interview found", interviewService.getById(id)));
     }
 
     @GetMapping("/candidate/{candidateId}")
-    public List<InterviewResponseDto> getByCandidateId(@PathVariable UUID candidateId){
-        return interviewService.getByCandidateId(candidateId);
+    public ResponseEntity<ApiResponse<List<InterviewResponseDto>>> getByCandidateId(@PathVariable UUID candidateId){
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse<>("List<InterviewResponseDto>", interviewService.getByCandidateId(candidateId) ));
     }
 
     @GetMapping("/appointment/{appointmentId}")
-    public List<InterviewResponseDto> getByAppointmentId(@PathVariable UUID appointmentId){
-        return interviewService.getByAppointmentInterviewId(appointmentId);
+    public ResponseEntity<ApiResponse<List<InterviewResponseDto> >> getByAppointmentId(@PathVariable UUID appointmentId){
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse<>("Interviews retrieved by appointment successfully", interviewService.getByAppointmentInterviewId(appointmentId)));
     }
 
     @PostMapping
-    public InterviewResponseDto create(@Valid @RequestBody InterviewCreateRequestDto dto){
-        return interviewService.create(dto);
+    public ResponseEntity<ApiResponse<InterviewResponseDto>> create(@Valid @RequestBody InterviewCreateRequestDto dto){
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponse<>("Interview created successfully", interviewService.create(dto)));
     }
 
     @PutMapping("/{id}")
-    public InterviewResponseDto update(@PathVariable UUID id, @RequestBody InterviewUpdateRequestDto dto){
-        return interviewService.update(id, dto);
+    public ResponseEntity<ApiResponse<InterviewResponseDto>> update(@PathVariable UUID id, @RequestBody InterviewUpdateRequestDto dto){
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse<>("Interview created successfully", interviewService.update(id, dto)));
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable UUID id){
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID id){
         interviewService.delete(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse<>("Interview deleted successfully"));
     }
 
 }
