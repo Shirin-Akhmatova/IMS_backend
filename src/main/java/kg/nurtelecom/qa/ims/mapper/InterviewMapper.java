@@ -1,19 +1,22 @@
 package kg.nurtelecom.qa.ims.mapper;
 
-import kg.nurtelecom.qa.ims.dto.request.DepartmentRequestDto;
 import kg.nurtelecom.qa.ims.dto.request.InterviewCreateRequestDto;
 import kg.nurtelecom.qa.ims.dto.request.InterviewUpdateRequestDto;
-import kg.nurtelecom.qa.ims.dto.response.DepartmentResponseDto;
+import kg.nurtelecom.qa.ims.dto.response.AppointmentInterviewResponseDto;
+import kg.nurtelecom.qa.ims.dto.response.CandidateResponseDto;
 import kg.nurtelecom.qa.ims.dto.response.InterviewResponseDto;
-import kg.nurtelecom.qa.ims.model.Department;
+import kg.nurtelecom.qa.ims.model.AppointmentInterview;
+import kg.nurtelecom.qa.ims.model.Candidate;
 import kg.nurtelecom.qa.ims.model.Interview;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class InterviewMapper {
 
-    public static Interview toEntity(InterviewCreateRequestDto request, Long candidateId){
+    public static Interview toEntity(InterviewCreateRequestDto request, UUID candidateId){
+
         Interview interview = new Interview();
         interview.setAppointmentInterviewId(request.appointmentInterviewId());
         interview.setCandidateId(candidateId);
@@ -21,6 +24,7 @@ public class InterviewMapper {
         interview.setNote(request.note());
         interview.setInterviewScore((request.interviewScore()));
         interview.setDeleted(false);
+
         return interview;
     }
 

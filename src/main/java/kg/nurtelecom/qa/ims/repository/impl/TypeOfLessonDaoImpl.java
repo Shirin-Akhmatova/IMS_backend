@@ -23,7 +23,7 @@ public class TypeOfLessonDaoImpl implements TypeOfLessonDao {
 
     @Override
     public List<TypeOfLesson> findAll() {
-        String sql = sqlLoader.load("sql.type_of_lesson/find_all.sql");
+        String sql = sqlLoader.load("sql/type_of_lesson/find_all.sql");
         return jdbcClient.sql(sql)
                 .query(TypeOfLesson.class)
                 .list();
@@ -31,7 +31,7 @@ public class TypeOfLessonDaoImpl implements TypeOfLessonDao {
 
     @Override
     public Optional<TypeOfLesson> findById(UUID id) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.type_of_lesson/find_by_id.sql");
+        String sql = sqlLoader.load("sql/type_of_lesson/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
                 .query(TypeOfLesson.class)
@@ -40,7 +40,7 @@ public class TypeOfLessonDaoImpl implements TypeOfLessonDao {
 
     @Override
     public TypeOfLesson save(TypeOfLesson type) {
-        String sql = sqlLoader.load("sql.type_of_lesson/save.sql");
+        String sql = sqlLoader.load("sql/type_of_lesson/save.sql");
         return jdbcClient.sql(sql)
                 .param("lessonName", type.getLessonName())
                 .query(TypeOfLesson.class)
@@ -48,8 +48,8 @@ public class TypeOfLessonDaoImpl implements TypeOfLessonDao {
     }
 
     @Override
-    public void update(UUID id, TypeOfLesson type) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.type_of_lesson/update.sql");
+    public void update(UUID id, TypeOfLesson type) {
+        String sql = sqlLoader.load("sql/type_of_lesson/update.sql");
         int updated = jdbcClient.sql(sql)
                 .param("id", id)
                 .param("lessonName", type.getLessonName())
@@ -61,8 +61,8 @@ public class TypeOfLessonDaoImpl implements TypeOfLessonDao {
     }
 
     @Override
-    public void delete(UUID id) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.type_of_lesson/delete_by_id.sql");
+    public void delete(UUID id) {
+        String sql = sqlLoader.load("sql/type_of_lesson/delete_by_id.sql");
         int deleted = jdbcClient.sql(sql)
                 .param("id", id)
                 .update();

@@ -23,7 +23,7 @@ public class CurriculumDaoImpl implements CurriculumDao {
 
     @Override
     public List<Curriculum> findAll() {
-        String sql = sqlLoader.load("sql.curriculum/find_all.sql");
+        String sql = sqlLoader.load("sql/curriculum/find_all.sql");
         return jdbcClient.sql(sql)
                 .query(Curriculum.class)
                 .list();
@@ -31,7 +31,7 @@ public class CurriculumDaoImpl implements CurriculumDao {
 
     @Override
     public Optional<Curriculum> findById(UUID id) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.curriculum/find_by_id.sql");
+        String sql = sqlLoader.load("sql/curriculum/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
                 .query(Curriculum.class)
@@ -40,7 +40,7 @@ public class CurriculumDaoImpl implements CurriculumDao {
 
     @Override
     public Curriculum save(Curriculum curriculum) {
-        String sql = sqlLoader.load("sql.curriculum/save.sql");
+        String sql = sqlLoader.load("sql/curriculum/save.sql");
         return jdbcClient.sql(sql)
                 .param("date", curriculum.getDate())
                 .param("note", curriculum.getNote())
@@ -55,7 +55,7 @@ public class CurriculumDaoImpl implements CurriculumDao {
 
     @Override
     public void update(UUID id, Curriculum curriculum) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.curriculum/update.sql");
+        String sql = sqlLoader.load("sql/curriculum/update.sql");
         int updated = jdbcClient.sql(sql)
                 .param("id", id)
                 .param("date", curriculum.getDate())
@@ -73,8 +73,8 @@ public class CurriculumDaoImpl implements CurriculumDao {
     }
 
     @Override
-    public void delete(UUID id) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.curriculum/delete_by_id.sql");
+    public void delete(UUID id) {
+        String sql = sqlLoader.load("sql/curriculum/delete_by_id.sql");
         int deleted = jdbcClient.sql(sql)
                 .param("id", id)
                 .update();
@@ -84,8 +84,8 @@ public class CurriculumDaoImpl implements CurriculumDao {
     }
 
     @Override
-    public List<Curriculum> findByDepartmentId(UUID departmentId) {  // UUID вместо Long
-        String baseSql = sqlLoader.load("sql.curriculum/find_all.sql");
+    public List<Curriculum> findByDepartmentId(UUID departmentId) {
+        String baseSql = sqlLoader.load("sql/curriculum/find_all.sql");
         String sql = baseSql + " AND department_id = :departmentId ORDER BY date ASC";
 
         return jdbcClient.sql(sql)

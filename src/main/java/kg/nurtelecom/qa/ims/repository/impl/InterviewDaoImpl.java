@@ -3,37 +3,76 @@ package kg.nurtelecom.qa.ims.repository.impl;
 import kg.nurtelecom.qa.ims.mapper.InterviewRowMapper;
 import kg.nurtelecom.qa.ims.model.Interview;
 import kg.nurtelecom.qa.ims.repository.InterviewDao;
+import kg.nurtelecom.qa.ims.util.SqlLoader;
 import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class InterviewDaoImpl implements InterviewDao {
 
     private final JdbcClient jdbcClient;
+    private final SqlLoader sqlLoader;
 
-    public InterviewDaoImpl(JdbcClient jdbcClient){
+    public InterviewDaoImpl(JdbcClient jdbcClient, SqlLoader sqlLoader){
         this.jdbcClient = jdbcClient;
+        this.sqlLoader = sqlLoader;
+    }
+
+    @Override
+    public List<Interview> findAll() {
+        String sql = sqlLoader.load("sql/interview/find_all.sql");
+
+        return jdbcClient.sql(sql)
+                .query(new InterviewRowMapper())
+                .list();
     }
 
 
     @Override
+    public Optional<Interview> findById(UUID id) {
+        String sql = sqlLoader.load("sql/interview/find_by_id.sql");
+
+        return jdbcClient.sql(sql)
+                .param("id", id)
+                .query(new InterviewRowMapper())
+                .optional();
+    }
+
+
+    @Override
+    public List<Interview> findByCandidateId(UUID candidateId) {
+        String sql = sqlLoader.load("sql/interview/find_by_candidate_id.sql");
+
+        return jdbcClient.sql(sql)
+                .param("candidateId", candidateId)
+                .query(new InterviewRowMapper())
+                .list();
+    }
+
+    @Override
+    public List<Interview> findByAppointmentInterviewId(UUID appointmentInterviewId) {
+        String sql = sqlLoader.load("sql/interview/find_by_appointment_id.sql");
+
+        return jdbcClient.sql(sql)
+                .param("appointmentId", appointmentInterviewId)
+                .query(new InterviewRowMapper())
+                .list();
+    }
+
+    @Override
     public Interview save(Interview interview) {
-        String sql = """
-                INSERT INTO interviews (note, came, interview_score, is_deleted,
-                created_at, updated_at, candidate_id, appointment_interview_id)
-                VALUES (:note, :came, :score, :isDeleted, :createdAt, :updatedAt, :candidateId, :appointmentId)
-                """;
+        String sql = sqlLoader.load("sql/interview/save.sql");
 
         LocalDateTime now = LocalDateTime.now();
-        KeyHolder keyHolder = new GeneratedKeyHolder();
+        UUID id = UUID.randomUUID();
 
         jdbcClient.sql(sql)
+                .param("id", id)
                 .param("note", interview.getNote())
                 .param("came", interview.getCame())
                 .param("score", interview.getInterviewScore())
@@ -42,10 +81,10 @@ public class InterviewDaoImpl implements InterviewDao {
                 .param("updatedAt", now)
                 .param("candidateId", interview.getCandidateId())
                 .param("appointmentId", interview.getAppointmentInterviewId())
-                .update(keyHolder);
+                .update();
 
-        Long generatedId = keyHolder.getKeyAs(Long.class);
-        interview.setId(generatedId);
+
+        interview.setId(id);
         interview.setCreatedAt(now);
         interview.setUpdatedAt(now);
         interview.setDeleted(false);
@@ -53,63 +92,10 @@ public class InterviewDaoImpl implements InterviewDao {
         return interview;
     }
 
-    @Override
-    public Optional<Interview> findById(Long id) {
-        String sql = """
-                SELECT * FROM interviews
-                 WHERE id = :id AND is_deleted = false
-                """;
-        return jdbcClient.sql(sql)
-                .param("id", id)
-                .query(new InterviewRowMapper())
-                .optional();
-    }
-
-    @Override
-    public List<Interview> findAll() {
-        String sql = """
-                SELECT * FROM interviews
-                WHERE is_deleted = false
-                ORDER BY created_at DESC
-                """;
-        return jdbcClient.sql(sql)
-                .query(new InterviewRowMapper())
-                .list();
-    }
-
-    @Override
-    public List<Interview> findByCandidateId(Long candidateId) {
-        String sql = """
-                SELECT * FROM interviews
-                WHERE candidate_id = :candidateId AND is_deleted = false
-                ORDER BY created_at DESC
-                """;
-        return jdbcClient.sql(sql)
-                .param("candidateId", candidateId)
-                .query(new InterviewRowMapper())
-                .list();
-    }
-
-    @Override
-    public List<Interview> findByAppointmentInterviewId(Long appointmentInterviewId) {
-        String sql = """
-                SELECT * FROM interviews
-                WHERE appointment_interview_id = :appointmentId AND is_deleted = false
-                ORDER BY created_at DESC
-                """;
-        return jdbcClient.sql(sql)
-                .param("appointmentId", appointmentInterviewId)
-                .query(new InterviewRowMapper())
-                .list();
-    }
 
     @Override
     public Interview update(Interview interview) {
-        String sql = """
-                UPDATE interviews
-                SET note = :note, came = :came, interview_score = :score, updated_at = :updatedAt
-                WHERE id = :id AND is_deleted = false
-                """;
+        String sql = sqlLoader.load("sql/interview/update.sql");
 
         LocalDateTime now = LocalDateTime.now();
 
@@ -130,12 +116,8 @@ public class InterviewDaoImpl implements InterviewDao {
     }
 
     @Override
-    public void deleteById(Long id) {
-        String sql = """
-                UPDATE interviews
-                SET is_deleted = true, updated_at = :updated_at
-                WHERE id = :id AND is_deleted = false
-                """;
+    public void deleteById(UUID id) {
+        String sql = sqlLoader.load("sql/interview/soft_by_id.sql");
         LocalDateTime now = LocalDateTime.now();
 
         int rowsAffected = jdbcClient.sql(sql)

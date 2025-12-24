@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.DayOfTheWeekRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.DayOfTheWeekResponseDto;
 import kg.nurtelecom.qa.ims.service.DayOfTheWeekService;
@@ -29,7 +30,7 @@ public class DayOfTheWeekController {
     }
 
     @PostMapping
-    public DayOfTheWeekResponseDto create(@RequestBody DayOfTheWeekRequestDto dto) {
+    public DayOfTheWeekResponseDto create(@Valid @RequestBody DayOfTheWeekRequestDto dto) {
         return dayOfTheWeekService.createDayOfTheWeek(dto);
     }
 

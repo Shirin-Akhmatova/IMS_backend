@@ -5,7 +5,6 @@ import kg.nurtelecom.qa.ims.dto.response.SelectionTestResponseDto;
 import kg.nurtelecom.qa.ims.mapper.SelectionTestMapper;
 import kg.nurtelecom.qa.ims.model.SelectionTest;
 import kg.nurtelecom.qa.ims.repository.SelectionTestDao;
-import kg.nurtelecom.qa.ims.repository.impl.SelectionTestDaoImpl;
 import kg.nurtelecom.qa.ims.service.SelectionTestService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -18,8 +18,8 @@ public class AppointmentInterviewServiceImpl implements AppointmentInterviewServ
 
     private final AppointmentInterviewDao appointmentInterviewDao;
 
-    public AppointmentInterviewServiceImpl(AppointmentInterviewDao appointmentInterviewDao) {
-        this.appointmentInterviewDao = appointmentInterviewDao;
+    public AppointmentInterviewServiceImpl(AppointmentInterviewDao appointmentInterviewRepository) {
+        this.appointmentInterviewDao = appointmentInterviewRepository;
     }
 
     @Override

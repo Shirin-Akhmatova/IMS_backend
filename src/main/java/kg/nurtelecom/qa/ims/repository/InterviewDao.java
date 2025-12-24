@@ -4,15 +4,16 @@ import kg.nurtelecom.qa.ims.model.Interview;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface InterviewDao {
 
-    Interview save(Interview interview);
-    Optional<Interview> findById(Long id);
     List<Interview> findAll();
-    List<Interview> findByCandidateId(Long candidateId);
-    List<Interview> findByAppointmentInterviewId(Long appointmentInterviewId);
+    Optional<Interview> findById(UUID id);
+    List<Interview> findByCandidateId(UUID candidateId);
+    List<Interview> findByAppointmentInterviewId(UUID appointmentInterviewId);
+    Interview save(Interview interview);
     Interview update(Interview interview);
-    void deleteById(Long id);
+    void deleteById(UUID id);
 
 }
