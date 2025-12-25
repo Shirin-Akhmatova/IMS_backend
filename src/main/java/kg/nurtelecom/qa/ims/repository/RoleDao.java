@@ -12,4 +12,7 @@ public interface RoleDao {
     Role save(Role role);
     Role update(Role role);
     void delete(UUID id);
+    boolean existsById(UUID id);
+    boolean existsByRoleName(String roleName);
+    boolean existsByRoleNameAndIdNot(String roleName, UUID excludeId);
 }

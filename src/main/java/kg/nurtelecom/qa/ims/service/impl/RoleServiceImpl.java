@@ -2,6 +2,7 @@ package kg.nurtelecom.qa.ims.service.impl;
 
 import kg.nurtelecom.qa.ims.dto.request.RoleRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.RoleResponseDto;
+import kg.nurtelecom.qa.ims.exception.AlreadyExistsException;
 import kg.nurtelecom.qa.ims.mapper.RoleMapper;
 import kg.nurtelecom.qa.ims.model.Role;
 import kg.nurtelecom.qa.ims.repository.RoleDao;
@@ -46,6 +47,11 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public RoleResponseDto save(RoleRequestDto roleDto) {
         log.info("[RoleService] action=create - start, name={}", roleDto.roleName());
+        if (roleDao.existsByRoleName(roleDto.roleName())) {
+            log.warn("[RoleService] action=create - roleName already exists, roleName={}",
+                    roleDto.roleName());
+            throw new AlreadyExistsException(roleDto.roleName());
+        }
         Role role = RoleMapper.toEntity(roleDto);
         Role savedRole = roleDao.save(role);
         log.info("[RoleService] action=create - success, id={}, name={}",
@@ -61,6 +67,13 @@ public class RoleServiceImpl implements RoleService {
                     log.warn("[RoleService] action=update - not_found, id={}", id);
                     return new RuntimeException("Role not found with id: " + id);
                 });
+        if (roleDto.roleName() != null && !roleDto.roleName().equals(existingRole.getRoleName())) {
+            if (roleDao.existsByRoleNameAndIdNot(roleDto.roleName(), id)) {
+                log.warn("[RoleService] action=update - roleName already exists, roleName={}, id={}",
+                        roleDto.roleName(), id);
+                throw new AlreadyExistsException(roleDto.roleName());
+            }
+        }
         Role roleToUpdate = RoleMapper.toEntity(roleDto);
         roleToUpdate.setId(id);
         roleToUpdate.setCreatedAt(existingRole.getCreatedAt());
