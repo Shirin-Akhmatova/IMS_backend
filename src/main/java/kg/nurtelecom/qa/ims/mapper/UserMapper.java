@@ -45,19 +45,25 @@ public class UserMapper {
     }
 
     public static User updateEntity(User existingUser, UserRequestDto userDto) {
-        existingUser.setFirstName(userDto.firstName());
-        existingUser.setLastName(userDto.lastName());
-        existingUser.setUsername(userDto.username());
-
+        if (userDto.firstName() != null) {
+            existingUser.setFirstName(userDto.firstName());
+        }
+        if (userDto.lastName() != null) {
+            existingUser.setLastName(userDto.lastName());
+        }
+        if (userDto.username() != null) {
+            existingUser.setUsername(userDto.username());
+        }
         if (userDto.password() != null && !userDto.password().isEmpty()) {
             existingUser.setPassword(userDto.password());
         }
-
-        existingUser.setActive(userDto.active() != null ? userDto.active() : existingUser.isActive());
-
-        existingUser.setRoleId(userDto.roleId());
+        if (userDto.active() != null) {
+            existingUser.setActive(userDto.active());
+        }
+        if (userDto.roleId() != null) {
+            existingUser.setRoleId(userDto.roleId());
+        }
         existingUser.setUpdatedAt(LocalDateTime.now());
         return existingUser;
     }
-
 }
