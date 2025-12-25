@@ -12,4 +12,7 @@ public interface UserDao {
     User save(User user);
     User update(User user);
     void delete(UUID id);
+    boolean existsById(UUID id);
+    boolean existsByUsername(String username);
+    boolean existsByUsernameAndIdNot(String username, UUID excludeId);
 }
