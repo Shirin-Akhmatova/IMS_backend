@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.service;
 
+import kg.nurtelecom.qa.ims.dto.request.InternCreateRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.InternResponseDto;
 
 import java.util.List;
@@ -11,6 +12,9 @@ public interface InternService {
 
     InternResponseDto getById(UUID id);
 
-    void update(UUID internId, UUID teamId);
-}
+    InternResponseDto create(InternCreateRequestDto dto);
 
+    InternResponseDto update(UUID internId, UUID teamId);
+
+    void exclude(UUID internId);
+}

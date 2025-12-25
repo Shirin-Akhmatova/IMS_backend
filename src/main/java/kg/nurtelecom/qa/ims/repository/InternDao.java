@@ -16,8 +16,9 @@ public interface InternDao {
 
     Intern update(Intern intern);
 
-    void delete(UUID id);
+    boolean updateTeam(UUID internId, UUID teamId);
 
-    void updateTeam(UUID internId, UUID teamId);
+    boolean exclude(UUID internId);
+
+     boolean delete(UUID id);
 }
-

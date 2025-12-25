@@ -4,7 +4,7 @@ import java.util.UUID;
 
 public interface InternTeamHistoryDao {
 
-    void closeActive(UUID internId);
+    int closeActive(UUID internId);
 
-    void save(UUID internId, UUID teamId);
+    boolean save(UUID internId, UUID teamId);
 }
