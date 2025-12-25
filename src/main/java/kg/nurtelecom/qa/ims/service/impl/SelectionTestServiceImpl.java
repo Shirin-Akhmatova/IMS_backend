@@ -51,7 +51,6 @@ public class SelectionTestServiceImpl implements SelectionTestService {
 
     @Override
     public SelectionTestResponseDto create(SelectionTestRequestDto dto) {
-        // candidateId валидируется через @Valid + @NotNull в DTO — вручную не проверяем
         log.info("[SelectionTestService] action=create - start, candidateId={}", dto.candidateId());
 
         SelectionTest saved = selectionTestDao.insert(SelectionTestMapper.toEntity(dto));
@@ -82,7 +81,6 @@ public class SelectionTestServiceImpl implements SelectionTestService {
     public void delete(UUID id) {
         log.info("[SelectionTestService] action=delete - start, id={}", id);
 
-        // Если хотите строго 404 при удалении несуществующего — надо проверить findById перед delete
         selectionTestDao.delete(id);
 
         log.info("[SelectionTestService] action=delete - success, id={}", id);
