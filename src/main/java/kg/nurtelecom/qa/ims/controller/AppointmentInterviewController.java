@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.AppointmentInterviewRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.AppointmentInterviewResponseDto;
 import kg.nurtelecom.qa.ims.service.AppointmentInterviewService;
@@ -31,7 +32,7 @@ public class AppointmentInterviewController {
     }
 
     @PostMapping
-    public ResponseEntity<AppointmentInterviewResponseDto> create(@RequestBody AppointmentInterviewRequestDto dto) {
+    public ResponseEntity<AppointmentInterviewResponseDto> create(@Valid @RequestBody AppointmentInterviewRequestDto dto) {
         AppointmentInterviewResponseDto created = appointmentInterviewService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -39,7 +40,7 @@ public class AppointmentInterviewController {
     @PutMapping("/{id}")
     public ResponseEntity<AppointmentInterviewResponseDto> update(
             @PathVariable UUID id,
-            @RequestBody AppointmentInterviewRequestDto dto
+            @Valid @RequestBody AppointmentInterviewRequestDto dto
     ) {
         return ResponseEntity.ok(appointmentInterviewService.update(id, dto));
     }
