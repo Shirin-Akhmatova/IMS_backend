@@ -6,6 +6,7 @@ import kg.nurtelecom.qa.ims.util.SqlLoader;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -30,7 +31,7 @@ public class CurriculumDaoImpl implements CurriculumDao {
     }
 
     @Override
-    public Optional<Curriculum> findById(UUID id) {  // UUID вместо Long
+    public Optional<Curriculum> findById(UUID id) {
         String sql = sqlLoader.load("sql/curriculum/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
@@ -41,22 +42,11 @@ public class CurriculumDaoImpl implements CurriculumDao {
     @Override
     public Curriculum save(Curriculum curriculum) {
         String sql = sqlLoader.load("sql/curriculum/save.sql");
-        return jdbcClient.sql(sql)
-                .param("date", curriculum.getDate())
-                .param("note", curriculum.getNote())
-                .param("typeOfLessonId", curriculum.getTypeOfLessonId())
-                .param("dayOfTheWeekId", curriculum.getDayOfTheWeekId())
-                .param("departmentId", curriculum.getDepartmentId())
-                .param("lessonsTopicId", curriculum.getLessonsTopicId())
-                .param("teacherId", curriculum.getTeacherId())
-                .query(Curriculum.class)
-                .single();
-    }
 
-    @Override
-    public void update(UUID id, Curriculum curriculum) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql/curriculum/update.sql");
-        int updated = jdbcClient.sql(sql)
+        LocalDateTime now = LocalDateTime.now();
+        UUID id = UUID.randomUUID();
+
+        jdbcClient.sql(sql)
                 .param("id", id)
                 .param("date", curriculum.getDate())
                 .param("note", curriculum.getNote())
@@ -65,20 +55,55 @@ public class CurriculumDaoImpl implements CurriculumDao {
                 .param("departmentId", curriculum.getDepartmentId())
                 .param("lessonsTopicId", curriculum.getLessonsTopicId())
                 .param("teacherId", curriculum.getTeacherId())
-                .param("isDeleted", curriculum.getDeleted())
+                .param("isDeleted", false)
+                .param("createdAt", now)
+                .param("updatedAt", now)
                 .update();
-        if (updated == 0) {
+
+        curriculum.setId(id);
+        curriculum.setCreatedAt(now);
+        curriculum.setUpdatedAt(now);
+        curriculum.setDeleted(false);
+
+        return curriculum;
+    }
+
+    @Override
+    public Curriculum update(UUID id, Curriculum curriculum) {
+        String sql = sqlLoader.load("sql/curriculum/update.sql");
+        LocalDateTime now = LocalDateTime.now();
+
+        int rowsAffected = jdbcClient.sql(sql)
+                .param("date", curriculum.getDate())
+                .param("note", curriculum.getNote())
+                .param("typeOfLessonId", curriculum.getTypeOfLessonId())
+                .param("dayOfTheWeekId", curriculum.getDayOfTheWeekId())
+                .param("departmentId", curriculum.getDepartmentId())
+                .param("lessonsTopicId", curriculum.getLessonsTopicId())
+                .param("teacherId", curriculum.getTeacherId())
+                .param("updatedAt", now)
+                .param("id", id)
+                .update();
+
+        if (rowsAffected == 0) {
             throw new RuntimeException("Curriculum not found with id: " + id);
         }
+
+        curriculum.setId(id);
+        curriculum.setUpdatedAt(now);
+        return curriculum;
     }
 
     @Override
     public void delete(UUID id) {
         String sql = sqlLoader.load("sql/curriculum/delete_by_id.sql");
-        int deleted = jdbcClient.sql(sql)
+
+        int rowsAffected = jdbcClient.sql(sql)
+                .param("updatedAt", LocalDateTime.now())
                 .param("id", id)
                 .update();
-        if (deleted == 0) {
+
+        if (rowsAffected == 0) {
             throw new RuntimeException("Curriculum not found with id: " + id);
         }
     }
