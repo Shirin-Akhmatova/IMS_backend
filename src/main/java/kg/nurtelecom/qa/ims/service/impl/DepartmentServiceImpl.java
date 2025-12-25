@@ -2,6 +2,7 @@ package kg.nurtelecom.qa.ims.service.impl;
 
 import kg.nurtelecom.qa.ims.dto.request.DepartmentRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.DepartmentResponseDto;
+import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.DepartmentMapper;
 import kg.nurtelecom.qa.ims.model.Department;
 import kg.nurtelecom.qa.ims.repository.DepartmentDao;
@@ -38,10 +39,9 @@ public class DepartmentServiceImpl implements DepartmentService {
     public DepartmentResponseDto getById(UUID id) {
         log.debug("Fetching department by id: {}", id);
         Department department = departmentDao.findById(id)
-                .orElseThrow(() -> {
-                    log.error("Department with id: {} not found", id);
-                    return new RuntimeException("Department not found with id: " + id);
-                });
+                .orElseThrow(() ->
+                     new EntityNotFoundException("Department not found with id: " , id));
+        log.info("Found department: {}", department.getDepartmentTitle());
         return DepartmentMapper.toDto(department);
     }
 
@@ -58,10 +58,7 @@ public class DepartmentServiceImpl implements DepartmentService {
     public DepartmentResponseDto update(UUID id, DepartmentRequestDto dto) {
         log.debug("Updating department with id: {}", id);
         Department department = departmentDao.findById(id)
-                .orElseThrow(() -> {
-                    log.error("Department not found for update with id: {}", id);
-                    return new RuntimeException("Department not found with id: " + id);
-                });
+                .orElseThrow(() -> new RuntimeException("Department not found with id: " + id));
 
         DepartmentMapper.updateEntityFromRequest(department, dto);
         Department updatedDepartment = departmentDao.update(department);
@@ -74,10 +71,7 @@ public class DepartmentServiceImpl implements DepartmentService {
     public void delete(UUID id) {
         log.debug("Deleting department with id: {}", id);
         Department department = departmentDao.findById(id)
-                .orElseThrow(() -> {
-                    log.error("Department not found for deletion with id: {}", id);
-                    return new RuntimeException("Department not found with id: " + id);
-                });
+                .orElseThrow(() -> new RuntimeException("Department not found with id: " + id));
 
         departmentDao.deleteById(id);
         log.info("Department deleted successfully: id={}, title={}", id, department.getDepartmentTitle());
