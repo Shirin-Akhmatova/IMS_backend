@@ -8,3 +8,4 @@ SET date               = :date,
     teacher_id         = :teacherId,
     updated_at         = :updatedAt
 WHERE id = :id
+  AND is_deleted = FALSE;
