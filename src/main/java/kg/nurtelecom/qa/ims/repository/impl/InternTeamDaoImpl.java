@@ -54,9 +54,12 @@ public class InternTeamDaoImpl implements InternTeamDao {
     }
 
     @Override
-    public void delete(UUID id) {
-        jdbc.sql(sql.load("sql/intern_team/delete.sql"))
-                .param("id", id)
-                .update();
-    }
+    public boolean delete(UUID id) {
+        int rows = jdbc.sql(sql.load("sql/intern_team/delete.sql"))
+            .param("id", id)
+            .update();
+
+    return rows > 0;
+}
+
 }

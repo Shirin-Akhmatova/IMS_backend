@@ -6,7 +6,6 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 import java.util.UUID;
-
 @Repository
 public class InternTeamHistoryDaoImpl implements InternTeamHistoryDao {
 
@@ -19,17 +18,19 @@ public class InternTeamHistoryDaoImpl implements InternTeamHistoryDao {
     }
 
     @Override
-    public void closeActive(UUID internId) {
-        jdbc.sql(sqlLoader.load("sql/intern_team_history/close_active.sql"))
+    public int closeActive(UUID internId) {
+        return jdbc.sql(sqlLoader.load("sql/intern_team_history/close_active.sql"))
                 .param("internId", internId)
                 .update();
     }
 
     @Override
-    public void save(UUID internId, UUID teamId) {
-        jdbc.sql(sqlLoader.load("sql/intern_team_history/insert.sql"))
+    public boolean save(UUID internId, UUID teamId) {
+        int inserted = jdbc.sql(sqlLoader.load("sql/intern_team_history/insert.sql"))
                 .param("internId", internId)
                 .param("teamId", teamId)
                 .update();
+
+        return inserted > 0;
     }
 }

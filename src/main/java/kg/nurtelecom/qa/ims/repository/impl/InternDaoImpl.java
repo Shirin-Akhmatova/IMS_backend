@@ -21,7 +21,6 @@ public class InternDaoImpl implements InternDao {
         this.sqlLoader = sqlLoader;
     }
 
-    // ================== FIND ==================
 
     @Override
     public List<Intern> findAll() {
@@ -40,7 +39,6 @@ public class InternDaoImpl implements InternDao {
                 .optional();
     }
 
-    // ================== SAVE ==================
 
     @Override
     public Intern save(Intern intern) {
@@ -56,40 +54,55 @@ public class InternDaoImpl implements InternDao {
                 .single();
     }
 
-    // ================== UPDATE ==================
 
     @Override
     public Intern update(Intern intern) {
         String sql = sqlLoader.load("sql/intern/update.sql");
 
-        jdbcClient.sql(sql)
+        int updated = jdbcClient.sql(sql)
                 .param("id", intern.getId())
                 .param("excluded", intern.isExcluded())
                 .param("blackList", intern.isBlackList())
                 .param("currentScore", intern.getCurrentScore())
                 .update();
 
+        if (updated == 0) {
+            return null;
+        }
+
         return intern;
     }
 
     @Override
-    public void updateTeam(UUID internId, UUID teamId) {
+    public boolean updateTeam(UUID internId, UUID teamId) {
         String sql = sqlLoader.load("sql/intern/update_team.sql");
 
-        jdbcClient.sql(sql)
+        int updated = jdbcClient.sql(sql)
                 .param("id", internId)
                 .param("teamId", teamId)
                 .update();
-    }
 
-    // ================== DELETE (soft) ==================
+        return updated > 0;
+    }
+    @Override
+    public boolean exclude(UUID internId) {
+        int updated = jdbcClient.sql(sqlLoader.load("sql/intern/exclude.sql"))
+            .param("id", internId)
+            .update();
+
+    return updated > 0;
+}
+
+
 
     @Override
-    public void delete(UUID id) {
+    public boolean delete(UUID id) {
         String sql = sqlLoader.load("sql/intern/delete.sql");
 
-        jdbcClient.sql(sql)
+        int deleted = jdbcClient.sql(sql)
                 .param("id", id)
                 .update();
+
+        return deleted > 0;
     }
 }
