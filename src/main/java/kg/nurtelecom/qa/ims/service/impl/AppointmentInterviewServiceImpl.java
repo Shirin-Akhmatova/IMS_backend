@@ -52,7 +52,6 @@ public class AppointmentInterviewServiceImpl implements AppointmentInterviewServ
 
     @Override
     public AppointmentInterviewResponseDto create(AppointmentInterviewRequestDto dto) {
-        // candidateId/numberId валидируются через @Valid + @NotNull в DTO
         log.info("[AppointmentInterviewService] action=create - start, candidateId={}, numberId={}",
                 dto.candidateId(), dto.numberId());
 

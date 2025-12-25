@@ -52,7 +52,6 @@ public class CandidateNumberServiceImpl implements CandidateNumberService {
 
     @Override
     public CandidateNumberResponseDto create(CandidateNumberRequestDto dto) {
-        // number/dateTime валидируются через @Valid в контроллере
         log.info("[CandidateNumberService] action=create - start, number={}, dateTime={}",
                 dto.number(), dto.dateTime());
 
