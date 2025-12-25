@@ -1,6 +1,4 @@
 UPDATE type_of_lessons
-SET lesson_name = :lesson_name,
-    updated_at = NOW(),
-    is_deleted = :is_deleted
+SET lesson_name = :lessonName,
+    updated_at  = :updatedAt
 WHERE id = :id
-AND is_deleted = FALSE;
