@@ -58,7 +58,7 @@ public class DepartmentServiceImpl implements DepartmentService {
     public DepartmentResponseDto update(UUID id, DepartmentRequestDto dto) {
         log.debug("Updating department with id: {}", id);
         Department department = departmentDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Department not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Department not found with id: ", id));
 
         DepartmentMapper.updateEntityFromRequest(department, dto);
         Department updatedDepartment = departmentDao.update(department);
@@ -71,7 +71,7 @@ public class DepartmentServiceImpl implements DepartmentService {
     public void delete(UUID id) {
         log.debug("Deleting department with id: {}", id);
         Department department = departmentDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Department not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Department not found with id: ", id));
 
         departmentDao.deleteById(id);
         log.info("Department deleted successfully: id={}, title={}", id, department.getDepartmentTitle());
