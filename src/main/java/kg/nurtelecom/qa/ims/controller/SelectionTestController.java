@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.SelectionTestRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.SelectionTestResponseDto;
 import kg.nurtelecom.qa.ims.service.SelectionTestService;
@@ -31,7 +32,7 @@ public class SelectionTestController {
     }
 
     @PostMapping
-    public ResponseEntity<SelectionTestResponseDto> create(@RequestBody SelectionTestRequestDto dto) {
+    public ResponseEntity<SelectionTestResponseDto> create(@Valid @RequestBody SelectionTestRequestDto dto) {
         SelectionTestResponseDto created = selectionTestService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -39,7 +40,7 @@ public class SelectionTestController {
     @PutMapping("/{id}")
     public ResponseEntity<SelectionTestResponseDto> update(
             @PathVariable UUID id,
-            @RequestBody SelectionTestRequestDto dto
+            @Valid @RequestBody SelectionTestRequestDto dto
     ) {
         return ResponseEntity.ok(selectionTestService.update(id, dto));
     }
