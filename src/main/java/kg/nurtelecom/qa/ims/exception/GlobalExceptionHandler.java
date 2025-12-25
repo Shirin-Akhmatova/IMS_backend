@@ -1,36 +1,60 @@
 package kg.nurtelecom.qa.ims.exception;
 
+import jakarta.servlet.http.HttpServletRequest;
 import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
 
 import java.time.LocalDateTime;
+
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
     @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<ApiResponse<ErrorResponse>> handleNotFound(EntityNotFoundException ex) {
+    public ResponseEntity<ApiResponse<ErrorResponse>> handleNotFound(EntityNotFoundException ex, HttpServletRequest request) {
+
+        log.error("Entity not found: {} with id: {}", ex.getMessage(), ex.getId());
+
         ErrorResponse errorDetails = new ErrorResponse(
-                ex.getMessage() + (ex.getId() != null ? " " + ex.getId() : ""),
-                LocalDateTime.now()
+                HttpStatus.NOT_FOUND.value(),
+                ex.getMessage(),
+                request.getRequestURI(),
+                ex.getId() != null ? ex.getId().toString() : null
         );
+
         ApiResponse<ErrorResponse> response = new ApiResponse<>(
                 "Resource not found",
                 errorDetails
         );
-        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
 
 
     @ExceptionHandler(AlreadyExistsException.class)
-    public ResponseEntity<ErrorResponse> handleConflict(AlreadyExistsException ex) {
-        ErrorResponse error = new ErrorResponse(
+    public ResponseEntity<ApiResponse<ErrorResponse>> handleConflict(AlreadyExistsException ex,  HttpServletRequest request ) {
+
+        log.warn("Resource already exists: {}", ex.getMessage());
+
+        ErrorResponse errorDetails = new ErrorResponse(
+                HttpStatus.CONFLICT.value(),
+                "Conflict",
                 ex.getMessage(),
-                LocalDateTime.now()
+                request.getRequestURI()
+                );
+        ApiResponse<ErrorResponse> response = new ApiResponse<>(
+                "Resource already exists",
+                errorDetails
         );
-        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
 }
