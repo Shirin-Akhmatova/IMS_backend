@@ -3,6 +3,7 @@ package kg.nurtelecom.qa.ims.service.impl;
 import kg.nurtelecom.qa.ims.repository.TypeOfLessonDao;
 import kg.nurtelecom.qa.ims.dto.request.TypeOfLessonRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.TypeOfLessonResponseDto;
+import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.TypeOfLessonMapper;
 import kg.nurtelecom.qa.ims.model.TypeOfLesson;
 import kg.nurtelecom.qa.ims.service.TypeOfLessonService;
@@ -33,17 +34,12 @@ public class TypeOfLessonServiceImpl implements TypeOfLessonService {
     @Override
     public TypeOfLessonResponseDto getById(UUID id) {
         TypeOfLesson type = typeOfLessonDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Type of lesson not found: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Type of lesson not found", id));
         return TypeOfLessonMapper.toResponseDto(type);
     }
 
     @Override
     public TypeOfLessonResponseDto create(TypeOfLessonRequestDto dto) {
-        // ИСПРАВЛЕНО: dto.lessonName() вместо dto.getLessonName()
-        if (dto.lessonName() == null || dto.lessonName().trim().isEmpty()) {
-            throw new IllegalArgumentException("Lesson name is required");
-        }
-
         TypeOfLesson entity = TypeOfLessonMapper.toEntity(dto);
         TypeOfLesson saved = typeOfLessonDao.save(entity);
         return TypeOfLessonMapper.toResponseDto(saved);
@@ -52,19 +48,21 @@ public class TypeOfLessonServiceImpl implements TypeOfLessonService {
     @Override
     public TypeOfLessonResponseDto update(UUID id, TypeOfLessonRequestDto dto) {
         TypeOfLesson current = typeOfLessonDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Type of lesson not found: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Type of lesson not found", id));
 
         TypeOfLesson entity = TypeOfLessonMapper.toEntity(dto);
         entity.setId(id);
         entity.setDeleted(current.getDeleted());
         entity.setCreatedAt(current.getCreatedAt());
 
-        typeOfLessonDao.update(id, entity);
-        return getById(id);
+        TypeOfLesson updated = typeOfLessonDao.update(id, entity);
+        return TypeOfLessonMapper.toResponseDto(updated);
     }
 
     @Override
     public void delete(UUID id) {
+        typeOfLessonDao.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Type of lesson not found", id));
         typeOfLessonDao.delete(id);
     }
 }
