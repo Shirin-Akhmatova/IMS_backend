@@ -60,7 +60,7 @@ public class UserMapper {
         if (userDto.active() != null) {
             existingUser.setActive(userDto.active());
         }
-        if (userDto.roleId() != null) { // добавлена проверка
+        if (userDto.roleId() != null) {
             existingUser.setRoleId(userDto.roleId());
         }
         existingUser.setUpdatedAt(LocalDateTime.now());
