@@ -1,4 +1,13 @@
-INSERT INTO curriculum_department (cd_name,
-                                  is_deleted)
-VALUES (:cd_name,
-        FALSE);
+INSERT INTO curriculum_department (
+    id,
+    cd_name,
+    is_deleted,
+    created_at,
+    updated_at
+) VALUES (
+             :id,
+             :cdName,
+             :isDeleted,
+             :createdAt,
+             :updatedAt
+         );

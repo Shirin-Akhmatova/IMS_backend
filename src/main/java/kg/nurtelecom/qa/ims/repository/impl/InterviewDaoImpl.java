@@ -5,8 +5,6 @@ import kg.nurtelecom.qa.ims.model.Interview;
 import kg.nurtelecom.qa.ims.repository.InterviewDao;
 import kg.nurtelecom.qa.ims.util.SqlLoader;
 import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
@@ -81,8 +79,8 @@ public class InterviewDaoImpl implements InterviewDao {
                 .param("isDeleted", false)
                 .param("createdAt", now)
                 .param("updatedAt", now)
-                .param("candidateId", interview.getCandidate().getId())
-                .param("appointmentId", interview.getAppointmentInterview().getId())
+                .param("candidateId", interview.getCandidateId())
+                .param("appointmentId", interview.getAppointmentInterviewId())
                 .update();
 
 

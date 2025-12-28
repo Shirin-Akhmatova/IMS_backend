@@ -6,6 +6,7 @@ import kg.nurtelecom.qa.ims.util.SqlLoader;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -30,7 +31,7 @@ public class TypeOfLessonDaoImpl implements TypeOfLessonDao {
     }
 
     @Override
-    public Optional<TypeOfLesson> findById(UUID id) {  // UUID вместо Long
+    public Optional<TypeOfLesson> findById(UUID id) {
         String sql = sqlLoader.load("sql/type_of_lesson/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
@@ -41,32 +42,56 @@ public class TypeOfLessonDaoImpl implements TypeOfLessonDao {
     @Override
     public TypeOfLesson save(TypeOfLesson type) {
         String sql = sqlLoader.load("sql/type_of_lesson/save.sql");
-        return jdbcClient.sql(sql)
+
+        LocalDateTime now = LocalDateTime.now();
+        UUID id = UUID.randomUUID();
+
+        jdbcClient.sql(sql)
+                .param("id", id)
                 .param("lessonName", type.getLessonName())
-                .query(TypeOfLesson.class)
-                .single();
+                .param("isDeleted", false)
+                .param("createdAt", now)
+                .param("updatedAt", now)
+                .update();
+
+        type.setId(id);
+        type.setCreatedAt(now);
+        type.setUpdatedAt(now);
+        type.setDeleted(false);
+
+        return type;
     }
 
     @Override
-    public void update(UUID id, TypeOfLesson type) {
+    public TypeOfLesson update(UUID id, TypeOfLesson type) {
         String sql = sqlLoader.load("sql/type_of_lesson/update.sql");
-        int updated = jdbcClient.sql(sql)
-                .param("id", id)
+        LocalDateTime now = LocalDateTime.now();
+
+        int rowsAffected = jdbcClient.sql(sql)
                 .param("lessonName", type.getLessonName())
-                .param("isDeleted", type.getDeleted())
+                .param("updatedAt", now)
+                .param("id", id)
                 .update();
-        if (updated == 0) {
+
+        if (rowsAffected == 0) {
             throw new RuntimeException("Type of lesson not found with id: " + id);
         }
+
+        type.setId(id);
+        type.setUpdatedAt(now);
+        return type;
     }
 
     @Override
     public void delete(UUID id) {
         String sql = sqlLoader.load("sql/type_of_lesson/delete_by_id.sql");
-        int deleted = jdbcClient.sql(sql)
+
+        int rowsAffected = jdbcClient.sql(sql)
+                .param("updatedAt", LocalDateTime.now())
                 .param("id", id)
                 .update();
-        if (deleted == 0) {
+
+        if (rowsAffected == 0) {
             throw new RuntimeException("Type of lesson not found with id: " + id);
         }
     }

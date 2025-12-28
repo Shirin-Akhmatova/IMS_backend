@@ -16,6 +16,6 @@ public interface InternTeamDao {
 
     InternTeam update(InternTeam team);
 
-    void delete(UUID id);
+    boolean delete(UUID id);
 }
 

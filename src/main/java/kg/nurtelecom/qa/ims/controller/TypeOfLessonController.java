@@ -1,8 +1,11 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.TypeOfLessonRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.TypeOfLessonResponseDto;
 import kg.nurtelecom.qa.ims.service.TypeOfLessonService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,30 +23,36 @@ public class TypeOfLessonController {
     }
 
     @GetMapping
-    public ResponseEntity<List<TypeOfLessonResponseDto>> getAll() {
-        return ResponseEntity.ok(typeOfLessonService.getAll());
+    public ResponseEntity<ApiResponse<List<TypeOfLessonResponseDto>>> getAll() {
+        List<TypeOfLessonResponseDto> data = typeOfLessonService.getAll();
+        return ResponseEntity.ok(new ApiResponse<>("Success", data));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TypeOfLessonResponseDto> getById(@PathVariable UUID id) {
-        return ResponseEntity.ok(typeOfLessonService.getById(id));
+    public ResponseEntity<ApiResponse<TypeOfLessonResponseDto>> getById(@PathVariable UUID id) {
+        TypeOfLessonResponseDto data = typeOfLessonService.getById(id);
+        return ResponseEntity.ok(new ApiResponse<>("Success", data));
     }
 
     @PostMapping
-    public ResponseEntity<TypeOfLessonResponseDto> create(@RequestBody TypeOfLessonRequestDto request) {
-        return ResponseEntity.ok(typeOfLessonService.create(request));
+    public ResponseEntity<ApiResponse<TypeOfLessonResponseDto>> create(
+            @Valid @RequestBody TypeOfLessonRequestDto request) {
+        TypeOfLessonResponseDto data = typeOfLessonService.create(request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponse<>("Type of lesson created successfully", data));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TypeOfLessonResponseDto> update(
+    public ResponseEntity<ApiResponse<TypeOfLessonResponseDto>> update(
             @PathVariable UUID id,
-            @RequestBody TypeOfLessonRequestDto request) {
-        return ResponseEntity.ok(typeOfLessonService.update(id, request));
+            @Valid @RequestBody TypeOfLessonRequestDto request) {
+        TypeOfLessonResponseDto data = typeOfLessonService.update(id, request);
+        return ResponseEntity.ok(new ApiResponse<>("Type of lesson updated successfully", data));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID id) {
         typeOfLessonService.delete(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(new ApiResponse<>("Type of lesson deleted successfully"));
     }
 }

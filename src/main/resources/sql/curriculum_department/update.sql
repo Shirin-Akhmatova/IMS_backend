@@ -1,6 +1,5 @@
 UPDATE curriculum_department
-SET cd_name = :cd_name,
-    updated_at = NOW(),
-    is_deleted = :is_deleted
+SET cd_name = :cdName,
+    updated_at = :updatedAt
 WHERE id = :id
-AND is_deleted = FALSE;
+  AND is_deleted = FALSE;

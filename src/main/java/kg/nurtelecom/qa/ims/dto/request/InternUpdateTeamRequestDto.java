@@ -4,5 +4,6 @@ import jakarta.validation.constraints.NotNull;
 import java.util.UUID;
 
 public record InternUpdateTeamRequestDto(
-        @NotNull UUID teamId
+        @NotNull(message = "teamId is required")
+        UUID teamId
 ) {}
