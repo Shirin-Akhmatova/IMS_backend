@@ -55,7 +55,8 @@ public class SelectionTestServiceImpl implements SelectionTestService {
 
         SelectionTest saved = selectionTestDao.insert(SelectionTestMapper.toEntity(dto));
 
-        log.info("[SelectionTestService] action=create - success, id={}, candidateId={}", saved.getId(), saved.getCandidateId());
+        log.info("[SelectionTestService] action=create - success, id={}, candidateId={}",
+                saved.getId(), saved.getCandidateId());
         return SelectionTestMapper.toDto(saved);
     }
 
@@ -80,9 +81,7 @@ public class SelectionTestServiceImpl implements SelectionTestService {
     @Override
     public void delete(UUID id) {
         log.info("[SelectionTestService] action=delete - start, id={}", id);
-
         selectionTestDao.delete(id);
-
         log.info("[SelectionTestService] action=delete - success, id={}", id);
     }
 }

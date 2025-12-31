@@ -3,6 +3,8 @@ package kg.nurtelecom.qa.ims.repository.impl;
 import kg.nurtelecom.qa.ims.model.SelectionTest;
 import kg.nurtelecom.qa.ims.repository.SelectionTestDao;
 import kg.nurtelecom.qa.ims.util.SqlLoader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -15,6 +17,8 @@ import java.util.UUID;
 
 @Repository
 public class SelectionTestDaoImpl implements SelectionTestDao {
+
+    private static final Logger log = LoggerFactory.getLogger(SelectionTestDaoImpl.class);
 
     private final JdbcTemplate jdbcTemplate;
     private final SqlLoader sqlLoader;
@@ -54,28 +58,30 @@ public class SelectionTestDaoImpl implements SelectionTestDao {
         return st;
     };
 
-
     @Override
     public List<SelectionTest> findAll() {
+        log.debug("[SelectionTestDao] action=findAll - executing SQL");
         String sql = sqlLoader.load("sql/selection_test/find_all.sql");
         return jdbcTemplate.query(sql, rowMapper);
     }
 
     @Override
     public Optional<SelectionTest> findById(UUID id) {
+        log.debug("[SelectionTestDao] action=findById - executing SQL, id={}", id);
         String sql = sqlLoader.load("sql/selection_test/find_by_id.sql");
         return jdbcTemplate.query(sql, rowMapper, id).stream().findFirst();
     }
 
     @Override
     public SelectionTest insert(SelectionTest selectionTest) {
+        log.debug("[SelectionTestDao] action=insert - executing SQL, candidateId={}", selectionTest.getCandidateId());
         String sql = sqlLoader.load("sql/selection_test/insert.sql");
         return jdbcTemplate.queryForObject(
                 sql,
                 rowMapper,
                 selectionTest.getStartTest() != null ? Timestamp.valueOf(selectionTest.getStartTest()) : null,
                 selectionTest.getEndTest() != null ? Timestamp.valueOf(selectionTest.getEndTest()) : null,
-                selectionTest.getDurationTest(), // в SQL будет ?::interval
+                selectionTest.getDurationTest(),
                 selectionTest.getScores(),
                 selectionTest.getPassedTest() != null ? selectionTest.getPassedTest() : false,
                 selectionTest.getDeleted() != null ? selectionTest.getDeleted() : false,
@@ -85,6 +91,7 @@ public class SelectionTestDaoImpl implements SelectionTestDao {
 
     @Override
     public SelectionTest update(UUID id, SelectionTest selectionTest) {
+        log.debug("[SelectionTestDao] action=update - executing SQL, id={}, candidateId={}", id, selectionTest.getCandidateId());
         String sql = sqlLoader.load("sql/selection_test/update.sql");
         return jdbcTemplate.queryForObject(
                 sql,
@@ -102,6 +109,7 @@ public class SelectionTestDaoImpl implements SelectionTestDao {
 
     @Override
     public void delete(UUID id) {
+        log.debug("[SelectionTestDao] action=delete - executing SQL, id={}", id);
         String sql = sqlLoader.load("sql/selection_test/delete.sql");
         jdbcTemplate.update(sql, id);
     }
