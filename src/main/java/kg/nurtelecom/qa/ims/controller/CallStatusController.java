@@ -1,13 +1,11 @@
 package kg.nurtelecom.qa.ims.controller;
 
 
+import kg.nurtelecom.qa.ims.dto.request.CallStatusRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.CallStatusResponseDto;
 import kg.nurtelecom.qa.ims.service.CallStatusService;
 import kg.nurtelecom.qa.ims.service.impl.CallStatusServiceImpl;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -30,5 +28,10 @@ public class CallStatusController {
     @GetMapping("/{id}")
     public CallStatusResponseDto getById(@PathVariable UUID id) {
         return callStatusService.getById(id);
+    }
+
+    @PostMapping
+    public CallStatusResponseDto create(@RequestBody CallStatusRequestDto callStatusRequestDto) {
+        return callStatusService.create(callStatusRequestDto);
     }
 }

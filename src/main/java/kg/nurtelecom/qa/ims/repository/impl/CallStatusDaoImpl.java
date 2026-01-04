@@ -6,6 +6,7 @@ import kg.nurtelecom.qa.ims.util.SqlLoader;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -38,5 +39,20 @@ public class CallStatusDaoImpl implements CallStatusDao {
                 .param("id", id)
                 .query(CallStatus.class)
                 .optional();
+    }
+
+    @Override
+    public CallStatus save(CallStatus callStatus) {
+        String sql = sqlLoader.load("sql/call_status/save.sql");
+        jdbcClient
+                .sql(sql)
+                .param("id", callStatus.getId())
+                .param("name", callStatus.getName())
+                .param("isDeleted", callStatus.isDeleted())
+                .param("createdAt", callStatus.getCreatedAt())
+                .param("updatedAt", callStatus.getUpdatedAt())
+                .update();
+
+        return callStatus;
     }
 }
