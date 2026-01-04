@@ -59,4 +59,14 @@ public class CallStatusServiceImpl implements CallStatusService {
         return CallStatusMapper.toDto(callStatus);
 
     }
+
+    @Override
+    public void deleteAll() {
+        callStatusDao.deleteAll();
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+        callStatusDao.deleteById(id);
+    }
 }

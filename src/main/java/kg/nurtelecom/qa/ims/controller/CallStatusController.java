@@ -40,4 +40,14 @@ public class CallStatusController {
         return callStatusService.update(id, callStatusRequestDto);
     }
 
+    @DeleteMapping
+    public void deleteAll() {
+        callStatusService.deleteAll();
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable UUID id) {
+        callStatusService.deleteById(id);
+    }
+
 }
