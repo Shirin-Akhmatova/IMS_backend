@@ -7,6 +7,8 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class CallStatusDaoImpl implements CallStatusDao {
@@ -21,10 +23,20 @@ public class CallStatusDaoImpl implements CallStatusDao {
 
     @Override
     public List<CallStatus> findAll() {
-        String sql = sqlLoader.load("sql/call_Status/find_all.sql");
+        String sql = sqlLoader.load("sql/call_status/find_all.sql");
         return jdbcClient
                 .sql(sql)
                 .query(CallStatus.class)
                 .list();
+    }
+
+    @Override
+    public Optional<CallStatus> findById(UUID id) {
+        String sql = sqlLoader.load("sql/call_status/find_by_id.sql");
+        return jdbcClient
+                .sql(sql)
+                .param("id", id)
+                .query(CallStatus.class)
+                .optional();
     }
 }
