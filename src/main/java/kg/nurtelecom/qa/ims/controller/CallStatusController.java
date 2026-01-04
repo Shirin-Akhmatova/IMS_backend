@@ -34,4 +34,10 @@ public class CallStatusController {
     public CallStatusResponseDto create(@RequestBody CallStatusRequestDto callStatusRequestDto) {
         return callStatusService.create(callStatusRequestDto);
     }
+
+    @PutMapping("/{id}")
+    public CallStatusResponseDto update(@PathVariable UUID id, @RequestBody CallStatusRequestDto callStatusRequestDto) {
+        return callStatusService.update(id, callStatusRequestDto);
+    }
+
 }

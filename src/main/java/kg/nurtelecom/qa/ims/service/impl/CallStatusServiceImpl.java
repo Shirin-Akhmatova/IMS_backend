@@ -47,4 +47,16 @@ public class CallStatusServiceImpl implements CallStatusService {
         callStatusDao.save(callStatus);
         return CallStatusMapper.toDto(callStatus);
     }
+
+    @Override
+    public CallStatusResponseDto update(UUID id, CallStatusRequestDto requestDto) {
+        CallStatus callStatus = callStatusDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Call Status not found with id: " + id));
+        callStatus.setName(requestDto.name());
+        callStatus.setUpdatedAt(LocalDateTime.now());
+        callStatus.setDeleted(false);
+        callStatusDao.update(callStatus);
+        return CallStatusMapper.toDto(callStatus);
+
+    }
 }

@@ -12,4 +12,6 @@ public interface CallStatusDao {
     Optional<CallStatus> findById(UUID id);
 
     CallStatus save(CallStatus callStatus);
+
+    CallStatus update(CallStatus callStatus);
 }
