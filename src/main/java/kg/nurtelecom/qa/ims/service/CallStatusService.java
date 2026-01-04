@@ -14,4 +14,8 @@ public interface CallStatusService {
     CallStatusResponseDto create(CallStatusRequestDto callStatusRequestDto);
 
     CallStatusResponseDto update(UUID id, CallStatusRequestDto requestDto);
+
+    void deleteAll();
+
+    void deleteById(UUID id);
 }

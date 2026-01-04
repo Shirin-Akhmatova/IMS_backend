@@ -14,4 +14,8 @@ public interface CallStatusDao {
     CallStatus save(CallStatus callStatus);
 
     CallStatus update(CallStatus callStatus);
+
+    void deleteAll();
+
+    void deleteById(UUID id);
 }
