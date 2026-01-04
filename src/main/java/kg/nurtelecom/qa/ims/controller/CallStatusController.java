@@ -1,6 +1,7 @@
 package kg.nurtelecom.qa.ims.controller;
 
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.CallStatusRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.CallStatusResponseDto;
@@ -39,7 +40,7 @@ public class CallStatusController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<CallStatusResponseDto>> create(@RequestBody CallStatusRequestDto callStatusRequestDto) {
+    public ResponseEntity<ApiResponse<CallStatusResponseDto>> create(@Valid @RequestBody CallStatusRequestDto callStatusRequestDto) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(new ApiResponse("Call status created successfully", callStatusService.create(callStatusRequestDto)));
@@ -47,7 +48,7 @@ public class CallStatusController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<CallStatusResponseDto>> update(@PathVariable UUID id, @RequestBody CallStatusRequestDto callStatusRequestDto) {
+    public ResponseEntity<ApiResponse<CallStatusResponseDto>> update(@PathVariable UUID id, @Valid @RequestBody CallStatusRequestDto callStatusRequestDto) {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(new ApiResponse<>("Call status updated successfully", callStatusService.update(id, callStatusRequestDto)));
