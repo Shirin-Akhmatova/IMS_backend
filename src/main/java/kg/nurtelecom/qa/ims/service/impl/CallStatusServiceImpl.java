@@ -9,6 +9,7 @@ import kg.nurtelecom.qa.ims.service.CallStatusService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class CallStatusServiceImpl implements CallStatusService {
@@ -23,5 +24,13 @@ public class CallStatusServiceImpl implements CallStatusService {
     public List<CallStatusResponseDto> getAll() {
         List<CallStatus> CallStatuses = callStatusDao.findAll();
         return CallStatusMapper.toDtoList(CallStatuses);
+    }
+
+    @Override
+    public CallStatusResponseDto getById(UUID id) {
+        CallStatus callStatus = callStatusDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Call Status not found with id: " + id));
+
+        return CallStatusMapper.toDto(callStatus);
     }
 }
