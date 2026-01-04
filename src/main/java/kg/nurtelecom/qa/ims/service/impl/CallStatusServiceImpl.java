@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.service.impl;
 
+import kg.nurtelecom.qa.ims.dto.request.CallStatusRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.CallStatusResponseDto;
 import kg.nurtelecom.qa.ims.mapper.CallStatusMapper;
 import kg.nurtelecom.qa.ims.model.CallStatus;
@@ -8,6 +9,7 @@ import kg.nurtelecom.qa.ims.repository.CandidateDao;
 import kg.nurtelecom.qa.ims.service.CallStatusService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -31,6 +33,18 @@ public class CallStatusServiceImpl implements CallStatusService {
         CallStatus callStatus = callStatusDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Call Status not found with id: " + id));
 
+        return CallStatusMapper.toDto(callStatus);
+    }
+
+    @Override
+    public CallStatusResponseDto create(CallStatusRequestDto requestDto) {
+        CallStatus callStatus = CallStatusMapper.toEntity(requestDto);
+        callStatus.setId(UUID.randomUUID());
+        callStatus.setCreatedAt(LocalDateTime.now());
+        callStatus.setUpdatedAt(LocalDateTime.now());
+        callStatus.setDeleted(false);
+
+        callStatusDao.save(callStatus);
         return CallStatusMapper.toDto(callStatus);
     }
 }

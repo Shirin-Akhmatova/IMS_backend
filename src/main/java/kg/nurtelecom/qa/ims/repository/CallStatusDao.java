@@ -10,4 +10,6 @@ public interface CallStatusDao {
     List<CallStatus> findAll();
 
     Optional<CallStatus> findById(UUID id);
+
+    CallStatus save(CallStatus callStatus);
 }
