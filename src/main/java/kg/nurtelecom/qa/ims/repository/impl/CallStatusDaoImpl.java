@@ -55,4 +55,18 @@ public class CallStatusDaoImpl implements CallStatusDao {
 
         return callStatus;
     }
+
+
+    @Override
+    public CallStatus update(CallStatus callStatus) {
+        String sql = sqlLoader.load("sql/call_status/update.sql");
+        jdbcClient
+                .sql(sql)
+                .param("id", callStatus.getId())
+                .param("name", callStatus.getName())
+                .param("isDeleted", callStatus.isDeleted())
+                .param("updatedAt", callStatus.getUpdatedAt())
+                .update();
+        return callStatus;
+    }
 }

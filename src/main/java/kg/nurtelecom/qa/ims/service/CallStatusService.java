@@ -12,4 +12,6 @@ public interface CallStatusService {
     CallStatusResponseDto getById(UUID id);
 
     CallStatusResponseDto create(CallStatusRequestDto callStatusRequestDto);
+
+    CallStatusResponseDto update(UUID id, CallStatusRequestDto requestDto);
 }
