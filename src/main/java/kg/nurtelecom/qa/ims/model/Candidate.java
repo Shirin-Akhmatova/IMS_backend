@@ -28,9 +28,9 @@ public class Candidate {
     private boolean isDeleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private UUID departmentId;
+    private Department department;
 
-    public Candidate(UUID id, String surname, String name, String patronymic, int age, String phoneNumber, String loginTelegram, String email, String city, String citizenship, boolean isStudent, String university, String specialization, String itExperience, String placeOfWork, String internInformation, String reasonOfChoice, String findOutAbout, String knowledgeOfLanguages, String githubUrl, String itExpDepartment, boolean isDeleted, LocalDateTime createAt, LocalDateTime updatedAt, UUID departmentId) {
+    public Candidate(UUID id, String surname, String name, String patronymic, int age, String phoneNumber, String loginTelegram, String email, String city, String citizenship, boolean isStudent, String university, String specialization, String itExperience, String placeOfWork, String internInformation, String reasonOfChoice, String findOutAbout, String knowledgeOfLanguages, String githubUrl, String itExpDepartment, boolean isDeleted, LocalDateTime createAt, LocalDateTime updatedAt, Department department) {
         this.id = id;
         this.surname = surname;
         this.name = name;
@@ -55,7 +55,7 @@ public class Candidate {
         this.isDeleted = isDeleted;
         this.createdAt = createAt;
         this.updatedAt = updatedAt;
-        this.departmentId = departmentId;
+        this.department = department;
     }
 
     public Candidate() {
@@ -253,11 +253,10 @@ public class Candidate {
         this.updatedAt = updatedAt;
     }
 
-    public UUID getDepartmentId() {
-        return departmentId;
+    public Department getDepartment() {
+        return department;
     }
 
-    public void setDepartmentId(UUID departmentId) {
-        this.departmentId = departmentId;
+    public void setDepartment(Department department) { this.department = department;
     }
 }

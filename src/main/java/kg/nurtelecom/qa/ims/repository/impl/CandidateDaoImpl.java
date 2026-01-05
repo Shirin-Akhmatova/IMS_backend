@@ -53,7 +53,9 @@ public class CandidateDaoImpl implements CandidateDao {
                 .param("patronymic", candidate.getPatronymic())
                 .param("age", candidate.getAge())
                 .param("phone_number", candidate.getPhoneNumber())
+                .param("login_telegram", candidate.getLoginTelegram())
                 .param("email", candidate.getEmail())
+                .param("city", candidate.getCity())
                 .param("citizenship", candidate.getCitizenship())
                 .param("is_student", candidate.isStudent())
                 .param("university", candidate.getUniversity())
@@ -66,6 +68,9 @@ public class CandidateDaoImpl implements CandidateDao {
                 .param("knowledge_of_languages", candidate.getKnowledgeOfLanguages())
                 .param("github_url", candidate.getGithubUrl())
                 .param("it_exp_department", candidate.getItExpDepartment())
+                .param("created_at", candidate.getCreatedAt())
+                .param("updated_at", candidate.getUpdatedAt())
+                .param("department_id", candidate.getDepartment().getId())
                 .update();
 
         return candidate;
@@ -98,7 +103,8 @@ public class CandidateDaoImpl implements CandidateDao {
                 .param("knowledge_of_languages", candidate.getKnowledgeOfLanguages())
                 .param("github_url", candidate.getGithubUrl())
                 .param("it_exp_department", candidate.getItExpDepartment())
-                .param("department_id", candidate.getDepartmentId())
+                .param("updated_at", candidate.getUpdatedAt())
+                .param("department_id", candidate.getDepartment().getId())
                 .update();
 
         return candidate;

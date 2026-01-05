@@ -4,7 +4,9 @@ import kg.nurtelecom.qa.ims.dto.response.CandidateResponseDto;
 import kg.nurtelecom.qa.ims.dto.request.CandidateRequestDto;
 import kg.nurtelecom.qa.ims.mapper.CandidateMapper;
 import kg.nurtelecom.qa.ims.model.Candidate;
+import kg.nurtelecom.qa.ims.model.Department;
 import kg.nurtelecom.qa.ims.repository.CandidateDao;
+import kg.nurtelecom.qa.ims.repository.DepartmentDao;
 import kg.nurtelecom.qa.ims.service.CandidateService;
 import org.springframework.stereotype.Service;
 
@@ -16,9 +18,11 @@ import java.util.UUID;
 public class CandidateServiceImpl implements CandidateService {
 
     private final CandidateDao candidateDao;
+    private final DepartmentDao departmentDao;
 
-    public CandidateServiceImpl( CandidateDao candidateDao) {
+    public CandidateServiceImpl( CandidateDao candidateDao, DepartmentDao departmentDao) {
         this.candidateDao = candidateDao;
+        this.departmentDao = departmentDao;
     }
 
     @Override
@@ -39,11 +43,13 @@ public class CandidateServiceImpl implements CandidateService {
 
 
     @Override
-    public CandidateResponseDto create(CandidateRequestDto requestDto) {
+    public CandidateResponseDto create(CandidateRequestDto dto) {
 
-        Candidate candidate = CandidateMapper.fromRequestDto(requestDto);
+        Candidate candidate = CandidateMapper.toEntity(dto);
 
-        candidate.setId(UUID.randomUUID());
+        Department department = departmentDao.findById(dto.departmentId())
+                        .orElseThrow(() -> new RuntimeException("Department not found" +  dto.departmentId()));
+        candidate.setDepartment(department);
         candidate.setCreatedAt(LocalDateTime.now());
         candidate.setUpdatedAt(LocalDateTime.now());
         candidate.setDeleted(false);
@@ -59,7 +65,7 @@ public class CandidateServiceImpl implements CandidateService {
         Candidate candidate = candidateDao.findById(id)
                 .orElseThrow(() -> new RuntimeException("Candidate not found"));
 
-        CandidateMapper.fromRequestDto(requestDto, candidate);
+        CandidateMapper.updateEntityFromRequest(requestDto, candidate);
         candidate.setUpdatedAt(LocalDateTime.now());
 
         Candidate updated = candidateDao.update(candidate);

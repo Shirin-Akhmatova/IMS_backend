@@ -1,5 +1,7 @@
 package kg.nurtelecom.qa.ims.dto.response;
 
+import kg.nurtelecom.qa.ims.model.Department;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -27,6 +29,6 @@ public record CandidateResponseDto(
         String itExpDepartment,
         LocalDateTime createdAt,
         LocalDateTime updatedAt,
-        UUID departmentId
+        DepartmentResponseDto department
 ) {
 }
