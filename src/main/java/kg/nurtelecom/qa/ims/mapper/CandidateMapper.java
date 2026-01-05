@@ -43,12 +43,12 @@ public class CandidateMapper {
                 candidate.getItExpDepartment(),
                 candidate.getCreatedAt(),
                 candidate.getUpdatedAt(),
-                candidate.getDepartmentId()
+                DepartmentMapper.toDto(candidate.getDepartment())
 
         );
     }
 
-    public static Candidate fromRequestDto(CandidateRequestDto dto) {
+    public static Candidate toEntity(CandidateRequestDto dto) {
         Candidate candidate = new Candidate();
         candidate.setSurname(dto.surname());
         candidate.setName(dto.name());
@@ -70,11 +70,10 @@ public class CandidateMapper {
         candidate.setKnowledgeOfLanguages(dto.knowledgeOfLanguages());
         candidate.setGithubUrl(dto.githubUrl());
         candidate.setItExpDepartment(dto.itExpDepartment());
-        candidate.setDepartmentId(dto.departmentId());
         return candidate;
     }
 
-    public static void fromRequestDto(CandidateRequestDto dto, Candidate candidate) {
+    public static Candidate updateEntityFromRequest(CandidateRequestDto dto, Candidate candidate) {
         candidate.setSurname(dto.surname());
         candidate.setName(dto.name());
         candidate.setPatronymic(dto.patronymic());
@@ -95,7 +94,7 @@ public class CandidateMapper {
         candidate.setKnowledgeOfLanguages(dto.knowledgeOfLanguages());
         candidate.setGithubUrl(dto.githubUrl());
         candidate.setItExpDepartment(dto.itExpDepartment());
-        candidate.setDepartmentId(dto.departmentId());
+        return candidate;
     }
 
 }
