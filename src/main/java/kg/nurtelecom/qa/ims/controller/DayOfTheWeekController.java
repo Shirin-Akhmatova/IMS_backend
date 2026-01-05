@@ -1,8 +1,12 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.DayOfTheWeekRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.DayOfTheWeekResponseDto;
 import kg.nurtelecom.qa.ims.service.DayOfTheWeekService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,32 +23,32 @@ public class DayOfTheWeekController {
     }
 
     @GetMapping
-    public List<DayOfTheWeekResponseDto> getAll() {
-        return dayOfTheWeekService.getAllDaysOfTheWeek();
+    public ResponseEntity<ApiResponse<List<DayOfTheWeekResponseDto>>> getAll() {
+        return ResponseEntity.ok(dayOfTheWeekService.getAllDaysOfTheWeek());
     }
 
     @GetMapping("/{id}")
-    public DayOfTheWeekResponseDto get(@PathVariable UUID id) {
-        return dayOfTheWeekService.getDayOfTheWeekById(id);
+    public ResponseEntity<ApiResponse<DayOfTheWeekResponseDto>> getById(@PathVariable UUID id) {
+        return ResponseEntity.ok(dayOfTheWeekService.getDayOfTheWeekById(id));
     }
 
     @PostMapping
-    public DayOfTheWeekResponseDto create(@RequestBody DayOfTheWeekRequestDto dto) {
-        return dayOfTheWeekService.createDayOfTheWeek(dto);
+    public ResponseEntity<ApiResponse<DayOfTheWeekResponseDto>> create(@Valid @RequestBody DayOfTheWeekRequestDto dto) {
+        return new ResponseEntity<>(dayOfTheWeekService.createDayOfTheWeek(dto), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public DayOfTheWeekResponseDto update(@PathVariable UUID id, @RequestBody DayOfTheWeekRequestDto dto) {
-        return dayOfTheWeekService.updateDayOfTheWeek(id, dto);
+    public ResponseEntity<ApiResponse<DayOfTheWeekResponseDto>> update(@PathVariable UUID id, @RequestBody DayOfTheWeekRequestDto dto) {
+        return ResponseEntity.ok(dayOfTheWeekService.updateDayOfTheWeek(id, dto));
     }
 
     @DeleteMapping
-    public void deleteAll() {
-        dayOfTheWeekService.deleteAllDaysOfTheWeek();
+    public ResponseEntity<ApiResponse<Void>> deleteAll() {
+        return ResponseEntity.ok(dayOfTheWeekService.deleteAllDaysOfTheWeek());
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable UUID id) {
-        dayOfTheWeekService.deleteDayOfTheWeek(id);
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID id) {
+        return ResponseEntity.ok(dayOfTheWeekService.deleteDayOfTheWeek(id));
     }
 }

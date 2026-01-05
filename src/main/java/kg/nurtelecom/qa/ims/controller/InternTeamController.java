@@ -1,11 +1,13 @@
 package kg.nurtelecom.qa.ims.controller;
 
-import kg.nurtelecom.qa.ims.dto.response.TeamResponse;
-import kg.nurtelecom.qa.ims.dto.response.InternResponse;
+import kg.nurtelecom.qa.ims.dto.request.InternTeamRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.InternTeamResponseDto;
 import kg.nurtelecom.qa.ims.service.InternTeamService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/teams")
@@ -17,22 +19,29 @@ public class InternTeamController {
         this.service = service;
     }
 
-    // Получить список всех команд
     @GetMapping
-    public List<TeamResponse> getAllTeams() {
-        return service.getAllTeams();
+    public List<InternTeamResponseDto> get() {
+        return service.get();
     }
 
-    // Получить всех интернов в команде
-    @GetMapping("/{teamId}/interns")
-    public List<InternResponse> getInternsInTeam(@PathVariable Long teamId) {
-        return service.getInternsByTeam(teamId);
+    @GetMapping("/{id}")
+    public InternTeamResponseDto getById(@PathVariable UUID id) {
+        return service.getById(id);
     }
 
-    // Назначить интерна в команду
-    @PostMapping("/{teamId}/interns/{internId}")
-    public void assignInternToTeam(@PathVariable Long teamId,
-                                   @PathVariable Long internId) {
-        service.assignInternToTeam(internId, teamId);
+    @PostMapping
+    public InternTeamResponseDto create(@Valid @RequestBody InternTeamRequestDto dto) {
+        return service.create(dto);
+    }
+
+    @PutMapping("/{id}")
+    public InternTeamResponseDto update(@PathVariable UUID id,
+                                        @Valid @RequestBody InternTeamRequestDto dto) {
+        return service.update(id, dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable UUID id) {
+        service.delete(id);
     }
 }

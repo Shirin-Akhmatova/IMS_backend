@@ -6,6 +6,7 @@ import kg.nurtelecom.qa.ims.util.SqlLoader;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -23,15 +24,15 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     @Override
     public List<CurriculumDepartment> findAll() {
-        String sql = sqlLoader.load("sql.curriculum_department/find_all.sql");
+        String sql = sqlLoader.load("sql/curriculum_department/find_all.sql");
         return jdbcClient.sql(sql)
                 .query(CurriculumDepartment.class)
                 .list();
     }
 
     @Override
-    public Optional<CurriculumDepartment> findById(UUID id) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.curriculum_department/find_by_id.sql");
+    public Optional<CurriculumDepartment> findById(UUID id) {
+        String sql = sqlLoader.load("sql/curriculum_department/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
                 .query(CurriculumDepartment.class)
@@ -40,40 +41,64 @@ public class CurriculumDepartmentDaoImpl implements CurriculumDepartmentDao {
 
     @Override
     public CurriculumDepartment save(CurriculumDepartment department) {
-        String sql = sqlLoader.load("sql.curriculum_department/save.sql");
-        return jdbcClient.sql(sql)
+        String sql = sqlLoader.load("sql/curriculum_department/save.sql");
+
+        LocalDateTime now = LocalDateTime.now();
+        UUID id = UUID.randomUUID();
+
+        jdbcClient.sql(sql)
+                .param("id", id)
                 .param("cdName", department.getCdName())
-                .query(CurriculumDepartment.class)
-                .single();
+                .param("isDeleted", false)
+                .param("createdAt", now)
+                .param("updatedAt", now)
+                .update();
+
+        department.setId(id);
+        department.setCreatedAt(now);
+        department.setUpdatedAt(now);
+        department.setDeleted(false);
+
+        return department;
     }
 
     @Override
-    public void update(UUID id, CurriculumDepartment department) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.curriculum_department/update.sql");
-        int updated = jdbcClient.sql(sql)
-                .param("id", id)
+    public CurriculumDepartment update(UUID id, CurriculumDepartment department) {
+        String sql = sqlLoader.load("sql/curriculum_department/update.sql");
+        LocalDateTime now = LocalDateTime.now();
+
+        int rowsAffected = jdbcClient.sql(sql)
                 .param("cdName", department.getCdName())
-                .param("isDeleted", department.getDeleted())
+                .param("updatedAt", now)
+                .param("id", id)
                 .update();
-        if (updated == 0) {
+
+        if (rowsAffected == 0) {
             throw new RuntimeException("Curriculum department not found with id: " + id);
         }
+
+        department.setId(id);
+        department.setUpdatedAt(now);
+        return department;
     }
 
     @Override
-    public void delete(UUID id) {  // UUID вместо Long
-        String sql = sqlLoader.load("sql.curriculum_department/delete_by_id.sql");
-        int deleted = jdbcClient.sql(sql)
+    public void delete(UUID id) {
+        String sql = sqlLoader.load("sql/curriculum_department/delete_by_id.sql");
+
+        int rowsAffected = jdbcClient.sql(sql)
+                .param("updatedAt", LocalDateTime.now())
                 .param("id", id)
                 .update();
-        if (deleted == 0) {
+
+        if (rowsAffected == 0) {
             throw new RuntimeException("Curriculum department not found with id: " + id);
         }
     }
 
     @Override
     public void deleteAll() {
-        String sql = sqlLoader.load("sql.curriculum_department/delete_all.sql");
+        String sql = sqlLoader.load("sql/curriculum_department/delete_all.sql");
         jdbcClient.sql(sql).update();
     }
 }

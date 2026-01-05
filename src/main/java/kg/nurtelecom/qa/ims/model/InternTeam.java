@@ -1,51 +1,65 @@
 package kg.nurtelecom.qa.ims.model;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class InternTeam {
 
-    private Long id;
+    private UUID id;
     private String name;
-    private Boolean deleted;
+    private boolean isDeleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public InternTeam() {}
+    public InternTeam() {
+    }
 
-    public Long getId() {
+    public InternTeam(UUID id,
+                      String name,
+                      boolean isDeleted,
+                      LocalDateTime createdAt,
+                      LocalDateTime updatedAt) {
+        this.id = id;
+        this.name = name;
+        this.isDeleted = isDeleted;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+
+    public UUID getId() {
         return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
     }
 
     public String getName() {
         return name;
     }
 
-    public Boolean getDeleted() {
-        return deleted;
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public boolean isDeleted() {
+        return isDeleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        isDeleted = deleted;
     }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setDeleted(Boolean deleted) {
-        this.deleted = deleted;
-    }
-
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
     }
 
     public void setUpdatedAt(LocalDateTime updatedAt) {

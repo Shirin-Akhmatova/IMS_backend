@@ -24,18 +24,10 @@ public class InterviewRowMapper implements RowMapper<Interview> {
         interview.setUpdatedAt(resultSet.getTimestamp("updated_at").toLocalDateTime());
 
         if(resultSet.getObject("candidate_id") != null){
-            Candidate candidate = new Candidate();
-            candidate.setId(resultSet.getObject("id", UUID.class));
-            candidate.setName(resultSet.getString("candidate_name"));
-            //другие поля Candidate если нужно
-            interview.setCandidate(candidate);
+            interview.setCandidateId(resultSet.getObject("candidate_id", UUID.class));
         }
-
         if(resultSet.getObject("appointment_interview_id") != null){
-            AppointmentInterview appointmentInterview = new AppointmentInterview();
-            appointmentInterview.setId(resultSet.getObject("id", UUID.class));
-            //другие поля Candidate если нужно
-            interview.setAppointmentInterview(appointmentInterview);
+            interview.setAppointmentInterviewId(resultSet.getObject("appointment_interview_id", UUID.class));
         }
 
         return interview;

@@ -1,13 +1,3 @@
-SELECT
-    id,
-    first_name,
-    last_name,
-    username,
-    password,
-    is_active,
-    is_deleted,
-    created_at,
-    updated_at,
-    role_id
-FROM users
-WHERE id = :id AND is_deleted = false
+SELECT * FROM users
+WHERE id = :id
+AND is_deleted = false

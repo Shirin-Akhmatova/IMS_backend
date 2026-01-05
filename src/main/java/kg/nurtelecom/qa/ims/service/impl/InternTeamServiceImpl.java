@@ -1,89 +1,81 @@
 package kg.nurtelecom.qa.ims.service.impl;
 
-import kg.nurtelecom.qa.ims.dto.response.InternResponse;
-import kg.nurtelecom.qa.ims.dto.response.InternHistoryResponse;
-import kg.nurtelecom.qa.ims.dto.response.TeamResponse;
-import kg.nurtelecom.qa.ims.model.Intern;
-import kg.nurtelecom.qa.ims.model.InternTeamHistory;
-import kg.nurtelecom.qa.ims.repository.InternRepository;
-import kg.nurtelecom.qa.ims.repository.InternTeamRepository;
-import kg.nurtelecom.qa.ims.repository.InternTeamHistoryRepository;
+import kg.nurtelecom.qa.ims.dto.request.InternTeamRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.InternTeamResponseDto;
+import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
+import kg.nurtelecom.qa.ims.mapper.InternTeamMapper;
+import kg.nurtelecom.qa.ims.model.InternTeam;
+import kg.nurtelecom.qa.ims.repository.InternTeamDao;
 import kg.nurtelecom.qa.ims.service.InternTeamService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.UUID;
 
 @Service
 public class InternTeamServiceImpl implements InternTeamService {
 
-    private final InternRepository internRepo;
-    private final InternTeamRepository teamRepo;
-    private final InternTeamHistoryRepository historyRepo;
+    private static final Logger log =
+            LoggerFactory.getLogger(InternTeamServiceImpl.class);
 
-    public InternTeamServiceImpl(
-            InternRepository internRepo,
-            InternTeamRepository teamRepo,
-            InternTeamHistoryRepository historyRepo
-    ) {
-        this.internRepo = internRepo;
-        this.teamRepo = teamRepo;
-        this.historyRepo = historyRepo;
+    private final InternTeamDao dao;
+
+    public InternTeamServiceImpl(InternTeamDao dao) {
+        this.dao = dao;
     }
 
     @Override
-    public List<TeamResponse> getAllTeams() {
-        return teamRepo.findAll()
-                .stream()
-                .map(t -> new TeamResponse(t.getId(), t.getName()))
-                .collect(Collectors.toList());
+    public List<InternTeamResponseDto> get() {
+        log.info("[InternTeamService] get");
+        return InternTeamMapper.toDtoList(dao.findAll());
     }
 
     @Override
-    public List<InternResponse> getInternsByTeam(Long teamId) {
-        List<Intern> interns = internRepo.findByCurrentTeamId(teamId);
+    public InternTeamResponseDto getById(UUID id) {
+        log.info("[InternTeamService] getById id={}", id);
 
-        return interns.stream()
-                .map(i -> new InternResponse(
-                        i.getId(),
-                        i.getCurrentScore(),
-                        i.getExcluded(),
-                        i.getBlackList(),
-                        i.getCurrentTeamId()
-                ))
-                .collect(Collectors.toList());
+        InternTeam team = dao.findById(id)
+                .orElseThrow(() ->
+                        new EntityNotFoundException("InternTeam", id));
+
+        return InternTeamMapper.toDto(team);
     }
 
     @Override
-    public void assignInternToTeam(Long internId, Long teamId) {
-        // check intern exists
-        internRepo.findById(internId)
-                .orElseThrow(() -> new IllegalArgumentException("Intern not found: " + internId));
+    @Transactional
+    public InternTeamResponseDto create(InternTeamRequestDto dto) {
+        log.info("[InternTeamService] create name={}", dto.name());
 
-        // check team exists
-        teamRepo.findById(teamId)
-                .orElseThrow(() -> new IllegalArgumentException("Team not found: " + teamId));
+        InternTeam team = new InternTeam();
+        team.setName(dto.name());
 
-        // close previous active history
-        historyRepo.closeActive(internId);
-
-        // update intern team
-        internRepo.updateCurrentTeam(internId, teamId);
-
-        // add new history record
-        historyRepo.insert(internId, teamId);
+        return InternTeamMapper.toDto(dao.save(team));
     }
 
     @Override
-    public List<InternHistoryResponse> getInternHistory(Long internId) {
-        List<InternTeamHistory> history = historyRepo.findByInternId(internId);
+    @Transactional
+    public InternTeamResponseDto update(UUID id, InternTeamRequestDto dto) {
+        log.info("[InternTeamService] update id={} name={}", id, dto.name());
 
-        return history.stream()
-                .map(h -> new InternHistoryResponse(
-                        h.getTeamId(),
-                        h.getStartTime(),
-                        h.getEndTime()
-                ))
-                .collect(Collectors.toList());
+        InternTeam team = dao.findById(id)
+                .orElseThrow(() ->
+                        new EntityNotFoundException("InternTeam", id));
+
+        team.setName(dto.name());
+        return InternTeamMapper.toDto(dao.update(team));
+    }
+
+    @Override
+    @Transactional
+    public void delete(UUID id) {
+        log.info("[InternTeamService] delete id={}", id);
+
+        boolean deleted = dao.delete(id);
+        if (!deleted) {
+            throw new EntityNotFoundException("InternTeam", id);
+        }
     }
 }

@@ -1,20 +1,5 @@
-SELECT
-    i.id,
-    i.note,
-    i.came,
-    i.interview_score,
-    i.is_deleted,
-    i.created_at,
-    i.updated_at,
-    -- Candidate fields
-    c.id as candidate_id,
-    c.full_name as candidate_full_name,
-    c.email as candidate_email,
-    c.phone as candidate_phone,
-    -- AppointmentInterview fields
-    ai.id as appointment_interview_id
-FROM interviews i
-LEFT JOIN candidates c ON i.candidate_id = c.id
-LEFT JOIN appointment_interviews ai ON i.appointment_interview_id = ai.id
-WHERE i.is_deleted = false
-ORDER BY i.created_at DESC;
+SELECT id, note, came, interview_score, is_deleted,
+       created_at, updated_at, candidate_id, appointment_interview_id
+FROM interviews
+WHERE is_deleted = false
+ORDER BY created_at DESC;

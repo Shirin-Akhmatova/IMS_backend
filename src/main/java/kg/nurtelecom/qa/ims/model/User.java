@@ -10,7 +10,7 @@ public class User {
     private String username;
     private String password;
     private boolean active;
-    private boolean isDeleted;
+    private boolean deleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private UUID roleId;
@@ -19,7 +19,7 @@ public class User {
     }
 
     public User(UUID id, String firstName, String lastName, String username, String password,
-                boolean active, boolean isDeleted, LocalDateTime createdAt,
+                boolean active, boolean deleted, LocalDateTime createdAt,
                 LocalDateTime updatedAt, UUID roleId) {
         this.id = id;
         this.firstName = firstName;
@@ -27,7 +27,7 @@ public class User {
         this.username = username;
         this.password = password;
         this.active = active;
-        this.isDeleted = isDeleted;
+        this.deleted = deleted;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.roleId = roleId;
@@ -51,8 +51,8 @@ public class User {
     public boolean isActive() { return active; }
     public void setActive(boolean active) { this.active = active; }
 
-    public boolean isDeleted() { return isDeleted; }
-    public void setDeleted(boolean deleted) { isDeleted = deleted; }
+    public boolean isDeleted() { return deleted; }
+    public void setDeleted(boolean deleted) { this.deleted = deleted; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

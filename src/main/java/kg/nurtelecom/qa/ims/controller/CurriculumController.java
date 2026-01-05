@@ -1,8 +1,11 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.request.CurriculumRequestDto;
+import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.CurriculumResponseDto;
 import kg.nurtelecom.qa.ims.service.CurriculumService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,34 +23,42 @@ public class CurriculumController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CurriculumResponseDto>> getAll(
+    public ResponseEntity<ApiResponse<List<CurriculumResponseDto>>> getAll(
             @RequestParam(required = false) UUID departmentId) {
+        List<CurriculumResponseDto> data;
         if (departmentId != null) {
-            return ResponseEntity.ok(curriculumService.getByDepartmentId(departmentId));
+            data = curriculumService.getByDepartmentId(departmentId);
+        } else {
+            data = curriculumService.getAll();
         }
-        return ResponseEntity.ok(curriculumService.getAll());
+        return ResponseEntity.ok(new ApiResponse<>("Success", data));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CurriculumResponseDto> getById(@PathVariable UUID id) {
-        return ResponseEntity.ok(curriculumService.getById(id));
+    public ResponseEntity<ApiResponse<CurriculumResponseDto>> getById(@PathVariable UUID id) {
+        CurriculumResponseDto data = curriculumService.getById(id);
+        return ResponseEntity.ok(new ApiResponse<>("Success", data));
     }
 
     @PostMapping
-    public ResponseEntity<CurriculumResponseDto> create(@RequestBody CurriculumRequestDto request) {
-        return ResponseEntity.ok(curriculumService.create(request));
+    public ResponseEntity<ApiResponse<CurriculumResponseDto>> create(
+            @Valid @RequestBody CurriculumRequestDto request) {
+        CurriculumResponseDto data = curriculumService.create(request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponse<>("Curriculum created successfully", data));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CurriculumResponseDto> update(
+    public ResponseEntity<ApiResponse<CurriculumResponseDto>> update(
             @PathVariable UUID id,
-            @RequestBody CurriculumRequestDto request) {
-        return ResponseEntity.ok(curriculumService.update(id, request));
+            @Valid @RequestBody CurriculumRequestDto request) {
+        CurriculumResponseDto data = curriculumService.update(id, request);
+        return ResponseEntity.ok(new ApiResponse<>("Curriculum updated successfully", data));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID id) {
         curriculumService.delete(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(new ApiResponse<>("Curriculum deleted successfully"));
     }
 }

@@ -1,6 +1,6 @@
 SELECT
     id,
-    name,
+    name as role_name,
     is_deleted,
     created_at,
     updated_at
