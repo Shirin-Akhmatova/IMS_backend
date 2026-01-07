@@ -27,7 +27,7 @@ public class CandidateDaoImpl implements CandidateDao {
         String sql = sqlLoader.load("sql/candidate/find_all.sql");
         return jdbcCLient
                 .sql(sql)
-                .query(Candidate.class)
+                .query(new CandidateRowMapper())
                 .list();
     }
 
@@ -47,8 +47,8 @@ public class CandidateDaoImpl implements CandidateDao {
     public Candidate save(Candidate candidate) {
 
         String sql = sqlLoader.load("sql/candidate/save.sql");
-        jdbcCLient.sql(sql)
-                .param("id", candidate.getId())
+        UUID generatedId = jdbcCLient
+                .sql(sql)
                 .param("surname", candidate.getSurname())
                 .param("name", candidate.getName())
                 .param("patronymic", candidate.getPatronymic())
@@ -72,8 +72,9 @@ public class CandidateDaoImpl implements CandidateDao {
                 .param("created_at", candidate.getCreatedAt())
                 .param("updated_at", candidate.getUpdatedAt())
                 .param("department_id", candidate.getDepartment().getId())
-                .update();
-
+                .query(UUID.class)
+                .single();
+        candidate.setId(generatedId);
         return candidate;
     }
 

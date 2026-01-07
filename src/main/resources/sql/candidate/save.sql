@@ -45,4 +45,5 @@ VALUES (:surname,
         :department_id,
         :created_at,
         :updated_at,
-        FALSE);
+        FALSE)
+RETURNING id;
