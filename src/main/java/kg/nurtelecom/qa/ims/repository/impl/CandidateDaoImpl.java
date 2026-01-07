@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.repository.impl;
 
+import kg.nurtelecom.qa.ims.mapper.CandidateRowMapper;
 import kg.nurtelecom.qa.ims.repository.CandidateDao;
 import kg.nurtelecom.qa.ims.model.Candidate;
 import kg.nurtelecom.qa.ims.util.SqlLoader;
@@ -38,7 +39,7 @@ public class CandidateDaoImpl implements CandidateDao {
         return jdbcCLient
                 .sql(sql)
                 .param("id", id)
-                .query(Candidate.class)
+                .query(new CandidateRowMapper())
                 .optional();
     }
 

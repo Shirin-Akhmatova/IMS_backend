@@ -19,6 +19,7 @@ public class CandidateMapper {
     }
 
     public static CandidateResponseDto toDto(Candidate candidate) {
+        System.out.println("Это внутрь МАППЕРА" + candidate.getDepartment());
         return new CandidateResponseDto(
                 candidate.getId(),
                 candidate.getSurname(),
