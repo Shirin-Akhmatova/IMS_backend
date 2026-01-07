@@ -1,9 +1,12 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.CandidateResponseDto;
 import kg.nurtelecom.qa.ims.dto.request.CandidateRequestDto;
 import kg.nurtelecom.qa.ims.service.CandidateService;
 import kg.nurtelecom.qa.ims.service.impl.CandidateServiceImpl;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,35 +30,54 @@ public class CandidateController {
     }
 
     @GetMapping
-    public List<CandidateResponseDto> getAll() {
-        return candidateService.getAll();
+    public ResponseEntity<ApiResponse<List<CandidateResponseDto>>> getAll() {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ApiResponse<>("Candidates get successfully", candidateService.getAll()));
+
     }
 
     @GetMapping("/{id}")
-    public CandidateResponseDto getById(@PathVariable UUID id) {
-        return candidateService.getById(id);
+    public ResponseEntity<ApiResponse<CandidateResponseDto>> getById(@PathVariable UUID id) {
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(new ApiResponse<>("Candidate get successfully", candidateService.getById(id)));
+
     }
 
     @PostMapping
-    public CandidateResponseDto create(@RequestBody CandidateRequestDto requestDto) {
-        return candidateService.create(requestDto);
+    public ResponseEntity<ApiResponse<CandidateResponseDto>> create(@RequestBody CandidateRequestDto requestDto) {
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(new ApiResponse<>("Candidate created successfully", candidateService.create(requestDto)));
+
     }
 
     @PutMapping("/{id}")
-    public CandidateResponseDto update(
+    public ResponseEntity<ApiResponse<CandidateResponseDto>> update(
             @PathVariable UUID id,
             @RequestBody CandidateRequestDto requestDto
     ) {
-        return candidateService.update(id, requestDto);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(new ApiResponse<>("Candidate updated successfully", candidateService.update(id, requestDto)));
+
     }
 
     @DeleteMapping("/{id}")
-    public void deleteById(@PathVariable UUID id) {
+    public ResponseEntity<ApiResponse<Void>> deleteById(@PathVariable UUID id) {
+
         candidateService.deleteById(id);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(new ApiResponse<>("Candidate deleted successfully"));
     }
 
     @DeleteMapping
-    public void deleteAll() {
+    public ResponseEntity<ApiResponse<Void>> deleteAll() {
+
         candidateService.deleteAll();
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(new ApiResponse<>("All candidates deleted successfully"));
     }
 }
