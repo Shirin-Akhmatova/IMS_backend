@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.controller;
 
+import jakarta.validation.Valid;
 import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.CandidateResponseDto;
 import kg.nurtelecom.qa.ims.dto.request.CandidateRequestDto;
@@ -45,7 +46,7 @@ public class CandidateController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<CandidateResponseDto>> create(@RequestBody CandidateRequestDto requestDto) {
+    public ResponseEntity<ApiResponse<CandidateResponseDto>> create(@Valid @RequestBody CandidateRequestDto requestDto) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(new ApiResponse<>("Candidate created successfully", candidateService.create(requestDto)));
@@ -55,7 +56,7 @@ public class CandidateController {
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<CandidateResponseDto>> update(
             @PathVariable UUID id,
-            @RequestBody CandidateRequestDto requestDto
+            @Valid @RequestBody CandidateRequestDto requestDto
     ) {
         return ResponseEntity
                 .status(HttpStatus.OK)
