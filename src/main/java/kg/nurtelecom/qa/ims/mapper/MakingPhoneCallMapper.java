@@ -9,7 +9,7 @@ import java.util.List;
 
 public class MakingPhoneCallMapper {
 
-    public List<MakingPhoneCallResponseDto> toDtoList(List<MakingPhoneCall> makingPhoneCalls) {
+    public static List<MakingPhoneCallResponseDto> toDtoList(List<MakingPhoneCall> makingPhoneCalls) {
         List<MakingPhoneCallResponseDto> dtoList = new ArrayList();
 
         for (MakingPhoneCall mpc : makingPhoneCalls) {
@@ -18,37 +18,28 @@ public class MakingPhoneCallMapper {
         return dtoList;
     }
 
-    public MakingPhoneCallResponseDto toDto(MakingPhoneCall makingPhoneCall) {
+    public static MakingPhoneCallResponseDto toDto(MakingPhoneCall makingPhoneCall) {
         return new MakingPhoneCallResponseDto(
                 makingPhoneCall.getId(),
                 makingPhoneCall.getCallCount(),
                 makingPhoneCall.getNote(),
                 makingPhoneCall.getCreatedAt(),
                 makingPhoneCall.getUpdatedAt(),
-                makingPhoneCall.getCandidateId(),
-                makingPhoneCall.getSelectionTestId(),
-                makingPhoneCall.getCallStatusId()
+                CandidateMapper.toDto(makingPhoneCall.getCandidate()),
+                SelectionTestMapper.toDto(makingPhoneCall.getSelectionTest()),
+                CallStatusMapper.toDto(makingPhoneCall.getCallStatus())
         );
     }
 
-    public MakingPhoneCall toEntity(MakingPhoneCallRequestDto mPCRDto) {
+    public static MakingPhoneCall toEntity(MakingPhoneCallRequestDto mPCRDto) {
         MakingPhoneCall mPC = new MakingPhoneCall();
-        mPC.setId(mPCRDto.candidateId());
-        mPC.setCallCount(mPCRDto.callCount());
-        mPC.setNote(mPCRDto.note());
-        mPC.setCandidateId(mPCRDto.candidateId());
-        mPC.setSelectionTestId(mPCRDto.selectionTestId());
-        mPC.setCallStatusId(mPCRDto.callStatusId());
-        return mPC;
+        return updateEntityFromRequest(mPCRDto, mPC);
     }
 
-    public MakingPhoneCall updateEntityFromRequest(MakingPhoneCallRequestDto mPCRDto, MakingPhoneCall mPC) {
+    public static MakingPhoneCall updateEntityFromRequest(MakingPhoneCallRequestDto mPCRDto, MakingPhoneCall mPC) {
         mPC.setId(mPCRDto.candidateId());
         mPC.setCallCount(mPCRDto.callCount());
         mPC.setNote(mPCRDto.note());
-        mPC.setCandidateId(mPCRDto.candidateId());
-        mPC.setSelectionTestId(mPCRDto.selectionTestId());
-        mPC.setCallStatusId(mPCRDto.callStatusId());
         return mPC;
     }
 

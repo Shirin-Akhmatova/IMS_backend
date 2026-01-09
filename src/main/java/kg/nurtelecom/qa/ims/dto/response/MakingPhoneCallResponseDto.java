@@ -9,8 +9,8 @@ public record MakingPhoneCallResponseDto(
         String note,
         LocalDateTime createdAt,
         LocalDateTime updatedAt,
-        UUID candidateId,
-        UUID selectionTestId,
-        UUID callStatusId
+        CandidateResponseDto candidate,
+        SelectionTestResponseDto selectionTest,
+        CallStatusResponseDto callStatus
 ) {
 }
