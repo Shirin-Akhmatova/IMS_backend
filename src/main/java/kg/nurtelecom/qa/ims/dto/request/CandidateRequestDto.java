@@ -13,7 +13,7 @@ public record CandidateRequestDto(
         @Size(min=1, max = 100)
         String name,
 
-        @Size(min=1, max = 100)
+        @Size(max = 100)
         String patronymic,
 
         @NotNull
