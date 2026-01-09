@@ -10,20 +10,20 @@ public class MakingPhoneCall {
     private boolean isDeleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private UUID candidateId;
-    private UUID selectionTestId;
-    private UUID callStatusId;
+    private Candidate candidate;
+    private SelectionTest selectionTest;
+    private CallStatus callStatus;
 
-    public MakingPhoneCall(UUID id, int callCount, String note, boolean isDeleted, LocalDateTime createdAt, LocalDateTime updatedAt, UUID candidateId, UUID selectionTestId, UUID callStatusId) {
+    public MakingPhoneCall(UUID id, int callCount, String note, boolean isDeleted, LocalDateTime createdAt, LocalDateTime updatedAt, Candidate candidate, SelectionTest selectionTest, CallStatus callStatus) {
         this.id = id;
         this.callCount = callCount;
         this.note = note;
         this.isDeleted = isDeleted;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.candidateId = candidateId;
-        this.selectionTestId = selectionTestId;
-        this.callStatusId = callStatusId;
+        this.candidate = candidate;
+        this.selectionTest = selectionTest;
+        this.callStatus = callStatus;
     }
 
     public MakingPhoneCall() {
@@ -77,27 +77,27 @@ public class MakingPhoneCall {
         this.updatedAt = updatedAt;
     }
 
-    public UUID getCandidateId() {
-        return candidateId;
+    public Candidate getCandidate() {
+        return candidate;
     }
 
-    public void setCandidateId(UUID candidateId) {
-        this.candidateId = candidateId;
+    public void setCandidate(Candidate candidate) {
+        this.candidate = candidate;
     }
 
-    public UUID getSelectionTestId() {
-        return selectionTestId;
+    public SelectionTest getSelectionTest() {
+        return selectionTest;
     }
 
-    public void setSelectionTestId(UUID selectionTestId) {
-        this.selectionTestId = selectionTestId;
+    public void setSelectionTest(SelectionTest selectionTest) {
+        this.selectionTest = selectionTest;
     }
 
-    public UUID getCallStatusId() {
-        return callStatusId;
+    public CallStatus getCallStatus() {
+        return callStatus;
     }
 
-    public void setCallStatusId(UUID callStatusId) {
-        this.callStatusId = callStatusId;
+    public void setCallStatus(CallStatus callStatus) {
+        this.callStatus = callStatus;
     }
 }
