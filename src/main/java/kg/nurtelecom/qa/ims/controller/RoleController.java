@@ -52,10 +52,10 @@ public class RoleController {
     @PostMapping
     public ResponseEntity<ApiResponse<RoleResponseDto>> create(
             @Valid @RequestBody RoleRequestDto roleDto) {
-        log.info("[RoleController] action=create - start, roleName={}", roleDto.roleName());
+        log.info("[RoleController] action=create - start, name={}", roleDto.name());
         RoleResponseDto createdRole = roleService.save(roleDto);
-        log.info("[RoleController] action=create - success, id={}, roleName={}",
-                createdRole.id(), createdRole.roleName());
+        log.info("[RoleController] action=create - success, id={}, name={}",
+                createdRole.id(), createdRole.name());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ApiResponse<>(
                         "Role created successfully",

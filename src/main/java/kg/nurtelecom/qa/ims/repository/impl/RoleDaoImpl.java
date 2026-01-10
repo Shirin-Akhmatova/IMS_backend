@@ -43,13 +43,13 @@ public class RoleDaoImpl implements RoleDao {
 
     @Override
     public Role save(Role role) {
-        log.debug("[RoleDao] action=save - executing SQL, username={}", role.getRoleName());
+        log.debug("[RoleDao] action=save - executing SQL, username={}", role.getName());
         String sql = sqlLoader.load("sql/role/save.sql");
         UUID id = UUID.randomUUID();
 
         jdbcClient.sql(sql)
                 .param("id", id)
-                .param("name", role.getRoleName())
+                .param("name", role.getName())
                 .update();
 
         role.setId(id);
@@ -59,11 +59,11 @@ public class RoleDaoImpl implements RoleDao {
     @Override
     public Role update(Role role) {
         log.debug("[RoleDao] action=update - executing SQL, id={}, username={}",
-                role.getRoleName(),role.getId());
+                role.getName(),role.getId());
         String sql = sqlLoader.load("sql/role/update.sql");
 
         jdbcClient.sql(sql)
-                .param("name", role.getRoleName())
+                .param("name", role.getName())
                 .param("id", role.getId())
                 .update();
 
@@ -89,23 +89,23 @@ public class RoleDaoImpl implements RoleDao {
     }
 
     @Override
-    public boolean existsByRoleName(String roleName) {
-        log.debug("[RoleDao] action=existsByRoleName - executing SQL, roleName={}", roleName);
+    public boolean existsByRoleName(String name) {
+        log.debug("[RoleDao] action=existsByRoleName - executing SQL, name={}", name);
         String sql = sqlLoader.load("sql/role/exists_by_role_name.sql");
         Integer count = jdbcClient.sql(sql)
-                .param("role_name", roleName)
+                .param("name", name)
                 .query(Integer.class)
                 .single();
         return count != null && count > 0;
     }
 
     @Override
-    public boolean existsByRoleNameAndIdNot(String roleName, UUID excludeId) {
-        log.debug("[RoleDao] action=existsByRoleNameAndIdNot - executing SQL, roleName={}, excludeId={}",
-                roleName, excludeId);
+    public boolean existsByRoleNameAndIdNot(String name, UUID excludeId) {
+        log.debug("[RoleDao] action=existsByRoleNameAndIdNot - executing SQL, name={}, excludeId={}",
+                name, excludeId);
         String sql = sqlLoader.load("sql/role/exists_by_role_name_and_id_not.sql");
         Integer count = jdbcClient.sql(sql)
-                .param("role_name", roleName)
+                .param("name", name)
                 .param("exclude_id", excludeId)
                 .query(Integer.class)
                 .single();
