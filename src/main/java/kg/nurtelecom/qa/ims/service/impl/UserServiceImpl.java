@@ -11,6 +11,7 @@ import kg.nurtelecom.qa.ims.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,9 +22,11 @@ public class UserServiceImpl implements UserService {
 
     private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
     private final UserDao userDao;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(UserDao userDao) {
+    public UserServiceImpl(UserDao userDao, PasswordEncoder passwordEncoder) {
         this.userDao = userDao;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -55,8 +58,12 @@ public class UserServiceImpl implements UserService {
             throw new AlreadyExistsException(userDto.username());
         }
 
+        User user = UserMapper.toEntity(userDto);
+        String encodedPassword = passwordEncoder.encode(userDto.password());
+        user.setPassword(encodedPassword);
+
         try {
-            User saved = userDao.save(UserMapper.toEntity(userDto));
+            User saved = userDao.save(user);
 
             log.info("[UserService] action=create - success, id={}, username={}",
                     saved.getId(), saved.getUsername());
@@ -78,13 +85,17 @@ public class UserServiceImpl implements UserService {
                     return new EntityNotFoundException("User", id);
                 });
 
-        // Проверка уникальности username при обновлении
         if (userDto.username() != null && !userDto.username().equals(existing.getUsername())) {
             if (userDao.existsByUsernameAndIdNot(userDto.username(), id)) {
                 log.warn("[UserService] action=update - username already exists, username={}, id={}",
                         userDto.username(), id);
                 throw new AlreadyExistsException(userDto.username());
             }
+        }
+
+        if (userDto.password() != null && !userDto.password().isEmpty()) {
+            String encodedPassword = passwordEncoder.encode(userDto.password());
+            existing.setPassword(encodedPassword);
         }
 
         UserMapper.updateEntity(existing, userDto);
