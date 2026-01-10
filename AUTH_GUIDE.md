@@ -3,25 +3,24 @@
 
 # Для удобства создан общий аккаунт в ims_db:
 - username: admin
-- password: admin123
+- password: mypassword123
 - role: ADMIN(полный доступ)
 # (Если используете локальную базу данных , нужно создать роли и юзера в ручную)
 
 ## Как получить токен?
-1. Отправьте POST запрос:
+1. Отправьте POST запрос: (http://195.38.164.168:5050/api/auth/login)
+
    {
    "username": "admin",
-   "password": "admin123"
+   "password": "mypassword123"
    }
 
-2. В ответе получите токен:
+2. В ответе получите токен(скопироуй без кавычек):
+
    {
-   "data": {
-   "token": "eyJhbGciOiJIUzUxMiJ9.xxxxx",  <---
-   "type": "Bearer",
-   "username": "admin",
-   "role": "ADMIN"
-   }
+   ...... 
+   "token": "eyJhbGciOiJIUzUxMiJ9.xxxxx",
+   ......
    }
 
 ## Как использовать токен?
