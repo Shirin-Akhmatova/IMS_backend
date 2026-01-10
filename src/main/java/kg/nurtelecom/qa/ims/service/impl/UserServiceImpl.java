@@ -39,13 +39,13 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDto findById(UUID id) {
-        log.info("[UserService] action=getById - start, id={}", id);
+        log.info("[UserService] action=findById - start, id={}", id);
         User user = userDao.findById(id)
                 .orElseThrow(() -> {
-                    log.warn("[UserService] action=getById - not_found, id={}", id);
+                    log.warn("[UserService] action=findById - not_found, id={}", id);
                     return new EntityNotFoundException("User not found with id: ", id);
                 });
-        log.info("[UserService] action=getById - success, id={}", id);
+        log.info("[UserService] action=findById - success, id={}", id);
         return UserMapper.toDto(user);
     }
 
@@ -68,7 +68,6 @@ public class UserServiceImpl implements UserService {
             log.info("[UserService] action=create - success, id={}, username={}",
                     saved.getId(), saved.getUsername());
             return UserMapper.toDto(saved);
-
         } catch (DataIntegrityViolationException e) {
             log.error("[UserService] action=create - database conflict, username={}, error={}",
                     userDto.username(), e.getMessage());
@@ -108,12 +107,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public void delete(UUID id) {
         log.info("[UserService] action=delete - start, id={}", id);
-
         if (!userDao.existsById(id)) {
             log.warn("[UserService] action=delete - not_found, id={}", id);
             throw new EntityNotFoundException("User", id);
         }
-
         userDao.delete(id);
         log.info("[UserService] action=delete - success, id={}", id);
     }

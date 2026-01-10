@@ -34,13 +34,13 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public RoleResponseDto findById(UUID id) {
-        log.info("[RoleService] action=getById - start, id={}", id);
+        log.info("[RoleService] action=findById - start, id={}", id);
         Role role = roleDao.findById(id)
                 .orElseThrow(() -> {
-                    log.warn("[RoleService] action=getById - not_found, id={}", id);
+                    log.warn("[RoleService] action=findById - not_found, id={}", id);
                     return new RuntimeException("Role not found with id: " + id);
                 });
-        log.info("[RoleService] action=getById - success, id={}", id);
+        log.info("[RoleService] action=findById - success, id={}", id);
         return RoleMapper.toDto(role);
     }
 
