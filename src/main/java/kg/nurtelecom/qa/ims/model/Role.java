@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public class Role {
     private UUID id;
-    private String roleName;
+    private String name;
     private boolean isDeleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -13,9 +13,9 @@ public class Role {
     public Role() {
     }
 
-    public Role(UUID id, String roleName, boolean isDeleted, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public Role(UUID id, String name, boolean isDeleted, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
-        this.roleName = roleName;
+        this.name = name;
         this.isDeleted = isDeleted;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -24,8 +24,8 @@ public class Role {
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
 
-    public String getRoleName() { return roleName; }
-    public void setRoleName(String roleName) { this.roleName = roleName; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
     public boolean isDeleted() { return isDeleted; }
     public void setDeleted(boolean deleted) { isDeleted = deleted; }

@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public record RoleResponseDto(
         UUID id,
-        String roleName,
+        String name,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {}
