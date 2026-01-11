@@ -42,6 +42,16 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
+    public Optional<User> findByUsername(String username) {
+        log.debug("[UserDao] action=findByUsername - executing SQL, username={}", username);
+        String sql = sqlLoader.load("sql/user/find_by_username.sql");
+        return jdbcClient.sql(sql)
+                .param("username", username)
+                .query(User.class)
+                .optional();
+    }
+
+    @Override
     public User save(User user) {
         log.debug("[UserDao] action=save - executing SQL, username={}", user.getUsername());
         String sql = sqlLoader.load("sql/user/save.sql");

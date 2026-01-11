@@ -34,28 +34,28 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public RoleResponseDto findById(UUID id) {
-        log.info("[RoleService] action=getById - start, id={}", id);
+        log.info("[RoleService] action=findById - start, id={}", id);
         Role role = roleDao.findById(id)
                 .orElseThrow(() -> {
-                    log.warn("[RoleService] action=getById - not_found, id={}", id);
+                    log.warn("[RoleService] action=findById - not_found, id={}", id);
                     return new RuntimeException("Role not found with id: " + id);
                 });
-        log.info("[RoleService] action=getById - success, id={}", id);
+        log.info("[RoleService] action=findById - success, id={}", id);
         return RoleMapper.toDto(role);
     }
 
     @Override
     public RoleResponseDto save(RoleRequestDto roleDto) {
-        log.info("[RoleService] action=create - start, name={}", roleDto.roleName());
-        if (roleDao.existsByRoleName(roleDto.roleName())) {
-            log.warn("[RoleService] action=create - roleName already exists, roleName={}",
-                    roleDto.roleName());
-            throw new AlreadyExistsException(roleDto.roleName());
+        log.info("[RoleService] action=create - start, name={}", roleDto.name());
+        if (roleDao.existsByRoleName(roleDto.name())) {
+            log.warn("[RoleService] action=create - name already exists, name={}",
+                    roleDto.name());
+            throw new AlreadyExistsException(roleDto.name());
         }
         Role role = RoleMapper.toEntity(roleDto);
         Role savedRole = roleDao.save(role);
         log.info("[RoleService] action=create - success, id={}, name={}",
-                role.getRoleName(), role.getCreatedAt());
+                role.getName(), role.getCreatedAt());
         return RoleMapper.toDto(savedRole);
     }
 
@@ -67,11 +67,11 @@ public class RoleServiceImpl implements RoleService {
                     log.warn("[RoleService] action=update - not_found, id={}", id);
                     return new RuntimeException("Role not found with id: " + id);
                 });
-        if (roleDto.roleName() != null && !roleDto.roleName().equals(existingRole.getRoleName())) {
-            if (roleDao.existsByRoleNameAndIdNot(roleDto.roleName(), id)) {
-                log.warn("[RoleService] action=update - roleName already exists, roleName={}, id={}",
-                        roleDto.roleName(), id);
-                throw new AlreadyExistsException(roleDto.roleName());
+        if (roleDto.name() != null && !roleDto.name().equals(existingRole.getName())) {
+            if (roleDao.existsByRoleNameAndIdNot(roleDto.name(), id)) {
+                log.warn("[RoleService] action=update - name already exists, name={}, id={}",
+                        roleDto.name(), id);
+                throw new AlreadyExistsException(roleDto.name());
             }
         }
         Role roleToUpdate = RoleMapper.toEntity(roleDto);
