@@ -2,7 +2,7 @@ SELECT
     mpc.id AS mpc_id,
     mpc.call_count,
     mpc.note,
-    mpc.create_at AS mpc_created_at,
+    mpc.created_at AS mpc_created_at,
     mpc.updated_at AS mpc_updated_at,
 
     c.id                    AS c_id,
@@ -41,11 +41,18 @@ SELECT
     cs.id AS cs_id,
     cs.name AS cs_name,
     cs.created_at AS cs_created_at,
-    cs.updated_at AS cs_updated_at
+    cs.updated_at AS cs_updated_at,
+
+    d.id          AS d_id,
+    d.department_title AS d_title,
+    d.created_at  AS d_created_at,
+    d.updated_at  AS d_updated_at
+
 
 FROM making_phone_calls mpc
          LEFT JOIN candidates c ON c.id = mpc.candidate_id
          LEFT JOIN selection_tests st ON st.id = mpc.selection_test_id
-         LEFT JOIN call_statuses cs ON cs.id = mpc.call_statuse_id
+         LEFT JOIN call_statuses cs ON cs.id = mpc.call_status_id
+         LEFT JOIN departments d ON d.id = c.department_id
 WHERE mpc.id = :id
   AND mpc.is_deleted = FALSE;
