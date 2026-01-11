@@ -50,6 +50,7 @@ public class CandidateServiceImpl implements CandidateService {
         Department department = departmentDao.findById(dto.departmentId())
                         .orElseThrow(() -> new RuntimeException("Department not found" +  dto.departmentId()));
         candidate.setDepartment(department);
+
         candidate.setCreatedAt(LocalDateTime.now());
         candidate.setUpdatedAt(LocalDateTime.now());
         candidate.setDeleted(false);
