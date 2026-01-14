@@ -46,7 +46,7 @@ public class AuthService {
         }
 
         String jwtToken = generateJwtToken(user);
-        RoleResponseDto role = roleService.findById(user.getRoleId());
+        RoleResponseDto role = roleService.findById(user.getRole().getId()); // ✅
 
         return new JwtResponseDto(
                 jwtToken,
@@ -60,7 +60,7 @@ public class AuthService {
         return Jwts.builder()
                 .setSubject(user.getUsername())
                 .claim("userId", user.getId().toString())
-                .claim("role", roleService.findById(user.getRoleId()).name())
+                .claim("role", user.getRole().getName())
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + jwtExpiration))
                 .signWith(jwtSecretKey)
