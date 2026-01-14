@@ -22,9 +22,9 @@ public class UserServiceImpl implements UserService {
 
     private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
     private final UserDao userDao;
-    private final RoleDao roleDao; // Добавлено
+    private final RoleDao roleDao;
 
-    public UserServiceImpl(UserDao userDao, RoleDao roleDao) { // Изменено конструктор
+    public UserServiceImpl(UserDao userDao, RoleDao roleDao) {
         this.userDao = userDao;
         this.roleDao = roleDao;
     }
@@ -59,12 +59,11 @@ public class UserServiceImpl implements UserService {
         }
 
         try {
-            // Загружаем роль по ID из DTO
             var role = roleDao.findById(userDto.roleId())
                     .orElseThrow(() -> new EntityNotFoundException("Role not found with id: ", userDto.roleId()));
 
             User userToSave = UserMapper.toEntity(userDto);
-            userToSave.setRole(role); // Устанавливаем объект Role
+            userToSave.setRole(role);
 
             User saved = userDao.save(userToSave);
             log.info("[UserService] action=create - success, id={}, username={}",
@@ -86,7 +85,6 @@ public class UserServiceImpl implements UserService {
                     return new EntityNotFoundException("User", id);
                 });
 
-        // Проверка уникальности username при обновлении
         if (userDto.username() != null && !userDto.username().equals(existing.getUsername())) {
             if (userDao.existsByUsernameAndIdNot(userDto.username(), id)) {
                 log.warn("[UserService] action=update - username already exists, username={}, id={}",
@@ -95,10 +93,8 @@ public class UserServiceImpl implements UserService {
             }
         }
 
-        // Обновление данных пользователя
         UserMapper.updateEntity(existing, userDto);
 
-        // Обновление роли, если она указана в DTO
         if (userDto.roleId() != null) {
             var role = roleDao.findById(userDto.roleId())
                     .orElseThrow(() -> new EntityNotFoundException("Role not found with id: ", userDto.roleId()));
