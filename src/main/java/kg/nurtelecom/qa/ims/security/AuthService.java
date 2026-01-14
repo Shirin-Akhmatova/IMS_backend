@@ -46,7 +46,7 @@ public class AuthService {
         }
 
         String jwtToken = generateJwtToken(user);
-        RoleResponseDto role = roleService.findById(user.getRole().getId()); // ✅
+        RoleResponseDto role = roleService.findById(user.getRole().getId());
 
         return new JwtResponseDto(
                 jwtToken,
