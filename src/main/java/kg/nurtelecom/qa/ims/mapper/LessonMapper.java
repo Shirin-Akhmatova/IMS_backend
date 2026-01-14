@@ -5,6 +5,8 @@ import kg.nurtelecom.qa.ims.dto.response.LessonResponseDto;
 import kg.nurtelecom.qa.ims.model.Lesson;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class LessonMapper {
 
@@ -12,8 +14,6 @@ public class LessonMapper {
         Lesson lesson = new Lesson();
         lesson.setName(dto.lessonName());
         lesson.setDeleted(false);
-        lesson.setCreatedAt(LocalDateTime.now());
-        lesson.setUpdatedAt(LocalDateTime.now());
         return lesson;
     }
 
@@ -27,7 +27,17 @@ public class LessonMapper {
         );
     }
 
-    public static void updateEntity(Lesson lesson, LessonRequestDto dto) {
+    public static List<LessonResponseDto> toDtoList(List<Lesson> lessons) {
+        List<LessonResponseDto> dtoList = new ArrayList<>();
+        if (lessons != null) {
+            for (Lesson lesson : lessons) {
+                dtoList.add(toDto(lesson));
+            }
+        }
+        return dtoList;
+    }
+
+    public static void updateEntityFromRequest(Lesson lesson, LessonRequestDto dto) {
         lesson.setName(dto.lessonName());
         lesson.setUpdatedAt(LocalDateTime.now());
     }
