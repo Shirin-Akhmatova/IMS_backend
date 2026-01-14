@@ -12,6 +12,7 @@ import kg.nurtelecom.qa.ims.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,10 +24,12 @@ public class UserServiceImpl implements UserService {
     private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
     private final UserDao userDao;
     private final RoleDao roleDao;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(UserDao userDao, RoleDao roleDao) {
+    public UserServiceImpl(UserDao userDao, RoleDao roleDao, PasswordEncoder passwordEncoder) {
         this.userDao = userDao;
         this.roleDao = roleDao;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -64,6 +67,9 @@ public class UserServiceImpl implements UserService {
 
             User userToSave = UserMapper.toEntity(userDto);
             userToSave.setRole(role);
+
+            String encodedPassword = passwordEncoder.encode(userDto.password());
+            userToSave.setPassword(encodedPassword);
 
             User saved = userDao.save(userToSave);
             log.info("[UserService] action=create - success, id={}, username={}",
