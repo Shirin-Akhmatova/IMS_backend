@@ -21,6 +21,9 @@ public class DepartmentMapper {
 
     public static DepartmentResponseDto toDto(Department department) {
 
+        if (department == null) {
+            return null;
+        }
 
         return new DepartmentResponseDto(
                 department.getId(),

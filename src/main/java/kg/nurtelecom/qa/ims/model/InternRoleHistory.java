@@ -11,21 +11,21 @@ public class InternRoleHistory {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    private UUID internId;
-    private UUID internRoleId;
+    private Intern intern;
+    private InternRole internRole;
 
     public InternRoleHistory() {
     }
 
-    public InternRoleHistory(UUID internRoleId, UUID internId, LocalDateTime updatedAt, LocalDateTime createdAt, Boolean isDeleted, LocalDateTime endTime, LocalDateTime startTime, UUID id) {
-        this.internRoleId = internRoleId;
-        this.internId = internId;
-        this.updatedAt = updatedAt;
-        this.createdAt = createdAt;
-        this.isDeleted = isDeleted;
-        this.endTime = endTime;
-        this.startTime = startTime;
+    public InternRoleHistory(UUID id, LocalDateTime startTime, LocalDateTime endTime, Boolean isDeleted, LocalDateTime createdAt, LocalDateTime updatedAt, Intern intern, InternRole internRole) {
         this.id = id;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.isDeleted = isDeleted;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.intern = intern;
+        this.internRole = internRole;
     }
 
     public UUID getId() {
@@ -52,12 +52,12 @@ public class InternRoleHistory {
         return updatedAt;
     }
 
-    public UUID getInternId() {
-        return internId;
+    public Intern getIntern() {
+        return intern;
     }
 
-    public UUID getInternRoleId() {
-        return internRoleId;
+    public InternRole getInternRole() {
+        return internRole;
     }
 
     public void setId(UUID id) {
@@ -84,11 +84,11 @@ public class InternRoleHistory {
         this.updatedAt = updatedAt;
     }
 
-    public void setInternId(UUID internId) {
-        this.internId = internId;
+    public void setIntern(Intern intern) {
+        this.intern = intern;
     }
 
-    public void setInternRoleId(UUID internRoleId) {
-        this.internRoleId = internRoleId;
+    public void setInternRole(InternRole internRole) {
+        this.internRole = internRole;
     }
 }

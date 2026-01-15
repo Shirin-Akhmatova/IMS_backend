@@ -13,8 +13,6 @@ public class InternRoleHistoryMapper {
     public static InternRoleHistory toEntity(InternRoleHistoryAssignRequestDto request){
         InternRoleHistory internRoleHistory = new InternRoleHistory();
 
-        internRoleHistory.setInternId(request.internId());
-        internRoleHistory.setInternRoleId(request.internRoleId());
         internRoleHistory.setStartTime(request.startTime());
         internRoleHistory.setEndTime(null);
         internRoleHistory.setDeleted(false);
@@ -25,13 +23,13 @@ public class InternRoleHistoryMapper {
     public static InternRoleHistoryResponseDto toDto(InternRoleHistory internRoleHistory){
         return new InternRoleHistoryResponseDto(
                 internRoleHistory.getId(),
-                internRoleHistory.getInternId(),
-                internRoleHistory.getInternRoleId(),
                 internRoleHistory.getStartTime(),
                 internRoleHistory.getEndTime(),
                 internRoleHistory.getCreatedAt(),
                 internRoleHistory.getUpdatedAt(),
-                internRoleHistory.getEndTime() == null
+                internRoleHistory.getEndTime() == null,
+                InternMapper.toDto(internRoleHistory.getIntern()),
+                InternRoleMapper.toDto(internRoleHistory.getInternRole())
         );
     }
 
