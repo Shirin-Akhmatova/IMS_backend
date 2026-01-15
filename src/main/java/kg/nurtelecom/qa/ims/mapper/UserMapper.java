@@ -27,8 +27,7 @@ public class UserMapper {
                 user.isActive(),
                 user.getCreatedAt(),
                 user.getUpdatedAt(),
-                user.getRole().getId(),
-                user.getRole() != null ? user.getRole().getName() : null
+                user.getRoleId()
         );
     }
 
@@ -39,6 +38,7 @@ public class UserMapper {
         user.setUsername(userDto.username());
         user.setPassword(userDto.password());
         user.setActive(userDto.active() != null ? userDto.active() : true);
+        user.setRoleId(userDto.roleId());
         user.setCreatedAt(LocalDateTime.now());
         user.setUpdatedAt(LocalDateTime.now());
         return user;
@@ -59,6 +59,9 @@ public class UserMapper {
         }
         if (userDto.active() != null) {
             existingUser.setActive(userDto.active());
+        }
+        if (userDto.roleId() != null) {
+            existingUser.setRoleId(userDto.roleId());
         }
         existingUser.setUpdatedAt(LocalDateTime.now());
         return existingUser;
