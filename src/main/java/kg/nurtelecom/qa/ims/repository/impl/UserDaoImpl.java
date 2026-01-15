@@ -1,6 +1,5 @@
 package kg.nurtelecom.qa.ims.repository.impl;
 
-import kg.nurtelecom.qa.ims.mapper.UserRowMapper;
 import kg.nurtelecom.qa.ims.model.User;
 import kg.nurtelecom.qa.ims.repository.UserDao;
 import kg.nurtelecom.qa.ims.util.SqlLoader;
@@ -29,7 +28,7 @@ public class UserDaoImpl implements UserDao {
     public List<User> findAll() {
         log.debug("[UserDao] action=findAll - executing SQL");
         String sql = sqlLoader.load("sql/user/find_all.sql");
-        return jdbcClient.sql(sql).query(new UserRowMapper()).list();
+        return jdbcClient.sql(sql).query(User.class).list();
     }
 
     @Override
@@ -38,7 +37,7 @@ public class UserDaoImpl implements UserDao {
         String sql = sqlLoader.load("sql/user/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
-                .query(new UserRowMapper())
+                .query(User.class)
                 .optional();
     }
 
@@ -57,6 +56,7 @@ public class UserDaoImpl implements UserDao {
         log.debug("[UserDao] action=save - executing SQL, username={}", user.getUsername());
         String sql = sqlLoader.load("sql/user/save.sql");
         UUID id = UUID.randomUUID();
+
         jdbcClient.sql(sql)
                 .param("id", id)
                 .param("first_name", user.getFirstName())
@@ -64,8 +64,9 @@ public class UserDaoImpl implements UserDao {
                 .param("username", user.getUsername())
                 .param("password", user.getPassword())
                 .param("active", user.isActive())
-                .param("role_id", user.getRole().getId())
+                .param("role_id", user.getRoleId())
                 .update();
+
         user.setId(id);
         return user;
     }
@@ -75,15 +76,17 @@ public class UserDaoImpl implements UserDao {
         log.debug("[UserDao] action=update - executing SQL, id={}, username={}",
                 user.getId(), user.getUsername());
         String sql = sqlLoader.load("sql/user/update.sql");
+
         jdbcClient.sql(sql)
                 .param("first_name", user.getFirstName())
                 .param("last_name", user.getLastName())
                 .param("username", user.getUsername())
                 .param("password", user.getPassword())
                 .param("active", user.isActive())
-                .param("role_id", user.getRole().getId())
+                .param("role_id", user.getRoleId())
                 .param("id", user.getId())
                 .update();
+
         return user;
     }
 
@@ -129,4 +132,3 @@ public class UserDaoImpl implements UserDao {
         return count != null && count > 0;
     }
 }
-

@@ -7,7 +7,6 @@ import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.UserMapper;
 import kg.nurtelecom.qa.ims.model.User;
 import kg.nurtelecom.qa.ims.repository.UserDao;
-import kg.nurtelecom.qa.ims.repository.RoleDao; // Добавлено
 import kg.nurtelecom.qa.ims.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,12 +22,10 @@ public class UserServiceImpl implements UserService {
 
     private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
     private final UserDao userDao;
-    private final RoleDao roleDao;
     private final PasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(UserDao userDao, RoleDao roleDao, PasswordEncoder passwordEncoder) {
+    public UserServiceImpl(UserDao userDao, PasswordEncoder passwordEncoder) {
         this.userDao = userDao;
-        this.roleDao = roleDao;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -42,13 +39,13 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDto findById(UUID id) {
-        log.info("[UserService] action=getById - start, id={}", id);
+        log.info("[UserService] action=findById - start, id={}", id);
         User user = userDao.findById(id)
                 .orElseThrow(() -> {
-                    log.warn("[UserService] action=getById - not_found, id={}", id);
+                    log.warn("[UserService] action=findById - not_found, id={}", id);
                     return new EntityNotFoundException("User not found with id: ", id);
                 });
-        log.info("[UserService] action=getById - success, id={}", id);
+        log.info("[UserService] action=findById - success, id={}", id);
         return UserMapper.toDto(user);
     }
 
@@ -61,17 +58,13 @@ public class UserServiceImpl implements UserService {
             throw new AlreadyExistsException(userDto.username());
         }
 
+        User user = UserMapper.toEntity(userDto);
+        String encodedPassword = passwordEncoder.encode(userDto.password());
+        user.setPassword(encodedPassword);
+
         try {
-            var role = roleDao.findById(userDto.roleId())
-                    .orElseThrow(() -> new EntityNotFoundException("Role not found with id: ", userDto.roleId()));
+            User saved = userDao.save(user);
 
-            User userToSave = UserMapper.toEntity(userDto);
-            userToSave.setRole(role);
-
-            String encodedPassword = passwordEncoder.encode(userDto.password());
-            userToSave.setPassword(encodedPassword);
-
-            User saved = userDao.save(userToSave);
             log.info("[UserService] action=create - success, id={}, username={}",
                     saved.getId(), saved.getUsername());
             return UserMapper.toDto(saved);
@@ -99,15 +92,14 @@ public class UserServiceImpl implements UserService {
             }
         }
 
-        UserMapper.updateEntity(existing, userDto);
-
-        if (userDto.roleId() != null) {
-            var role = roleDao.findById(userDto.roleId())
-                    .orElseThrow(() -> new EntityNotFoundException("Role not found with id: ", userDto.roleId()));
-            existing.setRole(role);
+        if (userDto.password() != null && !userDto.password().isEmpty()) {
+            String encodedPassword = passwordEncoder.encode(userDto.password());
+            existing.setPassword(encodedPassword);
         }
 
+        UserMapper.updateEntity(existing, userDto);
         User updated = userDao.update(existing);
+
         log.info("[UserService] action=update - success, id={}", id);
         return UserMapper.toDto(updated);
     }
