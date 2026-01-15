@@ -11,9 +11,9 @@ public record InterviewResponseDto(
         String note,
         Boolean came,
         Integer interviewScore,
-        UUID candidateId,
-        UUID appointmentInterviewId,
         LocalDateTime createdAt,
-        LocalDateTime updatedAt
+        LocalDateTime updatedAt,
+        CandidateResponseDto candidate,
+        AppointmentInterviewResponseDto appointmentInterview
 ) {
 }

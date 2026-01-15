@@ -79,8 +79,8 @@ public class InterviewDaoImpl implements InterviewDao {
                 .param("isDeleted", false)
                 .param("createdAt", now)
                 .param("updatedAt", now)
-                .param("candidateId", interview.getCandidateId())
-                .param("appointmentId", interview.getAppointmentInterviewId())
+                .param("candidateId", interview.getCandidate().getId())
+                .param("appointmentId", interview.getAppointmentInterview().getId())
                 .update();
 
 

@@ -13,14 +13,14 @@ public class Interview {
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
 
-        private UUID candidateId;
-        private UUID appointmentInterviewId;
+        private Candidate candidate;
+        private AppointmentInterview appointmentInterview;
 
 
         public Interview() {
         }
 
-        public Interview(UUID id, String note, Boolean came, Integer interviewScore, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt, UUID candidateId, UUID appointmentInterviewId) {
+        public Interview(UUID id, String note, Boolean came, Integer interviewScore, Boolean deleted, LocalDateTime createdAt, LocalDateTime updatedAt, Candidate candidate, AppointmentInterview appointmentInterview) {
             this.id = id;
             this.note = note;
             this.came = came;
@@ -28,8 +28,8 @@ public class Interview {
             this.deleted = deleted;
             this.createdAt = createdAt;
             this.updatedAt = updatedAt;
-            this.candidateId = candidateId;
-            this.appointmentInterviewId = appointmentInterviewId;
+            this.candidate = candidate;
+            this.appointmentInterview = appointmentInterview;
         }
 
         public UUID getId() {
@@ -60,12 +60,12 @@ public class Interview {
             return updatedAt;
         }
 
-        public UUID getCandidateId() {
-            return candidateId;
+        public Candidate getCandidate() {
+            return candidate;
         }
 
-        public UUID getAppointmentInterviewId() {
-            return appointmentInterviewId;
+        public AppointmentInterview getAppointmentInterview() {
+            return appointmentInterview;
         }
 
         public void setId(UUID id) {
@@ -96,12 +96,12 @@ public class Interview {
             this.updatedAt = updatedAt;
         }
 
-        public void setCandidateId(UUID candidateId) {
-            this.candidateId = candidateId;
+        public void setCandidate(Candidate candidate) {
+            this.candidate = candidate;
         }
 
-        public void setAppointmentInterviewId(UUID appointmentInterviewId) {
-            this.appointmentInterviewId = appointmentInterviewId;
+        public void setAppointmentInterview(AppointmentInterview appointmentInterview) {
+            this.appointmentInterview = appointmentInterview;
         }
     }
 
