@@ -6,8 +6,10 @@ import kg.nurtelecom.qa.ims.dto.response.InterviewResponseDto;
 import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.InterviewMapper;
 import kg.nurtelecom.qa.ims.model.AppointmentInterview;
+import kg.nurtelecom.qa.ims.model.Candidate;
 import kg.nurtelecom.qa.ims.model.Interview;
 import kg.nurtelecom.qa.ims.repository.AppointmentInterviewDao;
+import kg.nurtelecom.qa.ims.repository.CandidateDao;
 import kg.nurtelecom.qa.ims.repository.InterviewDao;
 import kg.nurtelecom.qa.ims.service.InterviewService;
 import org.slf4j.Logger;
@@ -23,10 +25,12 @@ public class InterviewServiceImpl implements InterviewService {
     private static final Logger log = LoggerFactory.getLogger(InterviewServiceImpl.class);
     private final InterviewDao interviewDao;
     private final AppointmentInterviewDao appointmentInterviewDao;
+    private final CandidateDao candidateDao;
 
-    public InterviewServiceImpl(InterviewDao interviewDao, AppointmentInterviewDao appointmentInterviewDao) {
+    public InterviewServiceImpl(InterviewDao interviewDao, AppointmentInterviewDao appointmentInterviewDao, CandidateDao candidateDao) {
         this.interviewDao = interviewDao;
         this.appointmentInterviewDao = appointmentInterviewDao;
+        this.candidateDao = candidateDao;
     }
 
     @Override
@@ -71,12 +75,17 @@ public class InterviewServiceImpl implements InterviewService {
                 .orElseThrow(() -> new EntityNotFoundException("Appointment interview not found with id ", dto.appointmentInterviewId()));
 
         UUID candidateId = appointmentInterview.getCandidateId();
+        Candidate candidate = candidateDao.findById(candidateId)
+                        .orElseThrow(() -> new EntityNotFoundException("Candidate not found with id: ", candidateId));
         log.debug("Creating interview for candidate: {}", candidateId);
 
-        Interview interview = interviewDao.save(InterviewMapper.toEntity(dto, candidateId));
+        Interview interview = InterviewMapper.toEntity(dto);
+        interview.setCandidate(candidate);
+        interview.setAppointmentInterview(appointmentInterview);
+        Interview saved = interviewDao.save(interview);
         log.info("Interview created successfully: id={}, candidateId={}, appointmentId={}",
                 interview.getId(), candidateId, dto.appointmentInterviewId());
-        return InterviewMapper.toDto(interview);
+        return InterviewMapper.toDto(saved);
     }
 
 
@@ -100,6 +109,6 @@ public class InterviewServiceImpl implements InterviewService {
 
         interviewDao.deleteById(id);
         log.info("Interview deleted successfully: id={}, candidateId={}",
-                id, interview.getCandidateId());
+                id, interview.getCandidate().getId());
     }
 }
