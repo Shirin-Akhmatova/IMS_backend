@@ -37,9 +37,9 @@ ps aux | grep java
 ### Посмотреть логи:
 tail -f ~/ims-backend/app.log
 ### Остановить приложение:
-# 1. Найти ID процесса:
+#### 1. Найти ID процесса:
 ps aux | grep "intern-management-system" | grep -v grep
-# 2. Остановить (заменить <PID> на число):
+#### 2. Остановить (заменить <PID> на число):
 kill <PID>
 ### Запустить приложение:
 cd ~/ims-backend

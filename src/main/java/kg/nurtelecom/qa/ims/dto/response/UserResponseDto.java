@@ -11,5 +11,6 @@ public record UserResponseDto(
         boolean active,
         LocalDateTime createdAt,
         LocalDateTime updatedAt,
-        UUID roleId
+        UUID roleId,
+        String roleName
 ) {}

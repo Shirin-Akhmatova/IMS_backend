@@ -15,11 +15,9 @@ import java.util.UUID;
 
 public class InterviewMapper {
 
-    public static Interview toEntity(InterviewCreateRequestDto request, UUID candidateId){
+    public static Interview toEntity(InterviewCreateRequestDto request){
 
         Interview interview = new Interview();
-        interview.setAppointmentInterviewId(request.appointmentInterviewId());
-        interview.setCandidateId(candidateId);
         interview.setCame(request.came());
         interview.setNote(request.note());
         interview.setInterviewScore((request.interviewScore()));
@@ -35,10 +33,10 @@ public class InterviewMapper {
                 interview.getNote(),
                 interview.getCame(),
                 interview.getInterviewScore(),
-                interview.getCandidateId(),
-                interview.getAppointmentInterviewId(),
                 interview.getCreatedAt(),
-                interview.getUpdatedAt()
+                interview.getUpdatedAt(),
+                CandidateMapper.toDto(interview.getCandidate()),
+                AppointmentInterviewMapper.toDto(interview.getAppointmentInterview())
         );
     }
 

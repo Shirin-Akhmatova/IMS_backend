@@ -81,6 +81,13 @@ public class SelectionTestServiceImpl implements SelectionTestService {
     @Override
     public void delete(UUID id) {
         log.info("[SelectionTestService] action=delete - start, id={}", id);
+
+        selectionTestDao.findById(id)
+                .orElseThrow(() -> {
+                    log.warn("[SelectionTestService] action=delete - not_found, id={}", id);
+                    return new EntityNotFoundException("SelectionTest not found", id);
+                });
+
         selectionTestDao.delete(id);
         log.info("[SelectionTestService] action=delete - success, id={}", id);
     }

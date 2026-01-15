@@ -1,71 +1,69 @@
 package kg.nurtelecom.qa.ims.service.impl;
 
 import kg.nurtelecom.qa.ims.dto.request.TopicRequestDto;
-import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.TopicResponseDto;
 import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.TopicMapper;
 import kg.nurtelecom.qa.ims.model.Topic;
 import kg.nurtelecom.qa.ims.repository.TopicDao;
 import kg.nurtelecom.qa.ims.service.TopicService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 public class TopicServiceImpl implements TopicService {
-
+    private static final Logger log = LoggerFactory.getLogger(TopicServiceImpl.class);
     private final TopicDao topicDao;
-
     public TopicServiceImpl(TopicDao topicDao) {
         this.topicDao = topicDao;
     }
-
     @Override
-    public ApiResponse<TopicResponseDto> getTopicById(UUID id) {
+    public List<TopicResponseDto> getAll() {
+        log.debug("Fetching all topics");
+        List<TopicResponseDto> topics = TopicMapper.toDtoList(topicDao.findAll());
+        log.info("Retrieved {} topics", topics.size());
+        return topics;
+    }
+    @Override
+    public TopicResponseDto getById(UUID id) {
+        log.debug("Fetching topic by id: {}", id);
         Topic topic = topicDao.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Topic not found", id));
-        return new ApiResponse<>("Topic retrieved successfully", TopicMapper.toDto(topic));
+                .orElseThrow(() -> new EntityNotFoundException("Topic not found with id: ", id));
+        log.info("Found topic: {}", topic.getName());
+        return TopicMapper.toDto(topic);
     }
-
     @Override
-    public ApiResponse<List<TopicResponseDto>> getAllTopics() {
-        List<TopicResponseDto> topics = topicDao.findAll().stream()
-                .map(TopicMapper::toDto)
-                .collect(Collectors.toList());
-        return new ApiResponse<>("All topics retrieved successfully", topics);
+    public TopicResponseDto create(TopicRequestDto dto) {
+        log.debug("Creating new topic with title: {}", dto.topicName());
+        Topic topic = topicDao.save(TopicMapper.toEntity(dto));
+        log.info("Topic created successfully with id: {}", topic.getId());
+        return TopicMapper.toDto(topic);
     }
-
     @Override
-    public ApiResponse<TopicResponseDto> createTopic(TopicRequestDto dto) {
-        Topic topic = TopicMapper.toEntity(dto);
-        Topic savedTopic = topicDao.save(topic);
-        return new ApiResponse<>("Topic created successfully", TopicMapper.toDto(savedTopic));
-    }
-
-    @Override
-    public ApiResponse<TopicResponseDto> updateTopic(UUID id, TopicRequestDto dto) {
+    public TopicResponseDto update(UUID id, TopicRequestDto dto) {
+        log.debug("Updating topic with id: {}", id);
         Topic topic = topicDao.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Topic not found", id));
-        TopicMapper.updateEntity(topic, dto);
+                .orElseThrow(() -> new EntityNotFoundException("Topic not found with id: ", id));
+        TopicMapper.updateEntityFromRequest(topic, dto);
         Topic updatedTopic = topicDao.update(id, topic);
-        return new ApiResponse<>("Topic updated successfully", TopicMapper.toDto(updatedTopic));
+        log.info("Topic updated successfully: id={}, new title={}", id, dto.topicName());
+        return TopicMapper.toDto(updatedTopic);
     }
-
     @Override
-    public ApiResponse<Void> deleteTopic(UUID id) {
-        if (topicDao.findById(id).isEmpty()) {
-            throw new RuntimeException("Topic not found");
-        }
+    public void delete(UUID id) {
+        log.debug("Deleting topic with id: {}", id);
+        Topic topic = topicDao.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Topic not found with id: ", id));
         topicDao.deleteById(id);
-        return new ApiResponse<>("Topic deleted successfully", null);
+        log.info("Topic deleted successfully: id={}, title={}", id, topic.getName());
     }
-
     @Override
-    public ApiResponse<Void> deleteAllTopics() {
+    public void deleteAll() {
+        log.warn("Requesting to delete all topics from database");
         topicDao.deleteAll();
-        return new ApiResponse<>("All topics deleted successfully", null);
+        log.info("All topics deleted successfully");
     }
 }

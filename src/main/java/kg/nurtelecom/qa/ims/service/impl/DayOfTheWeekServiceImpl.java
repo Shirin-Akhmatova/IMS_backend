@@ -1,22 +1,21 @@
 package kg.nurtelecom.qa.ims.service.impl;
 
 import kg.nurtelecom.qa.ims.dto.request.DayOfTheWeekRequestDto;
-import kg.nurtelecom.qa.ims.dto.response.ApiResponse;
 import kg.nurtelecom.qa.ims.dto.response.DayOfTheWeekResponseDto;
 import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.DayOfTheWeekMapper;
 import kg.nurtelecom.qa.ims.model.DayOfTheWeek;
 import kg.nurtelecom.qa.ims.repository.DayOfTheWeekDao;
 import kg.nurtelecom.qa.ims.service.DayOfTheWeekService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 public class DayOfTheWeekServiceImpl implements DayOfTheWeekService {
-
+    private static final Logger log = LoggerFactory.getLogger(DayOfTheWeekServiceImpl.class);
     private final DayOfTheWeekDao dayOfTheWeekDao;
 
     public DayOfTheWeekServiceImpl(DayOfTheWeekDao dayOfTheWeekDao) {
@@ -24,48 +23,54 @@ public class DayOfTheWeekServiceImpl implements DayOfTheWeekService {
     }
 
     @Override
-    public ApiResponse<DayOfTheWeekResponseDto> getDayOfTheWeekById(UUID id) {
+    public List<DayOfTheWeekResponseDto> getAll() {
+        log.debug("Fetching all days of the week");
+        List<DayOfTheWeekResponseDto> days = DayOfTheWeekMapper.toDtoList(dayOfTheWeekDao.findAll());
+        log.info("Retrieved {} days", days.size());
+        return days;
+    }
+
+    @Override
+    public DayOfTheWeekResponseDto getById(UUID id) {
+        log.debug("Fetching day by id: {}", id);
         DayOfTheWeek entity = dayOfTheWeekDao.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Day Of The Week not found", id));
-        return new ApiResponse<>("Day retrieved successfully", DayOfTheWeekMapper.toDto(entity));
+                .orElseThrow(() -> new EntityNotFoundException("Day Of The Week not found with id: ", id));
+        log.info("Found day: {}", entity.getDayWeekName());
+        return DayOfTheWeekMapper.toDto(entity);
     }
 
     @Override
-    public ApiResponse<List<DayOfTheWeekResponseDto>> getAllDaysOfTheWeek() {
-        List<DayOfTheWeekResponseDto> days = dayOfTheWeekDao.findAll().stream()
-                .map(DayOfTheWeekMapper::toDto)
-                .collect(Collectors.toList());
-        return new ApiResponse<>("All days retrieved successfully", days);
+    public DayOfTheWeekResponseDto create(DayOfTheWeekRequestDto dto) {
+        log.debug("Creating new day: {}", dto.dayWeekName());
+        DayOfTheWeek entity = dayOfTheWeekDao.save(DayOfTheWeekMapper.toEntity(dto));
+        log.info("Day created successfully with id: {}", entity.getId());
+        return DayOfTheWeekMapper.toDto(entity);
     }
 
     @Override
-    public ApiResponse<DayOfTheWeekResponseDto> createDayOfTheWeek(DayOfTheWeekRequestDto dto) {
-        DayOfTheWeek entity = DayOfTheWeekMapper.toEntity(dto);
-        DayOfTheWeek saved = dayOfTheWeekDao.save(entity);
-        return new ApiResponse<>("Day created successfully", DayOfTheWeekMapper.toDto(saved));
-    }
-
-    @Override
-    public ApiResponse<DayOfTheWeekResponseDto> updateDayOfTheWeek(UUID id, DayOfTheWeekRequestDto dto) {
+    public DayOfTheWeekResponseDto update(UUID id, DayOfTheWeekRequestDto dto) {
+        log.debug("Updating day with id: {}", id);
         DayOfTheWeek entity = dayOfTheWeekDao.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Day Of The Week not found", id));
-        DayOfTheWeekMapper.updateEntity(entity, dto);
+                .orElseThrow(() -> new EntityNotFoundException("Day Of The Week not found with id: ", id));
+        DayOfTheWeekMapper.updateEntityFromRequest(entity, dto);
         DayOfTheWeek updated = dayOfTheWeekDao.update(id, entity);
-        return new ApiResponse<>("Day updated successfully", DayOfTheWeekMapper.toDto(updated));
+        log.info("Day updated successfully: id={}, new name={}", id, dto.dayWeekName());
+        return DayOfTheWeekMapper.toDto(updated);
     }
 
     @Override
-    public ApiResponse<Void> deleteDayOfTheWeek(UUID id) {
-        if (dayOfTheWeekDao.findById(id).isEmpty()) {
-            throw new RuntimeException("DayOfTheWeek not found");
-        }
+    public void delete(UUID id) {
+        log.debug("Deleting day with id: {}", id);
+        DayOfTheWeek entity = dayOfTheWeekDao.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Day Of The Week not found with id: ", id));
         dayOfTheWeekDao.delete(id);
-        return new ApiResponse<>("Day deleted successfully", null);
+        log.info("Day deleted successfully: id={}, name={}", id, entity.getDayWeekName());
     }
 
     @Override
-    public ApiResponse<Void> deleteAllDaysOfTheWeek() {
+    public void deleteAll() {
+        log.warn("Requesting to delete all days of the week from database");
         dayOfTheWeekDao.deleteAll();
-        return new ApiResponse<>("All days deleted successfully", null);
+        log.info("All days deleted successfully");
     }
 }
