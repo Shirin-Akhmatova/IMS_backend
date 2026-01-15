@@ -76,8 +76,8 @@ public class InternRoleHistoryDaoImpl implements InternRoleHistoryDao {
                 .param("isDeleted", false)
                 .param("createdAt", now)
                 .param("updatedAt", now)
-                .param("internId", internRoleHistory.getInternId())
-                .param("internRoleId", internRoleHistory.getInternRoleId())
+                .param("internId", internRoleHistory.getIntern().getId())
+                .param("internRoleId", internRoleHistory.getInternRole().getId())
                 .update();
 
         internRoleHistory.setId(id);

@@ -5,7 +5,11 @@ import kg.nurtelecom.qa.ims.dto.request.InternRoleHistoryEndRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.InternRoleHistoryResponseDto;
 import kg.nurtelecom.qa.ims.exception.EntityNotFoundException;
 import kg.nurtelecom.qa.ims.mapper.InternRoleHistoryMapper;
+import kg.nurtelecom.qa.ims.model.Intern;
+import kg.nurtelecom.qa.ims.model.InternRole;
 import kg.nurtelecom.qa.ims.model.InternRoleHistory;
+import kg.nurtelecom.qa.ims.repository.InternDao;
+import kg.nurtelecom.qa.ims.repository.InternRoleDao;
 import kg.nurtelecom.qa.ims.repository.InternRoleHistoryDao;
 import kg.nurtelecom.qa.ims.service.InternRoleHistoryService;
 import org.slf4j.Logger;
@@ -21,9 +25,13 @@ public class InternRoleHistoryServiceImpl implements InternRoleHistoryService {
 
     private static final Logger log = LoggerFactory.getLogger(InternRoleHistoryServiceImpl.class);
     private final InternRoleHistoryDao internRoleHistoryDao;
+    private final InternDao internDao;
+    private final InternRoleDao internRoleDao;
 
-    public InternRoleHistoryServiceImpl(InternRoleHistoryDao internRoleHistoryDao) {
+    public InternRoleHistoryServiceImpl(InternRoleHistoryDao internRoleHistoryDao, InternDao internDao, InternRoleDao internRoleDao) {
         this.internRoleHistoryDao = internRoleHistoryDao;
+        this.internDao = internDao;
+        this.internRoleDao = internRoleDao;
     }
 
     @Override
@@ -57,7 +65,7 @@ public class InternRoleHistoryServiceImpl implements InternRoleHistoryService {
         log.debug("Fetching current role for intern: {}", internId);
         InternRoleHistory internRoleHistory = internRoleHistoryDao.findCurrentRoleByInternId(internId)
                 .orElseThrow(() -> new EntityNotFoundException("Current role not found for intern with id", internId));
-        log.info("Found current role for intern: {}, role: {}", internId, internRoleHistory.getInternRoleId());
+        log.info("Found current role for intern: {}, role: {}", internId, internRoleHistory.getInternRole().getName());
         return InternRoleHistoryMapper.toDto(internRoleHistory);
     }
 
@@ -65,22 +73,32 @@ public class InternRoleHistoryServiceImpl implements InternRoleHistoryService {
     public InternRoleHistoryResponseDto assignRole(InternRoleHistoryAssignRequestDto request) {
         log.debug("Assigning role to intern: {}, roleId: {}, startTime: {}",
                 request.internId(), request.internRoleId(), request.startTime());
+
+        Intern intern =internDao.findById(request.internId())
+                .orElseThrow(() -> new EntityNotFoundException("Intern role not found with id ", request.internId()));
+
+        InternRole internRole = internRoleDao.findById(request.internRoleId())
+                .orElseThrow(() -> new EntityNotFoundException("Intern role not found with id ", request.internRoleId()));
+
         // Закрыть текущую роль если есть
-        Optional<InternRoleHistory> currentRole =
-                internRoleHistoryDao.findCurrentRoleByInternId(request.internId());
+        Optional<InternRoleHistory> currentRole = internRoleHistoryDao.findCurrentRoleByInternId(request.internId());
         if (currentRole.isPresent()) {
             InternRoleHistory current = currentRole.get();
             log.debug("Closing current role for intern: {}, oldRoleId: {}",
-                    request.internId(), current.getInternRoleId());
+                    request.internId(), current.getInternRole().getName());
             current.setEndTime(request.startTime().minusSeconds(1));  // Закрыть перед новой ролью
             internRoleHistoryDao.update(current);
             log.info("Closed previous role for intern: {}", request.internId());
         }
 
-        InternRoleHistory internRoleHistory =  internRoleHistoryDao.save(InternRoleHistoryMapper.toEntity(request));
+        InternRoleHistory internRoleHistory = InternRoleHistoryMapper.toEntity(request);
+        internRoleHistory.setIntern(intern);
+        internRoleHistory.setInternRole(internRole);
+
+        InternRoleHistory saved = internRoleHistoryDao.save(internRoleHistory);
         log.info("Role assigned successfully: internId={}, roleId={}, historyId={}",
                 request.internId(), request.internRoleId(), internRoleHistory.getId());
-        return InternRoleHistoryMapper.toDto(internRoleHistory);
+        return InternRoleHistoryMapper.toDto(saved);
     }
 
     @Override
@@ -109,6 +127,6 @@ public class InternRoleHistoryServiceImpl implements InternRoleHistoryService {
 
         internRoleHistoryDao.deleteById(id);
         log.info("Intern role history deleted successfully: id={}, internId={}",
-                id, history.getInternId());
+                id, history.getIntern().getId());
     }
 }
