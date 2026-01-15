@@ -81,6 +81,13 @@ public class AppointmentInterviewServiceImpl implements AppointmentInterviewServ
     @Override
     public void delete(UUID id) {
         log.info("[AppointmentInterviewService] action=delete - start, id={}", id);
+
+        appointmentInterviewDao.findById(id)
+                .orElseThrow(() -> {
+                    log.warn("[AppointmentInterviewService] action=delete - not_found, id={}", id);
+                    return new EntityNotFoundException("AppointmentInterview not found", id);
+                });
+
         appointmentInterviewDao.delete(id);
         log.info("[AppointmentInterviewService] action=delete - success, id={}", id);
     }

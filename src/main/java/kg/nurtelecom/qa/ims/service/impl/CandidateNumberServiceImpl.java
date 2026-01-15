@@ -81,6 +81,13 @@ public class CandidateNumberServiceImpl implements CandidateNumberService {
     @Override
     public void delete(UUID id) {
         log.info("[CandidateNumberService] action=delete - start, id={}", id);
+
+        candidateNumberDao.findById(id)
+                .orElseThrow(() -> {
+                    log.warn("[CandidateNumberService] action=delete - not_found, id={}", id);
+                    return new EntityNotFoundException("CandidateNumber not found", id);
+                });
+
         candidateNumberDao.delete(id);
         log.info("[CandidateNumberService] action=delete - success, id={}", id);
     }
