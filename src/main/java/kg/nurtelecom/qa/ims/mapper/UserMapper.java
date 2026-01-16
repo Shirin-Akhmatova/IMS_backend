@@ -2,6 +2,7 @@ package kg.nurtelecom.qa.ims.mapper;
 
 import kg.nurtelecom.qa.ims.dto.request.UserRequestDto;
 import kg.nurtelecom.qa.ims.dto.response.UserResponseDto;
+import kg.nurtelecom.qa.ims.model.Role;
 import kg.nurtelecom.qa.ims.model.User;
 
 import java.time.LocalDateTime;
@@ -27,43 +28,34 @@ public class UserMapper {
                 user.isActive(),
                 user.getCreatedAt(),
                 user.getUpdatedAt(),
-                user.getRoleId()
+                user.getRole() != null ? RoleMapper.toDto(user.getRole()) : null
         );
     }
 
-    public static User toEntity(UserRequestDto userDto) {
-        User user = new User();
-        user.setFirstName(userDto.firstName());
-        user.setLastName(userDto.lastName());
-        user.setUsername(userDto.username());
-        user.setPassword(userDto.password());
-        user.setActive(userDto.active() != null ? userDto.active() : true);
-        user.setRoleId(userDto.roleId());
-        user.setCreatedAt(LocalDateTime.now());
-        user.setUpdatedAt(LocalDateTime.now());
-        return user;
+    public static User toEntity(UserRequestDto dto) {
+        Role role = new Role();
+        role.setId(dto.roleId());
+        return new User(
+                dto.firstName(),
+                dto.lastName(),
+                dto.username(),
+                dto.password(),
+                dto.active() != null ? dto.active() : true,
+                role
+        );
     }
 
-    public static User updateEntity(User existingUser, UserRequestDto userDto) {
-        if (userDto.firstName() != null) {
-            existingUser.setFirstName(userDto.firstName());
+    public static User updateEntity(User existing, UserRequestDto dto) {
+        if (dto.firstName() != null) existing.setFirstName(dto.firstName());
+        if (dto.lastName() != null) existing.setLastName(dto.lastName());
+        if (dto.username() != null) existing.setUsername(dto.username());
+        if (dto.active() != null) existing.setActive(dto.active());
+        if (dto.roleId() != null) {
+            Role role = new Role();
+            role.setId(dto.roleId());
+            existing.setRole(role);
         }
-        if (userDto.lastName() != null) {
-            existingUser.setLastName(userDto.lastName());
-        }
-        if (userDto.username() != null) {
-            existingUser.setUsername(userDto.username());
-        }
-        if (userDto.password() != null && !userDto.password().isEmpty()) {
-            existingUser.setPassword(userDto.password());
-        }
-        if (userDto.active() != null) {
-            existingUser.setActive(userDto.active());
-        }
-        if (userDto.roleId() != null) {
-            existingUser.setRoleId(userDto.roleId());
-        }
-        existingUser.setUpdatedAt(LocalDateTime.now());
-        return existingUser;
+        existing.setUpdatedAt(LocalDateTime.now());
+        return existing;
     }
 }

@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.repository.impl;
 
+import kg.nurtelecom.qa.ims.mapper.RoleRowMapper;
 import kg.nurtelecom.qa.ims.model.Role;
 import kg.nurtelecom.qa.ims.repository.RoleDao;
 import kg.nurtelecom.qa.ims.util.SqlLoader;
@@ -28,7 +29,7 @@ public class RoleDaoImpl implements RoleDao {
     public List<Role> findAll() {
         log.debug("[RoleDao] action=findAll - executing SQL");
         String sql = sqlLoader.load("sql/role/find_all.sql");
-        return jdbcClient.sql(sql).query(Role.class).list();
+        return jdbcClient.sql(sql).query(new RoleRowMapper()).list();
     }
 
     @Override
@@ -37,7 +38,7 @@ public class RoleDaoImpl implements RoleDao {
         String sql = sqlLoader.load("sql/role/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
-                .query(Role.class)
+                .query(new RoleRowMapper())
                 .optional();
     }
 
