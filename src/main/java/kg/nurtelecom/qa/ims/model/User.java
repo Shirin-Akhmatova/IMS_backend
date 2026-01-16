@@ -13,14 +13,14 @@ public class User {
     private boolean deleted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private UUID roleId;
+    private Role role;
 
     public User() {
     }
 
     public User(UUID id, String firstName, String lastName, String username, String password,
                 boolean active, boolean deleted, LocalDateTime createdAt,
-                LocalDateTime updatedAt, UUID roleId) {
+                LocalDateTime updatedAt, Role role) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -30,7 +30,20 @@ public class User {
         this.deleted = deleted;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.roleId = roleId;
+        this.role = role;
+    }
+
+    public User(String firstName, String lastName, String username, String password,
+                boolean active, Role role) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = username;
+        this.password = password;
+        this.active = active;
+        this.role = role;
+        this.deleted = false;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
     public UUID getId() { return id; }
@@ -60,6 +73,6 @@ public class User {
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 
-    public UUID getRoleId() { return roleId; }
-    public void setRoleId(UUID roleId) { this.roleId = roleId; }
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
 }

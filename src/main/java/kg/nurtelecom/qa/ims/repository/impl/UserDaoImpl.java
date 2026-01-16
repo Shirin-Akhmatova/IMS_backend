@@ -1,5 +1,6 @@
 package kg.nurtelecom.qa.ims.repository.impl;
 
+import kg.nurtelecom.qa.ims.mapper.UserRowMapper;
 import kg.nurtelecom.qa.ims.model.User;
 import kg.nurtelecom.qa.ims.repository.UserDao;
 import kg.nurtelecom.qa.ims.util.SqlLoader;
@@ -28,7 +29,7 @@ public class UserDaoImpl implements UserDao {
     public List<User> findAll() {
         log.debug("[UserDao] action=findAll - executing SQL");
         String sql = sqlLoader.load("sql/user/find_all.sql");
-        return jdbcClient.sql(sql).query(User.class).list();
+        return jdbcClient.sql(sql).query(new UserRowMapper()).list();
     }
 
     @Override
@@ -37,7 +38,7 @@ public class UserDaoImpl implements UserDao {
         String sql = sqlLoader.load("sql/user/find_by_id.sql");
         return jdbcClient.sql(sql)
                 .param("id", id)
-                .query(User.class)
+                .query(new UserRowMapper())
                 .optional();
     }
 
@@ -47,7 +48,7 @@ public class UserDaoImpl implements UserDao {
         String sql = sqlLoader.load("sql/user/find_by_username.sql");
         return jdbcClient.sql(sql)
                 .param("username", username)
-                .query(User.class)
+                .query(new UserRowMapper())
                 .optional();
     }
 
@@ -64,7 +65,7 @@ public class UserDaoImpl implements UserDao {
                 .param("username", user.getUsername())
                 .param("password", user.getPassword())
                 .param("active", user.isActive())
-                .param("role_id", user.getRoleId())
+                .param("role_id", user.getRole() != null ? user.getRole().getId() : null)
                 .update();
 
         user.setId(id);
@@ -83,7 +84,7 @@ public class UserDaoImpl implements UserDao {
                 .param("username", user.getUsername())
                 .param("password", user.getPassword())
                 .param("active", user.isActive())
-                .param("role_id", user.getRoleId())
+                .param("role_id", user.getRole() != null ? user.getRole().getId() : null)
                 .param("id", user.getId())
                 .update();
 
