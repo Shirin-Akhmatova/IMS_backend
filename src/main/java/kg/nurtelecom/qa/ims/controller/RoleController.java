@@ -27,6 +27,7 @@ public class RoleController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<RoleResponseDto>>> getAll() {
+
         log.info("[RoleController] action=getAll - start");
         List<RoleResponseDto> roles = roleService.find();
         log.info("[RoleController] action=getAll - success, count={}", roles.size());
